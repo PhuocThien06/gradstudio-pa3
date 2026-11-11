@@ -51,7 +51,7 @@ p, li, dd, dt { overflow-wrap: anywhere; }
 .skip-link:focus { top: var(--s2); }
 .site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
 .header-inner { display: grid; gap: var(--s3); padding-block: var(--s3); }
-.brand { display: inline-flex; align-items: center; gap: var(--s2); color: var(--ink); font-weight: 800; font-size: 1.125rem; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; min-height: 2.75rem; gap: var(--s2); color: var(--ink); font-weight: 800; font-size: 1.125rem; text-decoration: none; }
 .brand-mark { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: var(--accent); color: white; font-size: 1.25rem; }
 .top-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
 .top-nav a { display: grid; place-items: center; min-height: 2.75rem; padding: var(--s2); border-radius: .75rem; text-align: center; text-decoration: none; font-size: .9375rem; font-weight: 700; }
