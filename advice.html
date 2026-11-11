@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Admin Thảo xử lý xung đột lịch 09:00 và tạo booking sau khi Linh đồng ý giờ thay thế.">
+  <title>Tư vấn và xử lý trùng lịch | GradStudio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Đi đến nội dung chính</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">G</span> GradStudio</a>
+      <nav class="top-nav" aria-label="Nội dung trang">
+        <a href="#conversations" aria-current="page">Hội thoại</a>
+        <a href="#booking">Booking mới</a>
+        <a href="#resources">Lịch nguồn lực</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main" id="main">
+    <div class="page-intro">
+      <div>
+        <p class="eyebrow">Admin Thảo · Bước 2/3</p>
+        <h1>Đã thống nhất giờ chụp với Linh</h1>
+        <p>Yêu cầu 09:00 bị trùng lịch chuyên viên trang điểm. Linh đã đồng ý mốc thay thế trong cuộc trò chuyện; Thảo có thể tạo booking GS-1024 ở trạng thái chờ cọc.</p>
+      </div>
+      <ol class="step-list" aria-label="Tiến trình đặt lịch">
+        <li>1. Tìm hiểu</li>
+        <li class="current" aria-current="step">2. Chốt lịch</li>
+        <li>3. Xem lịch &amp; cọc</li>
+      </ol>
+    </div>
+
+    <div class="three-area">
+      <aside id="conversations" class="card" aria-labelledby="conversations-title">
+        <h2 id="conversations-title">Hội thoại</h2>
+        <p class="helper">Yêu cầu đang được xử lý trong ví dụ này.</p>
+        <ul class="conversation-list">
+          <li>
+            <strong>Linh · Tốt nghiệp cá nhân</strong>
+            <p>24/10/2026 · đã đồng ý 14:00</p>
+            <span class="status status-agreed">Đã chốt lịch</span>
+          </li>
+        </ul>
+        <div class="action-row"><a class="button button-outline" href="index.html">Xem câu hỏi ban đầu</a></div>
+      </aside>
+
+      <div class="conversation-column">
+        <section class="card" aria-labelledby="chat-title">
+          <div class="section-head">
+            <p class="eyebrow">Cuộc trò chuyện với Linh</p>
+            <h2 id="chat-title">Lịch đã được chốt trong chat</h2>
+            <span class="status status-agreed">Đã chốt lịch</span>
+          </div>
+          <div class="chat" aria-label="Nội dung cuộc trò chuyện">
+            <div class="chat-message customer">
+              <div class="chat-speaker"><strong>Linh · khách hàng</strong><small>10:02</small></div>
+              <p>Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?</p>
+            </div>
+            <div class="chat-message">
+              <div class="chat-speaker"><strong>Thảo · Admin</strong><small>10:10</small></div>
+              <p>09:00 chưa phù hợp vì Mai đã có lịch trang điểm 08:00–12:00. Studio đề xuất trang điểm với Mai 13:00–14:00, sau đó chụp với Tuấn tại Phòng B 14:00–16:00 ngày 24/10. Linh thấy mốc này ổn không?</p>
+            </div>
+            <div class="chat-message customer">
+              <div class="chat-speaker"><strong>Linh · khách hàng</strong><small>10:12</small></div>
+              <p>Mình đồng ý lịch trang điểm 13:00 và chụp 14:00–16:00 ngày 24/10 nhé.</p>
+            </div>
+          </div>
+          <div class="chat-draft">
+            <label for="admin-message">Trả lời Linh</label>
+            <input id="admin-message" type="text" placeholder="Nhập tin nhắn" disabled>
+            <button class="button" type="button" disabled>Gửi tin nhắn</button>
+            <p class="helper">Gửi tin nhắn chưa được nối trong prototype tĩnh; trạng thái Linh đồng ý đã hiển thị phía trên.</p>
+          </div>
+        </section>
+
+        <section id="booking" class="card" aria-labelledby="booking-title">
+          <div class="section-head">
+            <p class="eyebrow">Chỉ tạo sau khi khách đồng ý</p>
+            <h2 id="booking-title">Booking mới · GS-1024</h2>
+            <p>Biểu mẫu đầy đủ nằm ngay dưới chat. Tạo booking sẽ mở trạng thái <strong>Chờ cọc 30%</strong>; chưa giữ chỗ.</p>
+          </div>
+          <form class="booking-form" action="review.html" method="get">
+            <div class="form-grid">
+              <div><label for="customer">Khách hàng</label><input id="customer" type="text" value="Linh" readonly></div>
+              <div><label for="shoot-type">Loại chụp</label><input id="shoot-type" type="text" value="Tốt nghiệp cá nhân" readonly></div>
+              <div><label for="package">Gói dịch vụ</label><textarea id="package" rows="2" readonly>Gói Tốt nghiệp Premium · 2 giờ · 30 ảnh chỉnh sửa</textarea></div>
+              <div><label for="date">Ngày hẹn</label><input id="date" type="text" value="Thứ Bảy, 24/10/2026" readonly></div>
+              <div><label for="makeup">Trang điểm</label><input id="makeup" type="text" value="13:00–14:00 · Mai" readonly></div>
+              <div><label for="shoot">Buổi chụp</label><textarea id="shoot" rows="2" readonly>14:00–16:00 · Tuấn · Phòng B</textarea></div>
+              <div><label for="price">Giá gói</label><input id="price" type="text" value="1.800.000đ" readonly></div>
+              <div><label for="deposit">Cọc 30%</label><input id="deposit" type="text" value="540.000đ" readonly></div>
+            </div>
+            <p class="field-note">Linh đã đồng ý trong chat lúc 10:12. Sau khi tạo, khách xem lại lịch và thanh toán cọc qua cổng trực tuyến ở bước tiếp theo của sản phẩm.</p>
+            <div class="action-row"><button class="button" type="submit">Tạo booking và mở lịch của Linh</button></div>
+          </form>
+        </section>
+      </div>
+
+      <aside id="resources" class="card" aria-labelledby="resources-title">
+        <div class="section-head">
+          <p class="eyebrow">Thứ Bảy, 24/10/2026</p>
+          <h2 id="resources-title">Lịch nguồn lực</h2>
+          <p>Kiểm tra theo đúng khoảng giờ cần cho trang điểm và chụp.</p>
+        </div>
+        <div class="notice notice-clash">
+          <p><strong>09:00 bị trùng lịch.</strong> Mai bận từ 08:00–12:00, nên không thể bắt đầu trang điểm cho Linh lúc 09:00.</p>
+        </div>
+        <h3>Nhân sự và phòng</h3>
+        <ul class="resource-list">
+          <li><strong>Mai · trang điểm</strong><p>08:00–12:00: đã có lịch khác. 13:00–14:00: còn trống cho Linh.</p></li>
+          <li><strong>Tuấn · nhiếp ảnh</strong><p>14:00–16:00: còn trống cho buổi chụp của Linh.</p></li>
+          <li><strong>Phòng B · phòng chụp</strong><p>14:00–16:00: còn trống cho buổi chụp của Linh.</p></li>
+        </ul>
+        <h3>Thời gian đề xuất</h3>
+        <div class="time-choice">
+          <div class="choice-card selected">
+            <strong>Đã chọn · 13:00–16:00</strong>
+            <p>Trang điểm 13:00–14:00; chụp 14:00–16:00. Linh đã đồng ý trong chat.</p>
+          </div>
+        </div>
+        <p class="helper">Chưa giữ chỗ: hệ thống sẽ kiểm tra lại nhân sự và phòng khi thanh toán cọc thành công.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><p>GradStudio · Prototype PA#2</p><p>Booking chỉ được giữ chỗ sau cọc thành công và kiểm tra lại nguồn lực.</p></div></footer>
+</body>
+</html>

@@ -35,7 +35,7 @@ body {
 img, svg { max-width: 100%; }
 img { display: block; height: auto; }
 a { color: var(--accent-dark); }
-button, input { font: inherit; }
+button, input, textarea { font: inherit; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.14; letter-spacing: -.035em; }
 h2 { font-size: clamp(1.5rem, 3vw, 2.125rem); line-height: 1.22; letter-spacing: -.02em; }
@@ -112,7 +112,8 @@ p, li, dd, dt { overflow-wrap: anywhere; }
 .chat-speaker small { color: var(--muted); }
 .chat-draft { margin-top: var(--s4); }
 .chat-draft label, .booking-form label { display: block; margin-bottom: var(--s2); font-weight: 700; }
-.chat-draft input, .booking-form input { width: 100%; min-height: 3rem; padding: var(--s2) var(--s3); border: 1px solid #7b99a2; border-radius: .65rem; background: white; color: var(--ink); }
+.chat-draft input, .booking-form input, .booking-form textarea { width: 100%; min-height: 3rem; padding: var(--s2) var(--s3); border: 1px solid #7b99a2; border-radius: .65rem; background: white; color: var(--ink); }
+.booking-form textarea { display: block; min-height: 5rem; resize: vertical; }
 .chat-draft input:disabled { background: #eef2f2; color: var(--muted); }
 .chat-draft button { margin-top: var(--s3); }
 
@@ -123,7 +124,7 @@ p, li, dd, dt { overflow-wrap: anywhere; }
 .conversation-column { display: grid; gap: var(--s5); min-width: 0; }
 .booking-form { display: grid; gap: var(--s4); }
 .form-grid { display: grid; gap: var(--s4); }
-.booking-form input[readonly] { background: #f5f8f8; }
+.booking-form input[readonly], .booking-form textarea[readonly] { background: #f5f8f8; }
 .field-note { color: var(--muted); font-size: .9375rem; }
 .resource-list { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; }
 .resource-list li { padding: var(--s4); border: 1px solid var(--border); border-radius: .75rem; background: white; }
