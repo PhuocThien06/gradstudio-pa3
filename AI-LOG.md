@@ -2,6 +2,8 @@
 
 Student: Đỗ Phước Thiện — 24120139. Tool: Codex. The student's messages and supplied documents are recorded in `brief.md`. The student supplied the assignment materials, requested completion and a careful verification pass, and later reported personally testing the prototype. Codex wrote the HTML/CSS and ran the automated checks listed below. Individual manual observations remain the student's report unless separately documented.
 
+**Student's own work reported in this chat:** supplied the complete PA#2 rubric and seven-page GradStudio brief, confirmed the one-person team, asked for a careful follow-up pass, reviewed the submission requirements, and confirmed “Đã kiểm đủ 9 kích thước và W3C”. The nine cases are `index`, `advice`, and `review` at 360, 768 and 1280 px. The student did not provide a separate per-case written transcript; the numerical measurements below are from Codex's reproducible browser audit, while the completed manual check is the student's report.
+
 | Task / commit | Tool and request | Changed | Rejected / check / correction |
 |---|---|---|---|
 | Rules — `06d2586` | Codex; begin the PA#2 repository with a rules file as required by the rubric. | Added `AGENTS.md` with the chosen static stack, no-network rule, mobile-first widths, semantic markup, relative navigation and verification checklist. | No rules-file version was rejected. The rules became the first commit before pages were added. |
@@ -20,4 +22,4 @@ Student: Đỗ Phước Thiện — 24120139. Tool: Codex. The student's message
 - Measured representative body, button and status contrast ratios above 4.5:1; see `checks/contrast.txt`. CSS uses a single spacing scale and no `!important`.
 - Three screen states were checked against the seven-page final brief, including the complete **Fix these** list. No real payment or backend booking is claimed; the static form demonstrates navigation to a directly openable state.
 
-The student requested a high-quality completion and a careful follow-up, and later reported having personally tested the pages. The automated observations above are Codex's. The two rejected results are actual failures found before final packaging, not invented student bug reports. The student's own manual checklist can be added here once its exact observations are recorded.
+The student requested a high-quality completion and a careful follow-up, and later confirmed personally checking all nine page-width combinations and W3C. The automated observations above are Codex's. The rejected results are actual failures found before final packaging, not invented student bug reports.
