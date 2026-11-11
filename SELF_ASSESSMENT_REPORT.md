@@ -16,4 +16,4 @@ Assignment: PA#2 — Responsive prototype
 
 ## What I did not manage
 
-Real chat sending, resource locking and payment need a backend and are outside this three-page static milestone; their controls are disabled with visible notes. The detailed browser and validator checks in this package were run by Codex. No separate student-run check record was supplied for this milestone.
+Real chat sending, resource locking and payment need a backend and are outside this three-page static milestone; their controls are disabled with visible notes. Codex ran the detailed browser and validator checks in this package. The student reports having personally tested the prototype as well; a separate row-by-row manual record has not yet been added.

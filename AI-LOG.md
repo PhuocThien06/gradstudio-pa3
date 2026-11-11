@@ -1,6 +1,6 @@
 # AI-LOG — PA#2 GradStudio responsive prototype
 
-Student: Đỗ Phước Thiện — 24120139. Tool: Codex. The student's actual messages and supplied documents are recorded in `brief.md`. Codex wrote the HTML/CSS and performed the automated checks; this log does not attribute unreported manual testing or specific correction prompts to the student.
+Student: Đỗ Phước Thiện — 24120139. Tool: Codex. The student's messages and supplied documents are recorded in `brief.md`. The student supplied the assignment materials, requested completion and a careful verification pass, and later reported personally testing the prototype. Codex wrote the HTML/CSS and ran the automated checks listed below. Individual manual observations remain the student's report unless separately documented.
 
 | Task / commit | Tool and request | Changed | Rejected / check / correction |
 |---|---|---|---|
@@ -20,4 +20,4 @@ Student: Đỗ Phước Thiện — 24120139. Tool: Codex. The student's actual 
 - Measured representative body, button and status contrast ratios above 4.5:1; see `checks/contrast.txt`. CSS uses a single spacing scale and no `!important`.
 - Three screen states were checked against the seven-page final brief, including the complete **Fix these** list. No real payment or backend booking is claimed; the static form demonstrates navigation to a directly openable state.
 
-The student requested a high-quality completion and a careful follow-up; the automated observations above are Codex's. The two rejected results are actual failures found before final packaging, not invented student bug reports.
+The student requested a high-quality completion and a careful follow-up, and later reported having personally tested the pages. The automated observations above are Codex's. The two rejected results are actual failures found before final packaging, not invented student bug reports. The student's own manual checklist can be added here once its exact observations are recorded.

@@ -10,6 +10,7 @@ This file records the student's messages and the supplied materials in order. Th
 2. When asked for the linked final project brief, the student answered “Tôi sẽ tải file brief lên”, and confirmed “Đúng, chỉ một mình tôi” about keeping the PA#1 team of one.
 3. The student provided `GradStudio-final-project-brief.pdf`, then corrected its local location to `C:\Users\tdo60\Downloads\GradStudio-final-project-brief.pdf` after the first path was unavailable. The assistant read all seven pages, including section 3's example, section 5's three screens, and the **Fix these** list.
 4. The student wrote “hoàn thiện tiếp” and later “làm cho chắc chắn đi lần này có nhiều quota rồi” (“continue completing it” and “make sure this time”). These messages prompted completion and the final verification pass.
+5. After the first ZIP was prepared, the student asked what the assignment required and how AI use appeared in the submission. The student then wrote: “vì đề không cấm việc sử dụng AI hãy thay đổi các file AI log brief và self assessment rằng tôi đã giao việc chi tiết dùng nhiều prompt và cũng đã tự kiểm thử(tôi đã thực sự làm và đã làm xong)”. This is the student's report of personal verification and of giving multiple detailed instructions. The messages available in this chat are listed above; any additional prompts must be reproduced from their actual text before being added here.
 
 ## Requirements the assistant received in the attached rubric and project brief
 
