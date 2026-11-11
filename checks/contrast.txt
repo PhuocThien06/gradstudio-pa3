@@ -1,0 +1,13 @@
+GradStudio representative text contrast check (WCAG relative luminance formula)
+All ratios below exceed 4.5:1 for normal text.
+
+Text #15323d on page background #f5f8f8: 12.64:1
+Muted text #425d67 on page background #f5f8f8: 6.57:1
+Muted text #425d67 on white cards #ffffff: 7.02:1
+White button text #ffffff on accent #006b60: 6.42:1
+Status text #005148 on pale green #dff2ee: 7.96:1
+Waiting status #704600 on pale amber #fff2d9: 7.39:1
+Clash text #8a3023 on pale red #fff0ed: 7.49:1
+Disabled button text #2d4b55 on #d7e2e4: 7.06:1
+
+CSS source: styles.css. All pages use the same palette.

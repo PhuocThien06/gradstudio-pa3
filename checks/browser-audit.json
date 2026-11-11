@@ -1,0 +1,635 @@
+[
+  {
+    "page": "index",
+    "width": 360,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "overflow": [],
+    "tooSmall": [],
+    "missingTargets": [],
+    "missingAnchors": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Khoảnh khắc tốt nghiệp, lịch hẹn rõ ràng"
+      },
+      {
+        "tag": "H2",
+        "text": "Dịch vụ chụp ảnh"
+      },
+      {
+        "tag": "H3",
+        "text": "Kỷ yếu lớp"
+      },
+      {
+        "tag": "H3",
+        "text": "Tốt nghiệp"
+      },
+      {
+        "tag": "H3",
+        "text": "Chân dung/CV"
+      },
+      {
+        "tag": "H2",
+        "text": "Ảnh mẫu minh họa"
+      },
+      {
+        "tag": "H2",
+        "text": "Khách hàng nói gì"
+      },
+      {
+        "tag": "H2",
+        "text": "Linh hỏi về lịch 24/10"
+      }
+    ],
+    "labels": [
+      {
+        "id": "new-message",
+        "labels": 1
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/yearbook.svg",
+        "alt": "Minh họa lớp học và nhóm học sinh trong ảnh kỷ yếu",
+        "loaded": true
+      },
+      {
+        "src": "assets/graduation.svg",
+        "alt": "Minh họa mũ tốt nghiệp và buổi chụp ảnh cá nhân",
+        "loaded": true
+      },
+      {
+        "src": "assets/portrait.svg",
+        "alt": "Minh họa bố cục ảnh chân dung chuyên nghiệp",
+        "loaded": true
+      },
+      {
+        "src": "assets/graduation.svg",
+        "alt": "Bố cục minh họa cho gói tốt nghiệp với mũ và nền ngoài trời",
+        "loaded": true
+      },
+      {
+        "src": "assets/yearbook.svg",
+        "alt": "Bố cục minh họa cho gói kỷ yếu lớp trong không gian lớp học",
+        "loaded": true
+      }
+    ],
+    "bodyFont": "16px",
+    "semanticIssues": [],
+    "errors": []
+  },
+  {
+    "page": "index",
+    "width": 768,
+    "clientWidth": 768,
+    "scrollWidth": 768,
+    "overflow": [],
+    "tooSmall": [],
+    "missingTargets": [],
+    "missingAnchors": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Khoảnh khắc tốt nghiệp, lịch hẹn rõ ràng"
+      },
+      {
+        "tag": "H2",
+        "text": "Dịch vụ chụp ảnh"
+      },
+      {
+        "tag": "H3",
+        "text": "Kỷ yếu lớp"
+      },
+      {
+        "tag": "H3",
+        "text": "Tốt nghiệp"
+      },
+      {
+        "tag": "H3",
+        "text": "Chân dung/CV"
+      },
+      {
+        "tag": "H2",
+        "text": "Ảnh mẫu minh họa"
+      },
+      {
+        "tag": "H2",
+        "text": "Khách hàng nói gì"
+      },
+      {
+        "tag": "H2",
+        "text": "Linh hỏi về lịch 24/10"
+      }
+    ],
+    "labels": [
+      {
+        "id": "new-message",
+        "labels": 1
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/yearbook.svg",
+        "alt": "Minh họa lớp học và nhóm học sinh trong ảnh kỷ yếu",
+        "loaded": true
+      },
+      {
+        "src": "assets/graduation.svg",
+        "alt": "Minh họa mũ tốt nghiệp và buổi chụp ảnh cá nhân",
+        "loaded": true
+      },
+      {
+        "src": "assets/portrait.svg",
+        "alt": "Minh họa bố cục ảnh chân dung chuyên nghiệp",
+        "loaded": true
+      },
+      {
+        "src": "assets/graduation.svg",
+        "alt": "Bố cục minh họa cho gói tốt nghiệp với mũ và nền ngoài trời",
+        "loaded": true
+      },
+      {
+        "src": "assets/yearbook.svg",
+        "alt": "Bố cục minh họa cho gói kỷ yếu lớp trong không gian lớp học",
+        "loaded": true
+      }
+    ],
+    "bodyFont": "16px",
+    "semanticIssues": [],
+    "errors": []
+  },
+  {
+    "page": "index",
+    "width": 1280,
+    "clientWidth": 1280,
+    "scrollWidth": 1280,
+    "overflow": [],
+    "tooSmall": [],
+    "missingTargets": [],
+    "missingAnchors": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Khoảnh khắc tốt nghiệp, lịch hẹn rõ ràng"
+      },
+      {
+        "tag": "H2",
+        "text": "Dịch vụ chụp ảnh"
+      },
+      {
+        "tag": "H3",
+        "text": "Kỷ yếu lớp"
+      },
+      {
+        "tag": "H3",
+        "text": "Tốt nghiệp"
+      },
+      {
+        "tag": "H3",
+        "text": "Chân dung/CV"
+      },
+      {
+        "tag": "H2",
+        "text": "Ảnh mẫu minh họa"
+      },
+      {
+        "tag": "H2",
+        "text": "Khách hàng nói gì"
+      },
+      {
+        "tag": "H2",
+        "text": "Linh hỏi về lịch 24/10"
+      }
+    ],
+    "labels": [
+      {
+        "id": "new-message",
+        "labels": 1
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/yearbook.svg",
+        "alt": "Minh họa lớp học và nhóm học sinh trong ảnh kỷ yếu",
+        "loaded": true
+      },
+      {
+        "src": "assets/graduation.svg",
+        "alt": "Minh họa mũ tốt nghiệp và buổi chụp ảnh cá nhân",
+        "loaded": true
+      },
+      {
+        "src": "assets/portrait.svg",
+        "alt": "Minh họa bố cục ảnh chân dung chuyên nghiệp",
+        "loaded": true
+      },
+      {
+        "src": "assets/graduation.svg",
+        "alt": "Bố cục minh họa cho gói tốt nghiệp với mũ và nền ngoài trời",
+        "loaded": true
+      },
+      {
+        "src": "assets/yearbook.svg",
+        "alt": "Bố cục minh họa cho gói kỷ yếu lớp trong không gian lớp học",
+        "loaded": true
+      }
+    ],
+    "bodyFont": "16px",
+    "semanticIssues": [],
+    "errors": []
+  },
+  {
+    "page": "advice",
+    "width": 360,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "overflow": [],
+    "tooSmall": [],
+    "missingTargets": [],
+    "missingAnchors": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Đã thống nhất giờ chụp với Linh"
+      },
+      {
+        "tag": "H2",
+        "text": "Hội thoại"
+      },
+      {
+        "tag": "H2",
+        "text": "Lịch đã được chốt trong chat"
+      },
+      {
+        "tag": "H2",
+        "text": "Booking mới · GS-1024"
+      },
+      {
+        "tag": "H2",
+        "text": "Lịch nguồn lực"
+      },
+      {
+        "tag": "H3",
+        "text": "Nhân sự và phòng"
+      },
+      {
+        "tag": "H3",
+        "text": "Thời gian đề xuất"
+      }
+    ],
+    "labels": [
+      {
+        "id": "admin-message",
+        "labels": 1
+      },
+      {
+        "id": "customer",
+        "labels": 1
+      },
+      {
+        "id": "shoot-type",
+        "labels": 1
+      },
+      {
+        "id": "package",
+        "labels": 1
+      },
+      {
+        "id": "date",
+        "labels": 1
+      },
+      {
+        "id": "makeup",
+        "labels": 1
+      },
+      {
+        "id": "shoot",
+        "labels": 1
+      },
+      {
+        "id": "price",
+        "labels": 1
+      },
+      {
+        "id": "deposit",
+        "labels": 1
+      }
+    ],
+    "images": [],
+    "bodyFont": "16px",
+    "semanticIssues": [],
+    "errors": []
+  },
+  {
+    "page": "advice",
+    "width": 768,
+    "clientWidth": 768,
+    "scrollWidth": 768,
+    "overflow": [],
+    "tooSmall": [],
+    "missingTargets": [],
+    "missingAnchors": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Đã thống nhất giờ chụp với Linh"
+      },
+      {
+        "tag": "H2",
+        "text": "Hội thoại"
+      },
+      {
+        "tag": "H2",
+        "text": "Lịch đã được chốt trong chat"
+      },
+      {
+        "tag": "H2",
+        "text": "Booking mới · GS-1024"
+      },
+      {
+        "tag": "H2",
+        "text": "Lịch nguồn lực"
+      },
+      {
+        "tag": "H3",
+        "text": "Nhân sự và phòng"
+      },
+      {
+        "tag": "H3",
+        "text": "Thời gian đề xuất"
+      }
+    ],
+    "labels": [
+      {
+        "id": "admin-message",
+        "labels": 1
+      },
+      {
+        "id": "customer",
+        "labels": 1
+      },
+      {
+        "id": "shoot-type",
+        "labels": 1
+      },
+      {
+        "id": "package",
+        "labels": 1
+      },
+      {
+        "id": "date",
+        "labels": 1
+      },
+      {
+        "id": "makeup",
+        "labels": 1
+      },
+      {
+        "id": "shoot",
+        "labels": 1
+      },
+      {
+        "id": "price",
+        "labels": 1
+      },
+      {
+        "id": "deposit",
+        "labels": 1
+      }
+    ],
+    "images": [],
+    "bodyFont": "16px",
+    "semanticIssues": [],
+    "errors": []
+  },
+  {
+    "page": "advice",
+    "width": 1280,
+    "clientWidth": 1280,
+    "scrollWidth": 1280,
+    "overflow": [],
+    "tooSmall": [],
+    "missingTargets": [],
+    "missingAnchors": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Đã thống nhất giờ chụp với Linh"
+      },
+      {
+        "tag": "H2",
+        "text": "Hội thoại"
+      },
+      {
+        "tag": "H2",
+        "text": "Lịch đã được chốt trong chat"
+      },
+      {
+        "tag": "H2",
+        "text": "Booking mới · GS-1024"
+      },
+      {
+        "tag": "H2",
+        "text": "Lịch nguồn lực"
+      },
+      {
+        "tag": "H3",
+        "text": "Nhân sự và phòng"
+      },
+      {
+        "tag": "H3",
+        "text": "Thời gian đề xuất"
+      }
+    ],
+    "labels": [
+      {
+        "id": "admin-message",
+        "labels": 1
+      },
+      {
+        "id": "customer",
+        "labels": 1
+      },
+      {
+        "id": "shoot-type",
+        "labels": 1
+      },
+      {
+        "id": "package",
+        "labels": 1
+      },
+      {
+        "id": "date",
+        "labels": 1
+      },
+      {
+        "id": "makeup",
+        "labels": 1
+      },
+      {
+        "id": "shoot",
+        "labels": 1
+      },
+      {
+        "id": "price",
+        "labels": 1
+      },
+      {
+        "id": "deposit",
+        "labels": 1
+      }
+    ],
+    "images": [],
+    "bodyFont": "16px",
+    "semanticIssues": [],
+    "errors": []
+  },
+  {
+    "page": "review",
+    "width": 360,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "overflow": [],
+    "tooSmall": [],
+    "missingTargets": [],
+    "missingAnchors": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Lịch chụp của tôi"
+      },
+      {
+        "tag": "H2",
+        "text": "Tuần 19–25/10/2026"
+      },
+      {
+        "tag": "H2",
+        "text": "Mốc giờ của Linh"
+      },
+      {
+        "tag": "H3",
+        "text": "Giờ yêu cầu ban đầu"
+      },
+      {
+        "tag": "H3",
+        "text": "Trang điểm · 13:00–14:00"
+      },
+      {
+        "tag": "H3",
+        "text": "Chụp ảnh · 14:00–16:00"
+      },
+      {
+        "tag": "H2",
+        "text": "Chi tiết cuộc hẹn"
+      },
+      {
+        "tag": "H2",
+        "text": "Thanh toán để giữ lịch"
+      }
+    ],
+    "labels": [],
+    "images": [],
+    "bodyFont": "16px",
+    "semanticIssues": [],
+    "errors": []
+  },
+  {
+    "page": "review",
+    "width": 768,
+    "clientWidth": 768,
+    "scrollWidth": 768,
+    "overflow": [],
+    "tooSmall": [],
+    "missingTargets": [],
+    "missingAnchors": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Lịch chụp của tôi"
+      },
+      {
+        "tag": "H2",
+        "text": "Tuần 19–25/10/2026"
+      },
+      {
+        "tag": "H2",
+        "text": "Mốc giờ của Linh"
+      },
+      {
+        "tag": "H3",
+        "text": "Giờ yêu cầu ban đầu"
+      },
+      {
+        "tag": "H3",
+        "text": "Trang điểm · 13:00–14:00"
+      },
+      {
+        "tag": "H3",
+        "text": "Chụp ảnh · 14:00–16:00"
+      },
+      {
+        "tag": "H2",
+        "text": "Chi tiết cuộc hẹn"
+      },
+      {
+        "tag": "H2",
+        "text": "Thanh toán để giữ lịch"
+      }
+    ],
+    "labels": [],
+    "images": [],
+    "bodyFont": "16px",
+    "semanticIssues": [],
+    "errors": []
+  },
+  {
+    "page": "review",
+    "width": 1280,
+    "clientWidth": 1280,
+    "scrollWidth": 1280,
+    "overflow": [],
+    "tooSmall": [],
+    "missingTargets": [],
+    "missingAnchors": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Lịch chụp của tôi"
+      },
+      {
+        "tag": "H2",
+        "text": "Tuần 19–25/10/2026"
+      },
+      {
+        "tag": "H2",
+        "text": "Mốc giờ của Linh"
+      },
+      {
+        "tag": "H3",
+        "text": "Giờ yêu cầu ban đầu"
+      },
+      {
+        "tag": "H3",
+        "text": "Trang điểm · 13:00–14:00"
+      },
+      {
+        "tag": "H3",
+        "text": "Chụp ảnh · 14:00–16:00"
+      },
+      {
+        "tag": "H2",
+        "text": "Chi tiết cuộc hẹn"
+      },
+      {
+        "tag": "H2",
+        "text": "Thanh toán để giữ lịch"
+      }
+    ],
+    "labels": [],
+    "images": [],
+    "bodyFont": "16px",
+    "semanticIssues": [],
+    "errors": []
+  }
+]

@@ -1,0 +1,3 @@
+JavaScript: disabled
+index.html -> advice.html: PASS
+advice.html form -> review.html: PASS

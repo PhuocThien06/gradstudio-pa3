@@ -1,0 +1,8 @@
+W3C Nu Validator — index.html
+Checked: 2026-11-11T07:19:06.090172+00:00
+Endpoint: https://validator.w3.org/nu/?out=json
+Input method: multipart file upload (file field)
+Validator version: 26.11.10
+Errors: 0
+Warnings/info: 0
+
