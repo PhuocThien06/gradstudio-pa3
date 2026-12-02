@@ -9,7 +9,8 @@ import { spawn } from "node:child_process";
 const root = path.resolve(fileURLToPath(new URL("../", import.meta.url)));
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
-const apiPort = 3401,
+const useVitePreview = process.env.VERIFY_VITE_PREVIEW === "1";
+const apiPort = useVitePreview ? 3001 : 3401,
   webPort = 4473,
   base = `http://127.0.0.1:${webPort}`,
   apiBase = `http://127.0.0.1:${apiPort}`;
@@ -24,6 +25,8 @@ const report = {
   outsideRequests: [],
   requests: [],
   htmlValidation: [],
+  serverType: useVitePreview ? "vite preview" : "built-in static server",
+  consoleMessages: [],
 };
 let mock, web, browser, context, page;
 const log = (name, detail = "") => {
@@ -35,9 +38,9 @@ const output = (name, data) =>
     path.join(root, "evidence", name),
     typeof data === "string" ? data : JSON.stringify(data, null, 2),
   );
-function launch(script, env) {
+function launch(script, env, args = []) {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [script], {
+    const child = spawn(process.execPath, [script, ...args], {
       cwd: root,
       env: { ...process.env, ...env },
       stdio: ["ignore", "pipe", "pipe"],
@@ -312,10 +315,20 @@ try {
     PORT: String(apiPort),
     MOCK_MODE: "normal",
   });
-  web = await launch("tools/serve.mjs", {
-    WEB_PORT: String(webPort),
-    API_PORT: String(apiPort),
-  });
+  web = useVitePreview
+    ? await launch("client/node_modules/vite/bin/vite.js", {}, [
+        "preview",
+        "client",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        String(webPort),
+        "--strictPort",
+      ])
+    : await launch("tools/serve.mjs", {
+        WEB_PORT: String(webPort),
+        API_PORT: String(apiPort),
+      });
   const contract = spawn(
     process.execPath,
     [
@@ -356,6 +369,19 @@ try {
   });
   page = await context.newPage();
   page.on("pageerror", (e) => report.consoleErrors.push(e.message));
+  page.on("console", (message) => {
+    if (["error", "warning"].includes(message.type())) {
+      const text = message.text();
+      report.consoleMessages.push({
+        type: message.type(),
+        text,
+        expectedNetworkFailure:
+          /Failed to load resource:.*status of (400|401|403|404|409|413|500)/.test(
+            text,
+          ) || /net::ERR_ABORTED/.test(text),
+      });
+    }
+  });
   page.on("request", (r) => {
     if (new URL(r.url()).pathname.startsWith("/api/"))
       report.requests.push({
@@ -382,6 +408,18 @@ try {
   await goto("/admin");
   await page.waitForURL("**/forbidden");
   log("G2 role guard");
+  await page
+    .getByRole("link", { name: "Về không gian của tôi", exact: true })
+    .first()
+    .click();
+  await page.waitForURL("**/account");
+  await page.getByRole("link", { name: "Tư vấn", exact: true }).click();
+  await page.waitForURL("**/conversations");
+  await page.goBack();
+  await page.waitForURL("**/account");
+  await page.goForward();
+  await page.waitForURL("**/conversations");
+  log("G2 browser Back and Forward through app links");
   await goto("/conversations");
   await page
     .getByLabel("Loại chụp", { exact: true })
@@ -686,6 +724,11 @@ try {
             .getByText("Đang tải dữ liệu…", { exact: true })
             .first()
             .waitFor();
+          assert.equal(
+            await page.locator("h1").count(),
+            1,
+            "Heading during loading: " + route,
+          );
           await page
             .getByText("Đang tải dữ liệu…", { exact: true })
             .first()
@@ -697,20 +740,35 @@ try {
             .getByRole("button", { name: "Thử lại", exact: true })
             .first()
             .waitFor();
+          assert.equal(
+            await page.locator("h1").count(),
+            1,
+            "Heading during error: " + route,
+          );
           await mode("normal");
           while (
             await page
               .getByRole("button", { name: "Thử lại", exact: true })
               .count()
           ) {
-            const previousErrors=await page.getByRole("button",{name:"Thử lại",exact:true}).count();
-            const replied=page.waitForResponse(r=>r.url().startsWith(base+"/api/")&&r.status()===200);
+            const previousErrors = await page
+              .getByRole("button", { name: "Thử lại", exact: true })
+              .count();
+            const replied = page.waitForResponse(
+              (r) => r.url().startsWith(base + "/api/") && r.status() === 200,
+            );
             await page
               .getByRole("button", { name: "Thử lại", exact: true })
               .first()
               .click();
             await replied;
-            await page.waitForFunction(previous => [...document.querySelectorAll('button')].filter(b=>b.textContent==='Thử lại').length<previous,previousErrors);
+            await page.waitForFunction(
+              (previous) =>
+                [...document.querySelectorAll("button")].filter(
+                  (b) => b.textContent === "Thử lại",
+                ).length < previous,
+              previousErrors,
+            );
             await page
               .getByText("Đang tải dữ liệu…", { exact: true })
               .first()
@@ -788,6 +846,14 @@ try {
   );
   log("Negative API cases", "401,403,404,400,409 and max-photo enforcement");
   assert.equal(report.consoleErrors.length, 0, "Browser console errors");
+  report.unexpectedConsoleMessages = report.consoleMessages.filter(
+    (message) => !message.expectedNetworkFailure,
+  );
+  assert.equal(
+    report.unexpectedConsoleMessages.length,
+    0,
+    "Unexpected console warnings/errors",
+  );
   assert.equal(
     report.outsideRequests.length,
     0,

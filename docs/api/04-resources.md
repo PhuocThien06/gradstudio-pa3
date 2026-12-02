@@ -63,8 +63,8 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
     "fields": {
       "date": "Chọn ngày hợp lệ.",
       "makeupStart": "Chọn giờ hợp lệ (HH:mm).",
-      "shootStart": "Bắt đầu chụp sau trang điểm đúng 1 giờ.",
-      "shootEnd": "Gói chụp kéo dài đúng 2 giờ.",
+      "shootStart": "Chọn giờ hợp lệ (HH:mm).",
+      "shootEnd": "Chọn giờ hợp lệ (HH:mm).",
       "makeupArtistId": "Chọn nhân viên trang điểm.",
       "photographerId": "Chọn nhiếp ảnh gia.",
       "roomId": "Chọn phòng hợp lệ."
