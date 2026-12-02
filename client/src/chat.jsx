@@ -29,6 +29,7 @@ const addHour = (t, n) => {
   const [h, m] = t.split(":").map(Number);
   return `${String((h + n) % 24).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 };
+const minutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
 export function validateSchedule(v, resources) {
   const errors = {
     date: dateError(v.date),
@@ -42,13 +43,13 @@ export function validateSchedule(v, resources) {
   if (
     !errors.makeupStart &&
     !errors.shootStart &&
-    addHour(v.makeupStart, 1) !== v.shootStart
+    minutes(v.shootStart) - minutes(v.makeupStart) !== 60
   )
     errors.shootStart = "Bắt đầu chụp sau trang điểm đúng 1 giờ.";
   if (
     !errors.shootStart &&
     !errors.shootEnd &&
-    addHour(v.shootStart, 2) !== v.shootEnd
+    minutes(v.shootEnd) - minutes(v.shootStart) !== 120
   )
     errors.shootEnd = "Buổi chụp kéo dài đúng 2 giờ.";
   if (

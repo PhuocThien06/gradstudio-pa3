@@ -17,6 +17,13 @@ import {
 } from "./core";
 export function Home() {
   const r = useResource("/api/catalogue");
+  if (r.loading || r.error) {
+    return (
+      <Page title="GradStudio">
+        <Data resource={r}>{() => null}</Data>
+      </Page>
+    );
+  }
   return (
     <Data resource={r}>
       {(d) => (
