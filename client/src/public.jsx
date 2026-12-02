@@ -140,7 +140,7 @@ export function Home() {
               {d.reviews.length ? (
                 d.reviews.map((v) => (
                   <figure className="review" key={v.id}>
-                    <p aria-label={v.rating + " trên 5 sao"}>
+                    <p role="img" aria-label={v.rating + " trên 5 sao"}>
                       {"★".repeat(v.rating)}
                     </p>
                     <blockquote>{v.text}</blockquote>
@@ -217,7 +217,7 @@ export function Login() {
               body: v,
             });
             auth.login(s);
-            const from = location.state?.from;
+            const from = new URLSearchParams(location.search).get("returnTo");
             navigate(
               from?.startsWith("/") && !from.startsWith("//")
                 ? from

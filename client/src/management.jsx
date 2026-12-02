@@ -83,7 +83,7 @@ export function StaffHome() {
                   <Schedule schedule={j.schedule} />
                   <p>Địa điểm: {j.room}</p>
                   <Form
-                    key={j.id + "-" + j.status}
+                  key={j.id}
                     initial={{ status: j.status }}
                     validate={(v) => ({
                       status: ![

@@ -344,7 +344,7 @@ function AdminBooking({ booking: b, onUpdate }) {
                   công việc cùng lời nhắc liên quan.
                 </p>
                 <Form
-                  key={JSON.stringify(b.schedule)}
+                  key={b.id}
                   initial={b.schedule}
                   validate={validateSchedule}
                   submitLabel="Lưu lịch mới"
@@ -491,7 +491,7 @@ export function Gallery() {
               </Empty>
             ) : (
               <Form
-                key={b.id + "-" + b.selectedPhotoIds.join(",")}
+              key={b.id}
                 initial={{ photoIds: b.selectedPhotoIds }}
                 validate={(v) => ({
                   photoIds:

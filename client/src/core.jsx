@@ -13,7 +13,6 @@ import {
   NavLink,
   Outlet,
   useLocation,
-  useNavigate,
 } from "react-router-dom";
 
 const AuthContext = createContext(null);
@@ -170,8 +169,7 @@ export function Guard({ roles }) {
   if (!user)
     return (
       <Navigate
-        to="/login"
-        state={{ from: location.pathname + location.search }}
+        to={"/login?returnTo=" + encodeURIComponent(location.pathname + location.search)}
         replace
       />
     );
@@ -180,7 +178,6 @@ export function Guard({ roles }) {
 }
 export function Layout() {
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
   const location = useLocation();
   useEffect(() => {
     document.getElementById("main")?.focus();
