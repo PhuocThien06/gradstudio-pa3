@@ -29,7 +29,7 @@ const addHour = (t, n) => {
   const [h, m] = t.split(":").map(Number);
   return `${String((h + n) % 24).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 };
-export function validateSchedule(v) {
+export function validateSchedule(v, resources) {
   const errors = {
     date: dateError(v.date),
     makeupStart: timeError(v.makeupStart),
@@ -51,6 +51,7 @@ export function validateSchedule(v) {
     addHour(v.shootStart, 2) !== v.shootEnd
   )
     errors.shootEnd = "Buổi chụp kéo dài đúng 2 giờ.";
+  if (resources?.hours && !errors.makeupStart && !errors.shootEnd && (v.makeupStart < resources.hours.openingTime || v.shootEnd > resources.hours.closingTime)) errors.makeupStart = `Giờ làm việc ${resources.hours.openingTime}–${resources.hours.closingTime}.`;
   return errors;
 }
 export function ScheduleFields({ form: f, resources }) {
@@ -147,7 +148,7 @@ export function ConversationList() {
               ))}
             </div>
           ) : (
-            <Empty>Chưa có hội thoại. Gửi yêu cầu bên dưới để bắt đầu.</Empty>
+            <Empty>{admin ? 'Chưa có hội thoại của khách hàng.' : 'Chưa có hội thoại. Gửi yêu cầu bên dưới để bắt đầu.'}</Empty>
           )
         }
       </Data>
@@ -302,7 +303,7 @@ export function ConversationDetail() {
               <div className="messages" role="log" aria-label="Tin nhắn tư vấn">
                 {c.messages.length ? (
                   c.messages.map((m) => (
-                    <article
+                    <div
                       className={
                         "message " + (m.senderId === user.id ? "mine" : "")
                       }
@@ -315,7 +316,7 @@ export function ConversationDetail() {
                           timeZone: "Asia/Ho_Chi_Minh",
                         })}
                       </time>
-                    </article>
+                    </div>
                   ))
                 ) : (
                   <Empty>Chưa có tin nhắn.</Empty>
@@ -491,7 +492,7 @@ export function AvailabilityTool({
       </p>
       <Form
         initial={initial}
-        validate={validateSchedule}
+        validate={v => validateSchedule(v, resources)}
         submitLabel="Kiểm tra xung đột"
         disabledReason={disabledReason}
         successMessage="Đã kiểm tra tài nguyên."

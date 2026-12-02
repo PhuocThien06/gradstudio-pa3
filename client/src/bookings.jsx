@@ -346,7 +346,7 @@ function AdminBooking({ booking: b, onUpdate }) {
                 <Form
                   key={b.id}
                   initial={b.schedule}
-                  validate={validateSchedule}
+                  validate={v => validateSchedule(v, d)}
                   submitLabel="Lưu lịch mới"
                   disabledReason={
                     closed ? "Booking đã kết thúc, không thể đổi lịch." : null
