@@ -860,8 +860,8 @@ try {
     "External runtime dependencies",
   );
   assert(
-    report.htmlValidation.every((x) => !x.errors?.length),
-    "W3C HTML errors",
+    process.env.CHECK_W3C !== "1" || report.htmlValidation.every((x) => x.status === 200 && !x.errors.length && !x.warnings.length),
+    "W3C HTML unavailable or failed; revalidate the saved rendered documents rather than treating unavailable as passed",
   );
   report.passed = true;
   console.log("ALL CHECKS PASSED");

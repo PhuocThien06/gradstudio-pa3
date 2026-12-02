@@ -115,6 +115,14 @@ try {
   report.checks.push(
     "Opening hours from API are validated before sending and input stays editable",
   );
+  await page.getByLabel("Bắt đầu trang điểm", {exact:true}).fill("23:00");
+  await page.getByLabel("Bắt đầu chụp", {exact:true}).fill("00:00");
+  await page.getByLabel("Kết thúc chụp", {exact:true}).fill("02:00");
+  const overnightBefore=posts;
+  await page.getByRole("button", {name:"Kiểm tra xung đột",exact:true}).click();
+  await page.getByText("Bắt đầu chụp sau trang điểm đúng 1 giờ.",{exact:true}).waitFor();
+  assert.equal(posts,overnightBefore);
+  report.checks.push("Overnight rollover is rejected on the client before an availability request");
   report.passed = true;
   console.log("PASS FORMS", report.checks.length, "focused behavior checks");
 } catch (e) {
