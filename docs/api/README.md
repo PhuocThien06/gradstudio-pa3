@@ -1,6 +1,6 @@
 # GradStudio API contract v1
 
-Base path: `/api`. JSON UTF-8. No query parameters are supported; unknown queries are ignored. Authorization: `Bearer <token>` on every authenticated request, including public requests when signed in. Stable mock tokens use `token-<user.id>`. Roles come from the server token lookup.
+Base path: `/api`. JSON UTF-8. Every mutation body must be a JSON object; null, arrays and primitive values return 400 with error.fields.body. No query parameters are supported; unknown queries are ignored. Authorization: `Bearer <token>` on every authenticated request, including public requests when signed in. Stable mock tokens use `token-<user.id>`. Roles come from the server token lookup.
 
 ## Shared error shape and codes
 
@@ -227,6 +227,7 @@ normal: 150ms; slow: 2000ms; error: 500 for everything except login; empty: recu
 
 ## Changes
 
+- 2026-12-02: Clarified shared object-body requirement after negative testing found null caused 500; repair returns the already specified 400 validation envelope, before changing mock parsing.
 - 2026-12-02: Resource response gains current opening/closing hours for client validation; see 04-resources.md. Contract committed before the corresponding implementation.
 - 2026-12-02: Corrected four over-broad role labels in the index to match the specified resource callers and server authorization. Request/response shapes and endpoint behavior are unchanged.
 - 2026-12-02: Corrected ordered response examples after reviewing checker notes; no API behavior changed. Formatting-only mock changes improve readability.
