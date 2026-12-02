@@ -21,7 +21,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"conversations":[{"id":"...","customerId":"u-linh","customerName":"Linh","status":"...","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"...","senderId":"...","senderName":"...","text":"...","sentAt":"..."}],"proposals":[],"bookingId":null}]}
+{"conversations":[{"id":"c-linh","customerId":"u-linh","customerName":"Linh","status":"Chưa trả lời","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"m-1","senderId":"u-linh","senderName":"Linh","text":"Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?","sentAt":"..."}],"proposals":[],"bookingId":null}]}
 ```
 
 ## GET /api/conversations/c-linh
@@ -43,7 +43,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"conversation":{"id":"...","customerId":"u-linh","customerName":"Linh","status":"...","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"...","senderId":"...","senderName":"...","text":"...","sentAt":"..."}],"proposals":[],"bookingId":null}}
+{"conversation":{"id":"c-linh","customerId":"u-linh","customerName":"Linh","status":"Chưa trả lời","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"m-1","senderId":"u-linh","senderName":"Linh","text":"Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?","sentAt":"..."}],"proposals":[],"bookingId":null}}
 ```
 
 ## POST /api/conversations
@@ -66,7 +66,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"conversation":{"id":"...","customerId":"u-linh","customerName":"Linh","status":"...","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"...","senderId":"...","senderName":"...","text":"...","sentAt":"..."}],"proposals":[],"bookingId":null}}
+{"conversation":{"id":"c-2","customerId":"u-linh","customerName":"Linh","status":"Chưa trả lời","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"m-2","senderId":"u-linh","senderName":"Linh","text":"Tôi muốn tư vấn thêm.","sentAt":"..."}],"proposals":[],"bookingId":null}}
 ```
 
 ## POST /api/conversations/c-linh/messages
@@ -89,7 +89,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"conversation":{"id":"...","customerId":"u-linh","customerName":"Linh","status":"Đang tư vấn","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"...","senderId":"...","senderName":"...","text":"...","sentAt":"..."}],"proposals":[],"bookingId":null}}
+{"conversation":{"id":"c-linh","customerId":"u-linh","customerName":"Linh","status":"Đang tư vấn","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"m-1","senderId":"u-linh","senderName":"Linh","text":"Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?","sentAt":"..."},{"id":"m-3","senderId":"u-thao","senderName":"Thảo","text":"Studio sẽ kiểm tra tài nguyên.","sentAt":"..."}],"proposals":[],"bookingId":null}}
 ```
 
 ## Error answer examples
@@ -125,5 +125,7 @@ All applicable errors preserve this envelope; field keys correspond to the inval
 ```
 
 ## Changes
+
+- 2026-12-02: Corrected initial illustrative list lengths, proposal history and payment booleans to the contract's ordered examples after reviewing contract-check notes. No endpoint or API behavior changed; variable timestamps and data URIs remain explicit wildcards.
 
 - 2026-12-02: Initial contract, committed before mock and React callers.

@@ -21,7 +21,7 @@ Authorization: Bearer {{token:tuan}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"jobs":[{"id":"...","bookingId":"...","staffId":"...","role":"...","status":"...","customerName":"Linh","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"room":"Phòng B"}]}
+{"jobs":[{"id":"job-GS-1023-u-tuan","bookingId":"GS-1023","staffId":"u-tuan","role":"Chụp ảnh và chỉnh sửa","status":"Hoàn thành","customerName":"Linh","schedule":{"date":"2026-10-23","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"room":"Phòng B"},{"id":"job-GS-1024-u-tuan","bookingId":"GS-1024","staffId":"u-tuan","role":"Chụp ảnh và chỉnh sửa","status":"Chưa bắt đầu","customerName":"Linh","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"room":"Phòng B"}]}
 ```
 
 ## PATCH /api/jobs/job-GS-1024-u-tuan
@@ -44,7 +44,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"job":{"id":"...","bookingId":"...","staffId":"...","role":"...","status":"Hoàn thành","customerName":"Linh","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"room":"Phòng B"}}
+{"job":{"id":"job-GS-1024-u-tuan","bookingId":"GS-1024","staffId":"u-tuan","role":"Chụp ảnh và chỉnh sửa","status":"Hoàn thành","customerName":"Linh","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"room":"Phòng B"}}
 ```
 
 ## POST /api/bookings/GS-1024/previews
@@ -67,7 +67,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"booking":{"id":"...","customerId":"u-linh","customerName":"Linh","conversationId":"...","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"...","depositPaid":false,"balancePaid":false,"shootDone":false,"photos":[{"id":"...","name":"...","url":"..."}],"selectedPhotoIds":[],"finalUrl":null}}
+{"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":false,"shootDone":true,"photos":[{"id":"photo-GS-1024-1","name":"preview.png","url":"..."}],"selectedPhotoIds":[],"finalUrl":null}}
 ```
 
 ## Error answer examples
@@ -103,5 +103,7 @@ All applicable errors preserve this envelope; field keys correspond to the inval
 ```
 
 ## Changes
+
+- 2026-12-02: Corrected initial illustrative list lengths, proposal history and payment booleans to the contract's ordered examples after reviewing contract-check notes. No endpoint or API behavior changed; variable timestamps and data URIs remain explicit wildcards.
 
 - 2026-12-02: Initial contract, committed before mock and React callers.

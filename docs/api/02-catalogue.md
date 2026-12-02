@@ -20,7 +20,7 @@ GET /api/catalogue
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"studio":{"name":"GradStudio","tagline":"...","description":"...","address":"..."},"services":[{"id":"...","name":"...","description":"...","fromPrice":350000,"unit":"...","image":"..."}],"packages":[{"id":"premium","name":"Gói Tốt nghiệp Premium","price":1800000,"durationHours":2,"photoLimit":30,"description":"..."}],"extras":[{"id":"makeup","name":"...","description":"..."}],"photos":[{"id":"...","name":"...","url":"..."}],"reviews":[{"id":"...","name":"...","rating":5,"text":"..."}],"shootTypes":["..."]}
+{"studio":{"name":"GradStudio","tagline":"Một chặng đường. Ngàn kỷ niệm.","description":"Lưu lại phiên bản rực rỡ nhất của bạn, trước khi hành trình mới bắt đầu.","address":"Studio trung tâm · TP. Hồ Chí Minh"},"services":[{"id":"yearbook","name":"Kỷ yếu lớp","description":"Cùng nhau giữ lại những năm tháng đẹp nhất.","fromPrice":350000,"unit":"/ người","image":"..."},{"id":"graduation","name":"Tốt nghiệp","description":"Một dấu mốc xứng đáng được kể theo cách của bạn.","fromPrice":1800000,"unit":"/ gói","image":"..."},{"id":"portrait","name":"Chân dung / CV","description":"Tự tin bước vào hành trình sự nghiệp.","fromPrice":690000,"unit":"/ gói","image":"..."}],"packages":[{"id":"premium","name":"Gói Tốt nghiệp Premium","price":1800000,"durationHours":2,"photoLimit":30,"description":"2 giờ chụp · 30 ảnh chỉnh sửa · toàn bộ ảnh gốc. Make-up theo yêu cầu trong gói minh họa."}],"extras":[{"id":"makeup","name":"Make-up","description":"Trang điểm theo phong cách riêng."},{"id":"costume","name":"Thuê trang phục","description":"Áo cử nhân và phụ kiện theo lịch tư vấn."}],"photos":[{"id":"photo-seed-1","name":"Khoảnh khắc 01","url":"..."},{"id":"photo-seed-2","name":"Khoảnh khắc 02","url":"..."},{"id":"photo-seed-3","name":"Khoảnh khắc 03","url":"..."}],"reviews":[{"id":"review-1","name":"Minh Anh","rating":5,"text":"Được tư vấn rõ từng mốc giờ, mình chỉ cần đến và tận hưởng buổi chụp."},{"id":"review-2","name":"Hoàng Nam","rating":5,"text":"Chọn ảnh và nhận file ngay trong lịch chụp, rất thuận tiện."}],"shootTypes":["Tốt nghiệp cá nhân","Kỷ yếu lớp","Chân dung / CV"]}
 ```
 
 ## Error answer examples
@@ -56,5 +56,7 @@ All applicable errors preserve this envelope; field keys correspond to the inval
 ```
 
 ## Changes
+
+- 2026-12-02: Corrected initial illustrative list lengths, proposal history and payment booleans to the contract's ordered examples after reviewing contract-check notes. No endpoint or API behavior changed; variable timestamps and data URIs remain explicit wildcards.
 
 - 2026-12-02: Initial contract, committed before mock and React callers.

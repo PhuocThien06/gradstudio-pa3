@@ -21,7 +21,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"reminders":[{"id":"...","bookingId":"...","sendAt":"...","channels":["email","account"],"emailStatus":"Đã gửi","text":"..."}]}
+{"reminders":[{"id":"reminder-GS-1023","bookingId":"GS-1023","sendAt":"2026-10-22T06:00:00.000Z","channels":["email","account"],"emailStatus":"Đã gửi","text":"Linh vui lòng đến lúc 13:00 ngày 2026-10-23 để trang điểm; chụp 14:00–16:00 tại Phòng B."},{"id":"reminder-GS-1024","bookingId":"GS-1024","sendAt":"2026-10-23T06:00:00.000Z","channels":["email","account"],"emailStatus":"Đã gửi","text":"Linh vui lòng đến lúc 13:00 ngày 2026-10-24 để trang điểm; chụp 14:00–16:00 tại Phòng B."}]}
 ```
 
 ## Error answer examples
@@ -57,5 +57,7 @@ All applicable errors preserve this envelope; field keys correspond to the inval
 ```
 
 ## Changes
+
+- 2026-12-02: Corrected initial illustrative list lengths, proposal history and payment booleans to the contract's ordered examples after reviewing contract-check notes. No endpoint or API behavior changed; variable timestamps and data URIs remain explicit wildcards.
 
 - 2026-12-02: Initial contract, committed before mock and React callers.

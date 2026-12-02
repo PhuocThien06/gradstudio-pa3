@@ -22,7 +22,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"payment":{"id":"...","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"...","redirectUrl":"...","returnUrl":"..."}}
+{"payment":{"id":"pay-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"pending","redirectUrl":"/payments/pay-1","returnUrl":"/payments/result?id=pay-1"}}
 ```
 
 ## GET /api/payments/pay-1
@@ -44,7 +44,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"payment":{"id":"...","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"...","redirectUrl":"...","returnUrl":"..."}}
+{"payment":{"id":"pay-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"pending","redirectUrl":"/payments/pay-1","returnUrl":"/payments/result?id=pay-1"}}
 ```
 
 ## POST /api/payments/pay-1/result
@@ -67,7 +67,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"payment":{"id":"...","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"failed","redirectUrl":"...","returnUrl":"..."},"booking":{"id":"...","customerId":"u-linh","customerName":"Linh","conversationId":"...","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"...","depositPaid":false,"balancePaid":false,"shootDone":false,"photos":[],"selectedPhotoIds":[],"finalUrl":null},"message":"..."}
+{"payment":{"id":"pay-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"failed","redirectUrl":"/payments/pay-1","returnUrl":"/payments/result?id=pay-1"},"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Chờ cọc 30%","depositPaid":false,"balancePaid":false,"shootDone":false,"photos":[],"selectedPhotoIds":[],"finalUrl":null},"message":"Thanh toán thất bại. Bạn chưa bị ghi nhận khoản thanh toán; có thể thử lại."}
 ```
 
 ## POST /api/bookings/GS-1024/payments
@@ -90,7 +90,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"payment":{"id":"...","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"...","redirectUrl":"...","returnUrl":"..."}}
+{"payment":{"id":"pay-2","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"pending","redirectUrl":"/payments/pay-2","returnUrl":"/payments/result?id=pay-2"}}
 ```
 
 ## POST /api/payments/pay-2/result
@@ -113,7 +113,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"payment":{"id":"...","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"success","redirectUrl":"...","returnUrl":"..."},"booking":{"id":"...","customerId":"u-linh","customerName":"Linh","conversationId":"...","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":false,"shootDone":false,"photos":[],"selectedPhotoIds":[],"finalUrl":null},"message":"..."}
+{"payment":{"id":"pay-2","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"success","redirectUrl":"/payments/pay-2","returnUrl":"/payments/result?id=pay-2"},"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":false,"shootDone":false,"photos":[],"selectedPhotoIds":[],"finalUrl":null},"message":"Thanh toán thành công."}
 ```
 
 ## Error answer examples
@@ -149,5 +149,7 @@ All applicable errors preserve this envelope; field keys correspond to the inval
 ```
 
 ## Changes
+
+- 2026-12-02: Corrected initial illustrative list lengths, proposal history and payment booleans to the contract's ordered examples after reviewing contract-check notes. No endpoint or API behavior changed; variable timestamps and data URIs remain explicit wildcards.
 
 - 2026-12-02: Initial contract, committed before mock and React callers.

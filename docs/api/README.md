@@ -227,4 +227,5 @@ normal: 150ms; slow: 2000ms; error: 500 for everything except login; empty: recu
 
 ## Changes
 
+- 2026-12-02: Corrected ordered response examples after reviewing checker notes; no API behavior changed. Formatting-only mock changes improve readability.
 - 2026-12-02: Initial contract before mock and client callers.

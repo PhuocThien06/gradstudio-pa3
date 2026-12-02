@@ -58,4 +58,6 @@ All applicable errors preserve this envelope; field keys correspond to the inval
 
 ## Changes
 
+- 2026-12-02: Corrected initial illustrative list lengths, proposal history and payment booleans to the contract's ordered examples after reviewing contract-check notes. No endpoint or API behavior changed; variable timestamps and data URIs remain explicit wildcards.
+
 - 2026-12-02: Initial contract, committed before mock and React callers.

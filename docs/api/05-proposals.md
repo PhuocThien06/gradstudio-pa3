@@ -22,7 +22,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"conversation":{"id":"...","customerId":"u-linh","customerName":"Linh","status":"Đang tư vấn","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"...","senderId":"...","senderName":"...","text":"...","sentAt":"..."}],"proposals":[{"id":"...","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"decision":"pending"}],"bookingId":null}}
+{"conversation":{"id":"c-linh","customerId":"u-linh","customerName":"Linh","status":"Đang tư vấn","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"m-1","senderId":"u-linh","senderName":"Linh","text":"Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?","sentAt":"..."},{"id":"m-3","senderId":"u-thao","senderName":"Thảo","text":"Studio sẽ kiểm tra tài nguyên.","sentAt":"..."},{"id":"m-4","senderId":"u-thao","senderName":"Thảo","text":"Đề xuất: trang điểm 13:00–14:00, chụp 14:00–16:00 ngày 2026-10-24. Lịch chỉ được giữ sau khi cọc thành công.","sentAt":"..."}],"proposals":[{"id":"p-1","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"decision":"pending"}],"bookingId":null}}
 ```
 
 ## PATCH /api/conversations/c-linh/proposals/p-1
@@ -45,7 +45,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"conversation":{"id":"...","customerId":"u-linh","customerName":"Linh","status":"Đang tư vấn","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"...","senderId":"...","senderName":"...","text":"...","sentAt":"..."}],"proposals":[{"id":"...","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"decision":"declined"}],"bookingId":null}}
+{"conversation":{"id":"c-linh","customerId":"u-linh","customerName":"Linh","status":"Đang tư vấn","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"m-1","senderId":"u-linh","senderName":"Linh","text":"Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?","sentAt":"..."},{"id":"m-3","senderId":"u-thao","senderName":"Thảo","text":"Studio sẽ kiểm tra tài nguyên.","sentAt":"..."},{"id":"m-4","senderId":"u-thao","senderName":"Thảo","text":"Đề xuất: trang điểm 13:00–14:00, chụp 14:00–16:00 ngày 2026-10-24. Lịch chỉ được giữ sau khi cọc thành công.","sentAt":"..."},{"id":"m-5","senderId":"u-linh","senderName":"Linh","text":"Tôi chưa đồng ý, vui lòng tư vấn lịch khác.","sentAt":"..."}],"proposals":[{"id":"p-1","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"decision":"declined"}],"bookingId":null}}
 ```
 
 ## POST /api/conversations/c-linh/proposals
@@ -68,7 +68,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"conversation":{"id":"...","customerId":"u-linh","customerName":"Linh","status":"Đang tư vấn","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"...","senderId":"...","senderName":"...","text":"...","sentAt":"..."}],"proposals":[{"id":"...","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"decision":"pending"}],"bookingId":null}}
+{"conversation":{"id":"c-linh","customerId":"u-linh","customerName":"Linh","status":"Đang tư vấn","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"m-1","senderId":"u-linh","senderName":"Linh","text":"Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?","sentAt":"..."},{"id":"m-3","senderId":"u-thao","senderName":"Thảo","text":"Studio sẽ kiểm tra tài nguyên.","sentAt":"..."},{"id":"m-4","senderId":"u-thao","senderName":"Thảo","text":"Đề xuất: trang điểm 13:00–14:00, chụp 14:00–16:00 ngày 2026-10-24. Lịch chỉ được giữ sau khi cọc thành công.","sentAt":"..."},{"id":"m-5","senderId":"u-linh","senderName":"Linh","text":"Tôi chưa đồng ý, vui lòng tư vấn lịch khác.","sentAt":"..."},{"id":"m-6","senderId":"u-thao","senderName":"Thảo","text":"Đề xuất: trang điểm 13:00–14:00, chụp 14:00–16:00 ngày 2026-10-24. Lịch chỉ được giữ sau khi cọc thành công.","sentAt":"..."}],"proposals":[{"id":"p-1","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"decision":"declined"},{"id":"p-2","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"decision":"pending"}],"bookingId":null}}
 ```
 
 ## PATCH /api/conversations/c-linh/proposals/p-2
@@ -91,7 +91,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"conversation":{"id":"...","customerId":"u-linh","customerName":"Linh","status":"Đã chốt lịch","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"...","senderId":"...","senderName":"...","text":"...","sentAt":"..."}],"proposals":[{"id":"...","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"decision":"pending"},{"id":"...","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"decision":"accepted"}],"bookingId":null}}
+{"conversation":{"id":"c-linh","customerId":"u-linh","customerName":"Linh","status":"Đã chốt lịch","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"m-1","senderId":"u-linh","senderName":"Linh","text":"Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?","sentAt":"..."},{"id":"m-3","senderId":"u-thao","senderName":"Thảo","text":"Studio sẽ kiểm tra tài nguyên.","sentAt":"..."},{"id":"m-4","senderId":"u-thao","senderName":"Thảo","text":"Đề xuất: trang điểm 13:00–14:00, chụp 14:00–16:00 ngày 2026-10-24. Lịch chỉ được giữ sau khi cọc thành công.","sentAt":"..."},{"id":"m-5","senderId":"u-linh","senderName":"Linh","text":"Tôi chưa đồng ý, vui lòng tư vấn lịch khác.","sentAt":"..."},{"id":"m-6","senderId":"u-thao","senderName":"Thảo","text":"Đề xuất: trang điểm 13:00–14:00, chụp 14:00–16:00 ngày 2026-10-24. Lịch chỉ được giữ sau khi cọc thành công.","sentAt":"..."},{"id":"m-7","senderId":"u-linh","senderName":"Linh","text":"Tôi đồng ý với lịch đề xuất.","sentAt":"..."}],"proposals":[{"id":"p-1","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"decision":"declined"},{"id":"p-2","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"decision":"accepted"}],"bookingId":null}}
 ```
 
 ## Error answer examples
@@ -127,5 +127,7 @@ All applicable errors preserve this envelope; field keys correspond to the inval
 ```
 
 ## Changes
+
+- 2026-12-02: Corrected initial illustrative list lengths, proposal history and payment booleans to the contract's ordered examples after reviewing contract-check notes. No endpoint or API behavior changed; variable timestamps and data URIs remain explicit wildcards.
 
 - 2026-12-02: Initial contract, committed before mock and React callers.
