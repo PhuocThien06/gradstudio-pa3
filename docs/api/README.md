@@ -227,6 +227,7 @@ normal: 150ms; slow: 2000ms; error: 500 for everything except login; empty: recu
 
 ## Changes
 
+- 2026-12-02: Resource response gains current opening/closing hours for client validation; see 04-resources.md. Contract committed before the corresponding implementation.
 - 2026-12-02: Corrected four over-broad role labels in the index to match the specified resource callers and server authorization. Request/response shapes and endpoint behavior are unchanged.
 - 2026-12-02: Corrected ordered response examples after reviewing checker notes; no API behavior changed. Formatting-only mock changes improve readability.
 - 2026-12-02: Initial contract before mock and client callers.

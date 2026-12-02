@@ -4,7 +4,7 @@ All endpoints use the response models and exact shared error shape in [README](R
 
 ## GET /api/resources
 
-Nhân sự và phòng để kiểm tra lịch; chỉ admin.
+Nhân sự và phòng để kiểm tra lịch; chỉ admin. `hours` is an object containing current system `openingTime` and `closingTime` (HH:mm strings), so the client can validate opening hours before sending a schedule without granting access to Superadmin settings.
 
 Caller in example: thao. Canonical roles: see endpoint table. Không có body. Không có query. Path IDs: chuỗi không rỗng, tối đa 80 ký tự.
 
@@ -21,7 +21,7 @@ Authorization: Bearer {{token:thao}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"staff":[{"id":"u-mai","name":"Mai","specialty":"makeup"},{"id":"u-tuan","name":"Tuấn","specialty":"photographer"}],"rooms":[{"id":"room-b","name":"Phòng B"}]}
+{"staff":[{"id":"u-mai","name":"Mai","specialty":"makeup"},{"id":"u-tuan","name":"Tuấn","specialty":"photographer"}],"rooms":[{"id":"room-b","name":"Phòng B"}],"hours":{"openingTime":"08:00","closingTime":"20:00"}}
 ```
 
 ## POST /api/availability/check
@@ -81,6 +81,7 @@ All applicable errors preserve this envelope; field keys correspond to the inval
 
 ## Changes
 
+- 2026-12-02: Add hours.openingTime and hours.closingTime to GET /api/resources, before its implementation/client use, to validate the existing opening-hour constraint on the client. No schedule request field or rule changes.
 - 2026-12-02: Corrected initial illustrative list lengths, proposal history and payment booleans to the contract's ordered examples after reviewing contract-check notes. No endpoint or API behavior changed; variable timestamps and data URIs remain explicit wildcards.
 
 - 2026-12-02: Initial contract, committed before mock and React callers.
