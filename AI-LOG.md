@@ -1,6 +1,6 @@
 # AI assistance log
 
-No PA#2 source or log was supplied. No PA#2 work is claimed.
+This is the PA#3-only log. The user later supplied PA#1/PA#2 archives for information and explicitly requested that their AI logs not be merged. No prior work is claimed as part of this session.
 
 ## PA#3
 
@@ -10,4 +10,20 @@ No PA#2 source or log was supplied. No PA#2 work is claimed.
 - Changed: Read all rubric/brief text and checker README; established the implementation brief and AGENTS.md before client code. Repository initialized with truthful assistant authorship, without inventing student identity or prior history.
 - Checked: ZIP contents; rubric G1-G11 and all nine criteria; empty initial workspace.
 - Rejected: First PDF extraction used unavailable `pymupdf`; the import error caught this. Switched to installed pypdf; no assignment file was changed.
-- Limit: The user has not yet supplied full name/student IDs or PA#2 history.
+- Update: Later archives confirmed Đỗ Phước Thiện, 24120139, one-person team. Their historical AI logs are intentionally not merged, following the user's instruction.
+
+### 2. Contract and mock before React callers - 2026-12-02
+- Tool: Codex, Node.js, provided contract-check.mjs.
+- Request: Implement the G1-G11 contract first, then a built-in-only stateful mock.
+- Changed: 28 documented endpoints and 35 sequential examples; mock seed, ownership, schedule checks, payment states, four modes.
+- Checked: Initial contract-check: 35/35 PASS, 28/28 endpoints covered, zero FAIL lines. Actual report: evidence/contract-initial.json.
+- Rejected: Initial examples used representative array lengths and stale boolean values for later steps. The checker's note lines exposed the inaccurate examples; exact example states are being corrected with a dated Changes entry rather than changing API behavior to fit the client.
+- Commits: 2477c30 (contract), 2d8bc55 (mock), before first client commit 2d3e5f1.
+
+### 3. React G1-G11 implementation - 2026-12-02
+- Tool: Codex, Vite production build.
+- Request: Implement the adopted brief against docs/api/, with no business data embedded in components.
+- Changed: G1-G2 catalogue/auth/shared components; G3-G6 chat, clash, proposal and booking gate; G7/G9/G10 payments, reminders, gallery and management; G8/G11 staff and system pages, each committed as an actual stage.
+- Checked: Production compilation; static review of relative API requests, route guards, per-field forms and every data resource's loading/error/empty handling.
+- Rejected: The first build caught a missing closing brace in delivery-link validation, client/src/bookings.jsx. Corrected the JSX expression and reran build successfully. A CSS draft also contained an invalid @import; removed it before the successful build. These are Codex's own checks/corrections, not claims of student manual review.
+- Environment correction: pnpm initially blocked esbuild's install script; allowBuilds now explicitly allows that existing build dependency. No new runtime dependency was added.

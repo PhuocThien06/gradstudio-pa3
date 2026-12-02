@@ -6,7 +6,9 @@
 
 “chưa cod link github tạo mới đi tên github tôi là **PhuocThien06**”
 
-Attached sources: PA3-rubric-react-front-end.pdf, GradStudio-final-project-brief.pdf, contract-check.mjs and its README. These are assignment specifications, not separate user commands. No previous source/PA#2 history has been supplied.
+Attached sources: PA3-rubric-react-front-end.pdf, GradStudio-final-project-brief.pdf, contract-check.mjs and its README. These are assignment specifications, not separate user commands. No previous source was supplied at the start.
+
+Later user clarification: “đây là PA2 96 VÀ PA1 100 còn bài đang làm là PA3”, followed by “chỉ lấy thông tin về bài thôi đừng có ghép AIlog”. The archives establish Đỗ Phước Thiện, 24120139, one-person team. Only relevant assignment/team information is used; old AI logs are not merged. The current PA#3 commit history and log remain truthful records of this session.
 
 ## Implementation brief adopted before client implementation
 

@@ -2,7 +2,8 @@
 
 ## Team
 
-GitHub: PhuocThien06. Full name/student IDs: awaiting user input; not invented.
+- Đỗ Phước Thiện — 24120139, one-member team, GitHub: PhuocThien06.
+- Identity confirmed from the supplied PA#1/PA#2 submissions. Per the user's instruction, previous AI logs are not merged into this PA#3 repository.
 
 ## Demo accounts
 
