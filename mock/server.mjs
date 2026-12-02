@@ -264,7 +264,9 @@ async function readBody(req) {
   }
   if (!length) return {};
   try {
-    return JSON.parse(Buffer.concat(buff).toString("utf8"));
+    const body = JSON.parse(Buffer.concat(buff).toString("utf8"));
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("Object body required");
+    return body;
   } catch {
     throw error(400, "VALIDATION_ERROR", "JSON không hợp lệ.", {
       body: "Gửi JSON hợp lệ.",
@@ -412,7 +414,16 @@ async function route(req) {
   }
   if (path === "/api/resources" && method === "GET") {
     allow(u, "admin");
-    return [200, { ...state.resources, hours: { openingTime: state.settings.openingTime, closingTime: state.settings.closingTime } }];
+    return [
+      200,
+      {
+        ...state.resources,
+        hours: {
+          openingTime: state.settings.openingTime,
+          closingTime: state.settings.closingTime,
+        },
+      },
+    ];
   }
   if (path === "/api/availability/check" && method === "POST") {
     allow(u, "admin");
