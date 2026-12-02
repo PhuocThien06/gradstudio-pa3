@@ -7,13 +7,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import {
-  Link,
-  Navigate,
-  NavLink,
-  Outlet,
-  useLocation,
-} from "react-router-dom";
+import { Link, Navigate, NavLink, Outlet, useLocation } from "react-router-dom";
 
 const AuthContext = createContext(null);
 export const money = (n) =>
@@ -169,7 +163,10 @@ export function Guard({ roles }) {
   if (!user)
     return (
       <Navigate
-        to={"/login?returnTo=" + encodeURIComponent(location.pathname + location.search)}
+        to={
+          "/login?returnTo=" +
+          encodeURIComponent(location.pathname + location.search)
+        }
         replace
       />
     );

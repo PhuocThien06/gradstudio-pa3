@@ -51,7 +51,14 @@ export function validateSchedule(v, resources) {
     addHour(v.shootStart, 2) !== v.shootEnd
   )
     errors.shootEnd = "Buổi chụp kéo dài đúng 2 giờ.";
-  if (resources?.hours && !errors.makeupStart && !errors.shootEnd && (v.makeupStart < resources.hours.openingTime || v.shootEnd > resources.hours.closingTime)) errors.makeupStart = `Giờ làm việc ${resources.hours.openingTime}–${resources.hours.closingTime}.`;
+  if (
+    resources?.hours &&
+    !errors.makeupStart &&
+    !errors.shootEnd &&
+    (v.makeupStart < resources.hours.openingTime ||
+      v.shootEnd > resources.hours.closingTime)
+  )
+    errors.makeupStart = `Giờ làm việc ${resources.hours.openingTime}–${resources.hours.closingTime}.`;
   return errors;
 }
 export function ScheduleFields({ form: f, resources }) {
@@ -148,7 +155,11 @@ export function ConversationList() {
               ))}
             </div>
           ) : (
-            <Empty>{admin ? 'Chưa có hội thoại của khách hàng.' : 'Chưa có hội thoại. Gửi yêu cầu bên dưới để bắt đầu.'}</Empty>
+            <Empty>
+              {admin
+                ? "Chưa có hội thoại của khách hàng."
+                : "Chưa có hội thoại. Gửi yêu cầu bên dưới để bắt đầu."}
+            </Empty>
           )
         }
       </Data>
@@ -492,7 +503,7 @@ export function AvailabilityTool({
       </p>
       <Form
         initial={initial}
-        validate={v => validateSchedule(v, resources)}
+        validate={(v) => validateSchedule(v, resources)}
         submitLabel="Kiểm tra xung đột"
         disabledReason={disabledReason}
         successMessage="Đã kiểm tra tài nguyên."

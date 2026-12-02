@@ -265,7 +265,8 @@ async function readBody(req) {
   if (!length) return {};
   try {
     const body = JSON.parse(Buffer.concat(buff).toString("utf8"));
-    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("Object body required");
+    if (!body || typeof body !== "object" || Array.isArray(body))
+      throw new Error("Object body required");
     return body;
   } catch {
     throw error(400, "VALIDATION_ERROR", "JSON không hợp lệ.", {
@@ -277,7 +278,12 @@ async function route(req) {
   const path = new URL(req.url, "http://localhost").pathname;
   const method = req.method;
   const parts = path.split("/").filter(Boolean);
-  if (mode === "error" && !(method === "POST" && path === "/api/auth/login")) throw error(500, "INTERNAL_ERROR", "Máy chủ tạm thời gặp lỗi. Vui lòng thử lại.");
+  if (mode === "error" && !(method === "POST" && path === "/api/auth/login"))
+    throw error(
+      500,
+      "INTERNAL_ERROR",
+      "Máy chủ tạm thời gặp lỗi. Vui lòng thử lại.",
+    );
   const body = ["POST", "PUT", "PATCH"].includes(method)
     ? await readBody(req)
     : {};

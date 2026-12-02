@@ -53,7 +53,7 @@ export function Account() {
                 {d.reminders.map((x) => (
                   <article className="reminder" key={x.id}>
                     <div className="spread">
-                      <strong>{x.bookingId}</strong>
+                      <h3>{x.bookingId}</h3>
                       <Badge>{x.emailStatus}</Badge>
                     </div>
                     <p>{x.text}</p>
@@ -346,7 +346,7 @@ function AdminBooking({ booking: b, onUpdate }) {
                 <Form
                   key={b.id}
                   initial={b.schedule}
-                  validate={v => validateSchedule(v, d)}
+                  validate={(v) => validateSchedule(v, d)}
                   submitLabel="Lưu lịch mới"
                   disabledReason={
                     closed ? "Booking đã kết thúc, không thể đổi lịch." : null
@@ -491,7 +491,7 @@ export function Gallery() {
               </Empty>
             ) : (
               <Form
-              key={b.id}
+                key={b.id}
                 initial={{ photoIds: b.selectedPhotoIds }}
                 validate={(v) => ({
                   photoIds:

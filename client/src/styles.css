@@ -597,7 +597,7 @@ nav .button {
   background: #faf1da;
   color: #75531d;
   padding: 5px 10px;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.4;
   border-radius: 30px;
   max-width: 100%;
@@ -1062,6 +1062,6 @@ div {
     overflow-wrap: anywhere;
   }
   .badge {
-    font-size: 0.8rem;
+    font-size: 0.875rem;
   }
 }
