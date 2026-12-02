@@ -7,5 +7,8 @@
   "verbatimOriginalIncluded": true,
   "pa2BeforePa3": true,
   "mergeCommit": "22ff72f",
-  "historyRewritten": false
+  "historyRewritten": false,
+  "committedLogSha256": "574746e96e3f478dabd5db913bf0b7f18eaec0837ceb5bc7461273b1d7a8656d",
+  "providedEqualsCommitted": false,
+  "variantNote": "The supplied PA2 ZIP working-tree log differs from its Git HEAD in the final sentence. The provided ZIP bytes are preserved verbatim in the merged log and PA2-AI-LOG.md. The actual historical Git version is separately retained as PA2-AI-LOG-committed.md. No past manual review is newly asserted."
 }

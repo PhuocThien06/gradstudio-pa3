@@ -1,4 +1,4 @@
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 POST /api/auth/login 200
 GET /api/catalogue 200
 POST /api/auth/login 200
@@ -38,12 +38,17 @@ GET /api/admins 200
 POST /api/admins 201
 GET /api/settings 200
 PUT /api/settings 200
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/catalogue 200
 POST /api/auth/login 200
 GET /api/bookings/GS-1023 200
 POST /api/auth/login 200
 GET /api/reminders 200
+GET /api/reminders 200
+GET /api/catalogue 200
+GET /api/reminders 200
+GET /api/catalogue 200
+GET /api/conversations 200
 GET /api/catalogue 200
 GET /api/conversations 200
 POST /api/conversations 201
@@ -135,7 +140,7 @@ POST /api/admins 201
 POST /api/admins 409
 GET /api/settings 200
 PUT /api/settings 200
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/catalogue 200
 GET /api/catalogue 200
 GET /api/catalogue 200
@@ -220,7 +225,7 @@ GET /api/admins 200
 GET /api/settings 200
 GET /api/settings 200
 GET /api/settings 200
-GradStudio mock http://localhost:3401 mode=slow
+GradStudio mock http://localhost:3001 mode=slow
 GET /api/catalogue 200
 POST /api/auth/login 200
 GET /api/reminders 200
@@ -253,98 +258,98 @@ GET /api/bookings/GS-1023 200
 POST /api/auth/login 200
 GET /api/admins 200
 GET /api/settings 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/catalogue 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/catalogue 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 POST /api/auth/login 200
 GET /api/reminders 500
 GET /api/reminders 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/reminders 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/catalogue 500
 GET /api/conversations 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/conversations 200
 GET /api/catalogue 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/conversations/c-linh 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/conversations/c-linh 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/bookings 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/bookings 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/bookings/GS-1023 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/bookings/GS-1023 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/bookings/GS-1023 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/bookings/GS-1023 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 POST /api/auth/login 200
 GET /api/bookings 500
 GET /api/bookings 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/bookings 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/conversations 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/conversations 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/conversations/c-linh 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/conversations/c-linh 200
 GET /api/resources 200
 GET /api/catalogue 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/bookings 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/bookings 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/bookings/GS-1023 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/bookings/GS-1023 200
 GET /api/resources 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/bookings/GS-1023 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/bookings/GS-1023 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 POST /api/auth/login 200
 GET /api/jobs 500
 GET /api/jobs 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/jobs 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/bookings/GS-1023 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/bookings/GS-1023 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 POST /api/auth/login 200
 GET /api/jobs 500
 GET /api/jobs 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/jobs 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/bookings/GS-1023 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/bookings/GS-1023 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 POST /api/auth/login 200
 GET /api/admins 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/admins 200
-GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3001 mode=error
 GET /api/settings 500
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/settings 200
-GradStudio mock http://localhost:3401 mode=error
-GradStudio mock http://localhost:3401 mode=empty
+GradStudio mock http://localhost:3001 mode=error
+GradStudio mock http://localhost:3001 mode=empty
 GET /api/catalogue 200
 POST /api/auth/login 200
 GET /api/reminders 200
@@ -377,7 +382,7 @@ GET /api/bookings/GS-1023 200
 POST /api/auth/login 200
 GET /api/admins 200
 GET /api/settings 200
-GradStudio mock http://localhost:3401 mode=normal
+GradStudio mock http://localhost:3001 mode=normal
 GET /api/bookings 401
 GET /api/settings 403
 GET /api/bookings/missing 404

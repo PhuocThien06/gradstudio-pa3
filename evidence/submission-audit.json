@@ -1,0 +1,74 @@
+{
+  "checkedAt": "2026-12-02T06:28:48.407Z",
+  "verificationEngine": "vite preview",
+  "w3cDocuments": 13,
+  "endpointCount": 28,
+  "observedRequestCount": 301,
+  "undocumentedRequests": [],
+  "missingAuthHeaders": [],
+  "pa2": {
+    "originalCommit": "9a86fe54152432d6d195fef30de8541172153042",
+    "originalCommitCount": 9,
+    "providedLogSha256": "3126a1f6afe383cfbcd671d182a6409fe241e486ac18931b434d7af905367230",
+    "providedLogDiffersFromGitHead": true,
+    "bothOriginalVariantsPreserved": true,
+    "preservedInMain": true,
+    "logBeforePa3": true
+  },
+  "contractBeforeMockBeforeClient": true,
+  "mockImports": [
+    "node:http",
+    "node:fs",
+    "node:timers/promises"
+  ],
+  "requiredFiles": true,
+  "selfAssessmentTotal": 96,
+  "selfAssessmentRows": [
+    {
+      "criterion": 1,
+      "max": 25,
+      "score": 25
+    },
+    {
+      "criterion": 2,
+      "max": 10,
+      "score": 10
+    },
+    {
+      "criterion": 3,
+      "max": 10,
+      "score": 10
+    },
+    {
+      "criterion": 4,
+      "max": 10,
+      "score": 10
+    },
+    {
+      "criterion": 5,
+      "max": 15,
+      "score": 14
+    },
+    {
+      "criterion": 6,
+      "max": 5,
+      "score": 5
+    },
+    {
+      "criterion": 7,
+      "max": 10,
+      "score": 9
+    },
+    {
+      "criterion": 8,
+      "max": 10,
+      "score": 9
+    },
+    {
+      "criterion": 9,
+      "max": 5,
+      "score": 4
+    }
+  ],
+  "passed": true
+}

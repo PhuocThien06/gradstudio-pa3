@@ -8,9 +8,11 @@
 
 Attached sources: PA3-rubric-react-front-end.pdf, GradStudio-final-project-brief.pdf, contract-check.mjs and its README. These are assignment specifications, not separate user commands. No previous source was supplied at the start.
 
-Later user clarification: “đây là PA2 96 VÀ PA1 100 còn bài đang làm là PA3”, followed by “chỉ lấy thông tin về bài thôi đừng có ghép AIlog”. The archives establish Đỗ Phước Thiện, 24120139, one-person team. Only relevant assignment/team information is used; old AI logs are not merged. The current PA#3 commit history and log remain truthful records of this session.
+Later user clarification: “đây là PA2 96 VÀ PA1 100 còn bài đang làm là PA3”, followed by “chỉ lấy thông tin về bài thôi đừng có ghép AIlog”. The archives establish Đỗ Phước Thiện, 24120139, one-person team. This was the instruction at that stage. It was subsequently reversed as recorded below; the historical instruction is retained for provenance.
 
 Later instructions: “hãy đưa lên github luôn các thông tin”; user explicitly selected “Public — ai có link cũng xem được” and then “tôi đã chuyển xong rồi tiếp tục hoàn thiện đi”. Publish this PA3 repository as Public under PhuocThien06; continue completing the original PA3 objective.
+
+Latest user instructions: “vậy thì ghép vô đi chứ ,ngoài ra còn điều gì chúng ta làm chưa đúng đề nữa” and “hãy chấm điểm 96 để hạn chế việc điểm thầy chấm bị lệch cao quá”. Preserve PA#2 entries above ## PA#3, audit and fix remaining rubric gaps, set the self-assessment total and ZIP filename to 96, and update the already authorized GitHub Public repository/release.
 
 ## Implementation brief adopted before client implementation
 

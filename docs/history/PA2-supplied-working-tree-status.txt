@@ -1,0 +1,3 @@
+ M AI-LOG.md
+ M SELF_ASSESSMENT_REPORT.md
+ M brief.md

@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-02T05:05:39.642Z",
+  "startedAt": "2026-12-02T06:15:40.098Z",
   "flow": [
     {
       "name": "Contract strict-values",
@@ -15,6 +15,10 @@
     },
     {
       "name": "G2 role guard",
+      "detail": ""
+    },
+    {
+      "name": "G2 browser Back and Forward through app links",
       "detail": ""
     },
     {
@@ -2354,7 +2358,7 @@
       "role": "visitor",
       "route": "/",
       "pass": true,
-      "elapsedMs": 2402,
+      "elapsedMs": 3164,
       "emptyMessages": 0
     },
     {
@@ -2362,7 +2366,7 @@
       "role": "linh",
       "route": "/account",
       "pass": true,
-      "elapsedMs": 2431,
+      "elapsedMs": 2808,
       "emptyMessages": 0
     },
     {
@@ -2370,7 +2374,7 @@
       "role": "linh",
       "route": "/conversations",
       "pass": true,
-      "elapsedMs": 2413,
+      "elapsedMs": 2650,
       "emptyMessages": 0
     },
     {
@@ -2378,7 +2382,7 @@
       "role": "linh",
       "route": "/conversations/c-linh",
       "pass": true,
-      "elapsedMs": 2425,
+      "elapsedMs": 2430,
       "emptyMessages": 1
     },
     {
@@ -2386,7 +2390,7 @@
       "role": "linh",
       "route": "/bookings",
       "pass": true,
-      "elapsedMs": 2409,
+      "elapsedMs": 2977,
       "emptyMessages": 0
     },
     {
@@ -2394,7 +2398,7 @@
       "role": "linh",
       "route": "/bookings/GS-1023",
       "pass": true,
-      "elapsedMs": 2409,
+      "elapsedMs": 2822,
       "emptyMessages": 0
     },
     {
@@ -2402,7 +2406,7 @@
       "role": "linh",
       "route": "/bookings/GS-1023/gallery",
       "pass": true,
-      "elapsedMs": 2414,
+      "elapsedMs": 3047,
       "emptyMessages": 0
     },
     {
@@ -2410,7 +2414,7 @@
       "role": "thao",
       "route": "/admin",
       "pass": true,
-      "elapsedMs": 2413,
+      "elapsedMs": 2998,
       "emptyMessages": 0
     },
     {
@@ -2418,7 +2422,7 @@
       "role": "thao",
       "route": "/admin/conversations",
       "pass": true,
-      "elapsedMs": 2407,
+      "elapsedMs": 2298,
       "emptyMessages": 0
     },
     {
@@ -2426,7 +2430,7 @@
       "role": "thao",
       "route": "/admin/conversations/c-linh",
       "pass": true,
-      "elapsedMs": 4475,
+      "elapsedMs": 4777,
       "emptyMessages": 1
     },
     {
@@ -2434,7 +2438,7 @@
       "role": "thao",
       "route": "/admin/bookings",
       "pass": true,
-      "elapsedMs": 2411,
+      "elapsedMs": 2455,
       "emptyMessages": 0
     },
     {
@@ -2442,7 +2446,7 @@
       "role": "thao",
       "route": "/admin/bookings/GS-1023",
       "pass": true,
-      "elapsedMs": 4458,
+      "elapsedMs": 5023,
       "emptyMessages": 0
     },
     {
@@ -2450,7 +2454,7 @@
       "role": "thao",
       "route": "/admin/bookings/GS-1023/gallery",
       "pass": true,
-      "elapsedMs": 2413,
+      "elapsedMs": 2848,
       "emptyMessages": 0
     },
     {
@@ -2458,7 +2462,7 @@
       "role": "tuan",
       "route": "/staff",
       "pass": true,
-      "elapsedMs": 2410,
+      "elapsedMs": 3127,
       "emptyMessages": 0
     },
     {
@@ -2466,7 +2470,7 @@
       "role": "tuan",
       "route": "/staff/bookings/GS-1023",
       "pass": true,
-      "elapsedMs": 2415,
+      "elapsedMs": 3004,
       "emptyMessages": 1
     },
     {
@@ -2474,7 +2478,7 @@
       "role": "mai",
       "route": "/staff",
       "pass": true,
-      "elapsedMs": 2422,
+      "elapsedMs": 2996,
       "emptyMessages": 0
     },
     {
@@ -2482,7 +2486,7 @@
       "role": "mai",
       "route": "/staff/bookings/GS-1023",
       "pass": true,
-      "elapsedMs": 2406,
+      "elapsedMs": 3091,
       "emptyMessages": 1
     },
     {
@@ -2490,7 +2494,7 @@
       "role": "superadmin",
       "route": "/superadmin/admins",
       "pass": true,
-      "elapsedMs": 2427,
+      "elapsedMs": 2385,
       "emptyMessages": 0
     },
     {
@@ -2498,7 +2502,7 @@
       "role": "superadmin",
       "route": "/superadmin/settings",
       "pass": true,
-      "elapsedMs": 2423,
+      "elapsedMs": 2445,
       "emptyMessages": 0
     },
     {
@@ -2506,7 +2510,7 @@
       "role": "visitor",
       "route": "/",
       "pass": true,
-      "elapsedMs": 588,
+      "elapsedMs": 1464,
       "emptyMessages": 0
     },
     {
@@ -2514,7 +2518,7 @@
       "role": "linh",
       "route": "/account",
       "pass": true,
-      "elapsedMs": 601,
+      "elapsedMs": 1415,
       "emptyMessages": 0
     },
     {
@@ -2522,7 +2526,7 @@
       "role": "linh",
       "route": "/conversations",
       "pass": true,
-      "elapsedMs": 769,
+      "elapsedMs": 1835,
       "emptyMessages": 0
     },
     {
@@ -2530,7 +2534,7 @@
       "role": "linh",
       "route": "/conversations/c-linh",
       "pass": true,
-      "elapsedMs": 601,
+      "elapsedMs": 1759,
       "emptyMessages": 1
     },
     {
@@ -2538,7 +2542,7 @@
       "role": "linh",
       "route": "/bookings",
       "pass": true,
-      "elapsedMs": 598,
+      "elapsedMs": 1569,
       "emptyMessages": 0
     },
     {
@@ -2546,7 +2550,7 @@
       "role": "linh",
       "route": "/bookings/GS-1023",
       "pass": true,
-      "elapsedMs": 597,
+      "elapsedMs": 1591,
       "emptyMessages": 0
     },
     {
@@ -2554,7 +2558,7 @@
       "role": "linh",
       "route": "/bookings/GS-1023/gallery",
       "pass": true,
-      "elapsedMs": 626,
+      "elapsedMs": 1741,
       "emptyMessages": 0
     },
     {
@@ -2562,7 +2566,7 @@
       "role": "thao",
       "route": "/admin",
       "pass": true,
-      "elapsedMs": 606,
+      "elapsedMs": 1716,
       "emptyMessages": 0
     },
     {
@@ -2570,7 +2574,7 @@
       "role": "thao",
       "route": "/admin/conversations",
       "pass": true,
-      "elapsedMs": 599,
+      "elapsedMs": 1469,
       "emptyMessages": 0
     },
     {
@@ -2578,7 +2582,7 @@
       "role": "thao",
       "route": "/admin/conversations/c-linh",
       "pass": true,
-      "elapsedMs": 793,
+      "elapsedMs": 1717,
       "emptyMessages": 1
     },
     {
@@ -2586,7 +2590,7 @@
       "role": "thao",
       "route": "/admin/bookings",
       "pass": true,
-      "elapsedMs": 611,
+      "elapsedMs": 1466,
       "emptyMessages": 0
     },
     {
@@ -2594,7 +2598,7 @@
       "role": "thao",
       "route": "/admin/bookings/GS-1023",
       "pass": true,
-      "elapsedMs": 812,
+      "elapsedMs": 1848,
       "emptyMessages": 0
     },
     {
@@ -2602,7 +2606,7 @@
       "role": "thao",
       "route": "/admin/bookings/GS-1023/gallery",
       "pass": true,
-      "elapsedMs": 650,
+      "elapsedMs": 1778,
       "emptyMessages": 0
     },
     {
@@ -2610,7 +2614,7 @@
       "role": "tuan",
       "route": "/staff",
       "pass": true,
-      "elapsedMs": 587,
+      "elapsedMs": 1536,
       "emptyMessages": 0
     },
     {
@@ -2618,7 +2622,7 @@
       "role": "tuan",
       "route": "/staff/bookings/GS-1023",
       "pass": true,
-      "elapsedMs": 635,
+      "elapsedMs": 1999,
       "emptyMessages": 1
     },
     {
@@ -2626,7 +2630,7 @@
       "role": "mai",
       "route": "/staff",
       "pass": true,
-      "elapsedMs": 589,
+      "elapsedMs": 1412,
       "emptyMessages": 0
     },
     {
@@ -2634,7 +2638,7 @@
       "role": "mai",
       "route": "/staff/bookings/GS-1023",
       "pass": true,
-      "elapsedMs": 633,
+      "elapsedMs": 1742,
       "emptyMessages": 1
     },
     {
@@ -2642,7 +2646,7 @@
       "role": "superadmin",
       "route": "/superadmin/admins",
       "pass": true,
-      "elapsedMs": 595,
+      "elapsedMs": 1407,
       "emptyMessages": 0
     },
     {
@@ -2650,7 +2654,7 @@
       "role": "superadmin",
       "route": "/superadmin/settings",
       "pass": true,
-      "elapsedMs": 599,
+      "elapsedMs": 1723,
       "emptyMessages": 0
     },
     {
@@ -2658,7 +2662,7 @@
       "role": "visitor",
       "route": "/",
       "pass": true,
-      "elapsedMs": 251,
+      "elapsedMs": 619,
       "emptyMessages": 5
     },
     {
@@ -2666,7 +2670,7 @@
       "role": "linh",
       "route": "/account",
       "pass": true,
-      "elapsedMs": 252,
+      "elapsedMs": 627,
       "emptyMessages": 1
     },
     {
@@ -2674,7 +2678,7 @@
       "role": "linh",
       "route": "/conversations",
       "pass": true,
-      "elapsedMs": 248,
+      "elapsedMs": 798,
       "emptyMessages": 3
     },
     {
@@ -2682,7 +2686,7 @@
       "role": "linh",
       "route": "/conversations/c-linh",
       "pass": true,
-      "elapsedMs": 264,
+      "elapsedMs": 627,
       "emptyMessages": 3
     },
     {
@@ -2690,7 +2694,7 @@
       "role": "linh",
       "route": "/bookings",
       "pass": true,
-      "elapsedMs": 267,
+      "elapsedMs": 649,
       "emptyMessages": 1
     },
     {
@@ -2698,7 +2702,7 @@
       "role": "linh",
       "route": "/bookings/GS-1023",
       "pass": true,
-      "elapsedMs": 261,
+      "elapsedMs": 633,
       "emptyMessages": 0
     },
     {
@@ -2706,7 +2710,7 @@
       "role": "linh",
       "route": "/bookings/GS-1023/gallery",
       "pass": true,
-      "elapsedMs": 262,
+      "elapsedMs": 830,
       "emptyMessages": 1
     },
     {
@@ -2714,7 +2718,7 @@
       "role": "thao",
       "route": "/admin",
       "pass": true,
-      "elapsedMs": 249,
+      "elapsedMs": 586,
       "emptyMessages": 1
     },
     {
@@ -2722,7 +2726,7 @@
       "role": "thao",
       "route": "/admin/conversations",
       "pass": true,
-      "elapsedMs": 262,
+      "elapsedMs": 505,
       "emptyMessages": 1
     },
     {
@@ -2730,7 +2734,7 @@
       "role": "thao",
       "route": "/admin/conversations/c-linh",
       "pass": true,
-      "elapsedMs": 882,
+      "elapsedMs": 1318,
       "emptyMessages": 6
     },
     {
@@ -2738,7 +2742,7 @@
       "role": "thao",
       "route": "/admin/bookings",
       "pass": true,
-      "elapsedMs": 263,
+      "elapsedMs": 858,
       "emptyMessages": 1
     },
     {
@@ -2746,7 +2750,7 @@
       "role": "thao",
       "route": "/admin/bookings/GS-1023",
       "pass": true,
-      "elapsedMs": 885,
+      "elapsedMs": 800,
       "emptyMessages": 4
     },
     {
@@ -2754,7 +2758,7 @@
       "role": "thao",
       "route": "/admin/bookings/GS-1023/gallery",
       "pass": true,
-      "elapsedMs": 259,
+      "elapsedMs": 773,
       "emptyMessages": 1
     },
     {
@@ -2762,7 +2766,7 @@
       "role": "tuan",
       "route": "/staff",
       "pass": true,
-      "elapsedMs": 251,
+      "elapsedMs": 611,
       "emptyMessages": 1
     },
     {
@@ -2770,7 +2774,7 @@
       "role": "tuan",
       "route": "/staff/bookings/GS-1023",
       "pass": true,
-      "elapsedMs": 260,
+      "elapsedMs": 796,
       "emptyMessages": 2
     },
     {
@@ -2778,7 +2782,7 @@
       "role": "mai",
       "route": "/staff",
       "pass": true,
-      "elapsedMs": 252,
+      "elapsedMs": 584,
       "emptyMessages": 1
     },
     {
@@ -2786,7 +2790,7 @@
       "role": "mai",
       "route": "/staff/bookings/GS-1023",
       "pass": true,
-      "elapsedMs": 262,
+      "elapsedMs": 565,
       "emptyMessages": 2
     },
     {
@@ -2794,7 +2798,7 @@
       "role": "superadmin",
       "route": "/superadmin/admins",
       "pass": true,
-      "elapsedMs": 259,
+      "elapsedMs": 668,
       "emptyMessages": 1
     },
     {
@@ -2802,7 +2806,7 @@
       "role": "superadmin",
       "route": "/superadmin/settings",
       "pass": true,
-      "elapsedMs": 248,
+      "elapsedMs": 592,
       "emptyMessages": 0
     }
   ],
@@ -2874,6 +2878,36 @@
     {
       "method": "GET",
       "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
       "authorization": true
     },
     {
@@ -4332,31 +4366,36 @@
       "route": "home",
       "status": 200,
       "errors": [],
-      "warnings": []
+      "warnings": [],
+      "revalidatedAt": "2026-12-02T06:26:24.920Z"
     },
     {
       "route": "admin-chat",
       "status": 200,
       "errors": [],
-      "warnings": []
+      "warnings": [],
+      "revalidatedAt": "2026-12-02T06:26:25.220Z"
     },
     {
       "route": "gallery",
       "status": 200,
       "errors": [],
-      "warnings": []
+      "warnings": [],
+      "revalidatedAt": "2026-12-02T06:26:26.442Z"
     },
     {
       "route": "settings",
       "status": 200,
       "errors": [],
-      "warnings": []
+      "warnings": [],
+      "revalidatedAt": "2026-12-02T06:26:27.031Z"
     },
     {
       "route": "_login-visitor",
       "status": 200,
       "errors": [],
-      "warnings": []
+      "warnings": [],
+      "revalidatedAt": "2026-12-02T06:26:27.323Z"
     },
     {
       "route": "_account-linh",
@@ -4374,7 +4413,8 @@
       "route": "_admin_bookings_GS-1023-thao",
       "status": 200,
       "errors": [],
-      "warnings": []
+      "warnings": [],
+      "revalidatedAt": "2026-12-02T06:26:27.781Z"
     },
     {
       "route": "_staff-tuan",
@@ -4407,6 +4447,172 @@
       "warnings": []
     }
   ],
+  "serverType": "vite preview",
+  "consoleMessages": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "expectedNetworkFailure": true
+    }
+  ],
+  "unexpectedConsoleMessages": [],
   "passed": true,
-  "finishedAt": "2026-12-02T05:08:14.271Z"
+  "finishedAt": "2026-12-02T06:20:21.564Z",
+  "w3cVerifiedDocuments": 13,
+  "w3cComplete": true
 }

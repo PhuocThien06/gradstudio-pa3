@@ -23,8 +23,8 @@
   "files": [
     {
       "file": "index.html",
-      "sha256": "f6864831adf2ccae96d4ee69df1a9c82d0542a2aa5193e1af1c2ef24ced19a53",
-      "cleanInstallSha256": "f6864831adf2ccae96d4ee69df1a9c82d0542a2aa5193e1af1c2ef24ced19a53"
+      "sha256": "35d101ebcf7e5268538d575f7d34f95d0553411a38b0f686da1c2beedf6af578",
+      "cleanInstallSha256": "35d101ebcf7e5268538d575f7d34f95d0553411a38b0f686da1c2beedf6af578"
     },
     {
       "file": "assets/index-0oHyH-yG.css",
@@ -32,9 +32,9 @@
       "cleanInstallSha256": "3802e19e4e0da2e6618bdb4560e360355d25dce2f3c1207e2657cddebe312183"
     },
     {
-      "file": "assets/index-CCZ4ODRC.js",
-      "sha256": "dcbce96157ff79b01f710d3458bd20d9cfa51071e4fcbb818b9d5179b46b33c2",
-      "cleanInstallSha256": "dcbce96157ff79b01f710d3458bd20d9cfa51071e4fcbb818b9d5179b46b33c2"
+      "file": "assets/index-8yyA798x.js",
+      "sha256": "82db809dfd76d6ff81cbac8697358f8b4f0fda626c8e3205a726daa02760f3ed",
+      "cleanInstallSha256": "82db809dfd76d6ff81cbac8697358f8b4f0fda626c8e3205a726daa02760f3ed"
     }
   ],
   "reproducible": true,

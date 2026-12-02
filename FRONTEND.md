@@ -3,7 +3,7 @@
 ## Team
 
 - Đỗ Phước Thiện — 24120139, one-member team, GitHub: PhuocThien06.
-- Identity confirmed from the supplied PA#1/PA#2 submissions. Per the user's instruction, previous AI logs are not merged into this PA#3 repository.
+- Identity confirmed from the supplied PA#1/PA#2 submissions. The original PA#2 log is now preserved verbatim above PA#3 in AI-LOG.md; original PA#2 commits are reachable through tag pa2-submitted-24120139 and the transparent merge 22ff72f.
 
 ## Demo accounts
 
@@ -130,10 +130,14 @@ node tools/contract-check.mjs --base http://localhost:3001 --strict-values --jso
 
 Stop/restart mock before rerunning. tools/verify.mjs orchestrates isolated ports 3401/4473, the exact checker, a browser walkthrough, direct routes at 360/768/1280, modes and negative cases. For optional local QA, install Playwright separately and set PLAYWRIGHT_MODULE to its package path. CHECK_W3C=1 additionally submits rendered HTML to W3C; no app runtime request uses outside network. Machine results and screenshots are in evidence/. Only actual completed observations are claimed in SELF_ASSESSMENT_REPORT.md.
 
+Final completed checks: 35 strict contract examples / 28 endpoints; 72 route/role/width cases; 57 mode cases; 64 API invariant requests; 5 focused form tests; 13 rendered W3C documents with zero errors/warnings. evidence/build.json confirms a clean npm ci/build reproduces the submitted build. Optional additional scripts: `node tools/verify-api.mjs` (Node built-ins only) and `node tools/verify-forms.mjs` (externally supplied Playwright). GitHub Public: https://github.com/PhuocThien06/gradstudio-pa3.
+
+The latest browser suite was run with `VERIFY_VITE_PREVIEW=1`: Vite preview itself serves the build and forwards /api to the mock on port 3001. It additionally checks Back/Forward, h1 during loading/error and console warnings/errors, including expected HTTP errors from deliberate negative cases. `node tools/audit-submission.mjs` compares every observed API method/path and protected auth header with the contract and checks the preserved PA2 log/history and nine self-assessment rows.
+
+If the online W3C service fails or returns a non-JSON error page, that is an unverified result, not a pass. `node tools/revalidate-html.mjs` retries the already saved rendered HTML documents. The current evidence has 13/13 confirmed documents, w3cComplete=true, with zero errors/warnings.
+
 ## Not done
 
-Final completed checks: 35 strict contract examples / 28 endpoints; 72 route/role/width cases; 57 mode cases; 64 API invariant requests; 4 focused form tests; 13 rendered W3C documents with zero errors/warnings. evidence/build.json confirms a clean npm ci/build reproduces the submitted build. Optional additional scripts: `node tools/verify-api.mjs` (Node built-ins only) and `node tools/verify-forms.mjs` (externally supplied Playwright). GitHub Public: https://github.com/PhuocThien06/gradstudio-pa3.
-
 - Real gateway, production authentication/security, persistent database, image processing, real email sending and file hosting belong to PA#4 or later. This milestone implements the specified mock equivalents.
-- Prior PA#2 AI logs are not merged, as explicitly requested by the user. This repository's log/history document the actual PA#3 work only; no history is backdated or reconstructed.
+- PA#2 log and original Git objects are preserved. PA#3 began as a new branch before the old archive was supplied; that historical timing remains visible instead of being rebased or backdated.
 - External product-owner posts and an official Classroom self-assessment template were not supplied; no claims are invented about them.
