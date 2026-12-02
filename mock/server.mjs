@@ -412,7 +412,7 @@ async function route(req) {
   }
   if (path === "/api/resources" && method === "GET") {
     allow(u, "admin");
-    return [200, state.resources];
+    return [200, { ...state.resources, hours: { openingTime: state.settings.openingTime, closingTime: state.settings.closingTime } }];
   }
   if (path === "/api/availability/check" && method === "POST") {
     allow(u, "admin");
