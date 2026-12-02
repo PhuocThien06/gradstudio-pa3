@@ -1,0 +1,381 @@
+{
+ "base": "http://127.0.0.1:3401",
+ "examples": [
+  {
+   "where": "01-auth.md:13",
+   "request": "POST /api/auth/login",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "02-catalogue.md:13",
+   "request": "GET /api/catalogue",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "03-chat.md:13",
+   "request": "GET /api/conversations",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "03-chat.md:35",
+   "request": "GET /api/conversations/c-linh",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "03-chat.md:57",
+   "request": "POST /api/conversations",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "03-chat.md:80",
+   "request": "POST /api/conversations/c-linh/messages",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "04-resources.md:13",
+   "request": "GET /api/resources",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "04-resources.md:35",
+   "request": "POST /api/availability/check",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-proposals.md:13",
+   "request": "POST /api/conversations/c-linh/proposals",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-proposals.md:36",
+   "request": "PATCH /api/conversations/c-linh/proposals/p-1",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-proposals.md:59",
+   "request": "POST /api/conversations/c-linh/proposals",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "05-proposals.md:82",
+   "request": "PATCH /api/conversations/c-linh/proposals/p-2",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "06-bookings.md:13",
+   "request": "POST /api/bookings",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "06-bookings.md:36",
+   "request": "GET /api/bookings",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "06-bookings.md:58",
+   "request": "GET /api/bookings/GS-1024",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-payments.md:13",
+   "request": "POST /api/bookings/GS-1024/payments",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-payments.md:36",
+   "request": "GET /api/payments/pay-1",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-payments.md:58",
+   "request": "POST /api/payments/pay-1/result",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-payments.md:81",
+   "request": "POST /api/bookings/GS-1024/payments",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-payments.md:104",
+   "request": "POST /api/payments/pay-2/result",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "08-reminders.md:13",
+   "request": "GET /api/reminders",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "09-jobs.md:13",
+   "request": "GET /api/jobs",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "09-jobs.md:35",
+   "request": "PATCH /api/jobs/job-GS-1024-u-tuan",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "09-jobs.md:58",
+   "request": "POST /api/bookings/GS-1024/previews",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "10-selection.md:13",
+   "request": "PUT /api/bookings/GS-1024/selection",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "11-balance.md:13",
+   "request": "POST /api/bookings/GS-1024/payments",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "11-balance.md:36",
+   "request": "POST /api/payments/pay-3/result",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "12-delivery.md:13",
+   "request": "PUT /api/bookings/GS-1024/delivery",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "12-delivery.md:36",
+   "request": "POST /api/bookings/GS-1024/receive",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "13-management.md:13",
+   "request": "PATCH /api/bookings/GS-1023",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "13-management.md:36",
+   "request": "PATCH /api/bookings/GS-1023",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "14-system.md:13",
+   "request": "GET /api/admins",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "14-system.md:35",
+   "request": "POST /api/admins",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "14-system.md:58",
+   "request": "GET /api/settings",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "14-system.md:80",
+   "request": "PUT /api/settings",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ ],
+ "endpoints": [
+  "POST /api/auth/login",
+  "GET /api/catalogue",
+  "GET /api/conversations",
+  "GET /api/conversations/:id",
+  "POST /api/conversations",
+  "POST /api/conversations/:id/messages",
+  "GET /api/resources",
+  "POST /api/availability/check",
+  "POST /api/conversations/:id/proposals",
+  "PATCH /api/conversations/:id/proposals/:proposalId",
+  "POST /api/bookings",
+  "GET /api/bookings",
+  "GET /api/bookings/:id",
+  "POST /api/bookings/:id/payments",
+  "GET /api/payments/:id",
+  "POST /api/payments/:id/result",
+  "GET /api/reminders",
+  "GET /api/jobs",
+  "PATCH /api/jobs/:id",
+  "POST /api/bookings/:id/previews",
+  "PUT /api/bookings/:id/selection",
+  "PUT /api/bookings/:id/delivery",
+  "POST /api/bookings/:id/receive",
+  "PATCH /api/bookings/:id",
+  "GET /api/admins",
+  "POST /api/admins",
+  "GET /api/settings",
+  "PUT /api/settings"
+ ],
+ "covered": [
+  "POST /api/auth/login",
+  "GET /api/catalogue",
+  "GET /api/conversations",
+  "GET /api/conversations/:id",
+  "POST /api/conversations",
+  "POST /api/conversations/:id/messages",
+  "GET /api/resources",
+  "POST /api/availability/check",
+  "POST /api/conversations/:id/proposals",
+  "PATCH /api/conversations/:id/proposals/:proposalId",
+  "POST /api/bookings",
+  "GET /api/bookings",
+  "GET /api/bookings/:id",
+  "POST /api/bookings/:id/payments",
+  "GET /api/payments/:id",
+  "POST /api/payments/:id/result",
+  "GET /api/reminders",
+  "GET /api/jobs",
+  "PATCH /api/jobs/:id",
+  "POST /api/bookings/:id/previews",
+  "PUT /api/bookings/:id/selection",
+  "PUT /api/bookings/:id/delivery",
+  "POST /api/bookings/:id/receive",
+  "PATCH /api/bookings/:id",
+  "GET /api/admins",
+  "POST /api/admins",
+  "GET /api/settings",
+  "PUT /api/settings"
+ ],
+ "fails": 0
+}

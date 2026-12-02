@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "Client validation blocks blank sign-in without a network request",
+    "Injected contract 400 maps text error to its field, aria-describedby and preserves input",
+    "Double click submits once while request is pending, then succeeds against actual mock",
+    "Opening hours from API are validated before sending and input stays editable"
+  ],
+  "passed": true
+}

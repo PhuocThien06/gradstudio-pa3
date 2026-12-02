@@ -1,0 +1,14 @@
+{
+  "startedAt": "2026-12-02T04:59:52.667Z",
+  "checks": [
+    {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "status": 500,
+      "expected": 400
+    }
+  ],
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: {\"method\":\"POST\",\"url\":\"/api/auth/login\",\"data\":{\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"Máy chủ tạm thời gặp lỗi. Vui lòng thử lại.\",\"fields\":{}}}}\n\n500 !== 400\n\n    at call (file:///C:/Users/tdo60/Documents/Codex/2026-12-02/https-canva-link-7vmgyc31wg8kv1c-https-canva/outputs/GradStudio/tools/verify-api.mjs:8:386)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///C:/Users/tdo60/Documents/Codex/2026-12-02/https-canva-link-7vmgyc31wg8kv1c-https-canva/outputs/GradStudio/tools/verify-api.mjs:13:2",
+  "finishedAt": "2026-12-02T04:59:52.992Z"
+}

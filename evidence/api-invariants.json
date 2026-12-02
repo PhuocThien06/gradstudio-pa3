@@ -1,0 +1,391 @@
+{
+  "startedAt": "2026-12-02T05:02:08.461Z",
+  "checks": [
+    {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "method": "GET",
+      "url": "/api/bookings",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "method": "GET",
+      "url": "/api/settings",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "method": "GET",
+      "url": "/api/conversations/c-linh",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "method": "POST",
+      "url": "/api/conversations/c-linh/proposals",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "method": "PATCH",
+      "url": "/api/conversations/c-linh/proposals/missing",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "url": "/api/availability/check",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/resources",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/availability/check",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "method": "POST",
+      "url": "/api/conversations/c-linh/proposals",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "PATCH",
+      "url": "/api/conversations/c-linh/proposals/p-1",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "url": "/api/conversations",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "url": "/api/conversations/c-2/proposals",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "PATCH",
+      "url": "/api/conversations/c-2/proposals/p-2",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "url": "/api/availability/check",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings/GS-1024/payments",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings/GS-1025/payments",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "url": "/api/payments/pay-1/result",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/payments/pay-1/result",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/payments/pay-1/result",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "url": "/api/payments/pay-2/result",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "GET",
+      "url": "/api/bookings/GS-1025",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/availability/check",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/reminders",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "PUT",
+      "url": "/api/settings",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "PUT",
+      "url": "/api/settings",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/reminders",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings/GS-1024/payments",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings/GS-1024/previews",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings/GS-1024/previews",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings/GS-1024/previews",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "PUT",
+      "url": "/api/bookings/GS-1024/selection",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "PATCH",
+      "url": "/api/jobs/job-GS-1024-u-tuan",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "PUT",
+      "url": "/api/bookings/GS-1024/selection",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "method": "PUT",
+      "url": "/api/bookings/GS-1024/selection",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "method": "PUT",
+      "url": "/api/bookings/GS-1024/selection",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "PUT",
+      "url": "/api/bookings/GS-1024/delivery",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings/GS-1024/payments",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "url": "/api/payments/pay-3/result",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings/GS-1024/payments",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "url": "/api/payments/pay-4/result",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings/GS-1024/receive",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "PUT",
+      "url": "/api/bookings/GS-1024/delivery",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "method": "PUT",
+      "url": "/api/bookings/GS-1024/delivery",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings/GS-1024/receive",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/conversations/c-linh",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "PATCH",
+      "url": "/api/bookings/GS-1024",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "PATCH",
+      "url": "/api/bookings/GS-1023",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/jobs",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/reminders",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/bookings/GS-1023",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/conversations/c-linh",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/resources",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/bookings",
+      "status": 500,
+      "expected": 500
+    },
+    {
+      "method": "POST",
+      "url": "/api/conversations/c-linh/messages",
+      "status": 500,
+      "expected": 500
+    },
+    {
+      "method": "GET",
+      "url": "/api/bookings",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/bookings",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "passed": true,
+  "finishedAt": "2026-12-02T05:02:20.718Z"
+}

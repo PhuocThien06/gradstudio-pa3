@@ -10,6 +10,8 @@ Attached sources: PA3-rubric-react-front-end.pdf, GradStudio-final-project-brief
 
 Later user clarification: “đây là PA2 96 VÀ PA1 100 còn bài đang làm là PA3”, followed by “chỉ lấy thông tin về bài thôi đừng có ghép AIlog”. The archives establish Đỗ Phước Thiện, 24120139, one-person team. Only relevant assignment/team information is used; old AI logs are not merged. The current PA#3 commit history and log remain truthful records of this session.
 
+Later instructions: “hãy đưa lên github luôn các thông tin”; user explicitly selected “Public — ai có link cũng xem được” and then “tôi đã chuyển xong rồi tiếp tục hoàn thiện đi”. Publish this PA3 repository as Public under PhuocThien06; continue completing the original PA3 objective.
+
 ## Implementation brief adopted before client implementation
 
 Implement G1 public services/catalogue; G2 four-role authentication; G3 customer chat/request; G4 admin inbox/reply; G5 resource clash explanation and alternative; G6 customer accept/decline then admin creates booking; G7 deposit success/failure and reminders; G8 staff work/status and preview upload; G9 max-30 selection, remainder and receipt; G10 admin change/cancel with clash recheck and delivery; G11 admin account creation and system settings.

@@ -1,0 +1,4412 @@
+{
+  "startedAt": "2026-12-02T05:05:39.642Z",
+  "flow": [
+    {
+      "name": "Contract strict-values",
+      "detail": "35 examples and endpoint coverage"
+    },
+    {
+      "name": "G1 public catalogue",
+      "detail": ""
+    },
+    {
+      "name": "G2 return to protected route after login",
+      "detail": ""
+    },
+    {
+      "name": "G2 role guard",
+      "detail": ""
+    },
+    {
+      "name": "G3 request and chat update from API",
+      "detail": ""
+    },
+    {
+      "name": "G4-G5 admin reply, clash words and free alternative",
+      "detail": ""
+    },
+    {
+      "name": "G6 decline, accept and create GS-1024 only after consent",
+      "detail": ""
+    },
+    {
+      "name": "G7 deposit failure and success, reminders and email status",
+      "detail": ""
+    },
+    {
+      "name": "G8 assigned staff job, validation and real preview upload",
+      "detail": ""
+    },
+    {
+      "name": "G9 selection and remaining payment",
+      "detail": ""
+    },
+    {
+      "name": "G9-G10 delivery and receipt complete booking",
+      "detail": ""
+    },
+    {
+      "name": "G9 photo limit blocks 31st selection",
+      "detail": ""
+    },
+    {
+      "name": "G10 conflicting reschedule rejected, valid change and cancel",
+      "detail": ""
+    },
+    {
+      "name": "G11 create/list admin, conflict retains values and settings persist",
+      "detail": ""
+    },
+    {
+      "name": "Direct routes and responsiveness",
+      "detail": "72 route/role/width cases"
+    },
+    {
+      "name": "Mock slow",
+      "detail": "all seeded data screens and all roles"
+    },
+    {
+      "name": "Mock error",
+      "detail": "all seeded data screens and all roles"
+    },
+    {
+      "name": "Mock empty",
+      "detail": "all seeded data screens and all roles"
+    },
+    {
+      "name": "Negative API cases",
+      "detail": "401,403,404,400,409 and max-photo enforcement"
+    }
+  ],
+  "routes": [
+    {
+      "route": "/",
+      "width": 360,
+      "role": "visitor",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Một chặng đường. Ngàn kỷ niệm."
+        },
+        {
+          "level": 2,
+          "text": "Chọn cách kể câu chuyện."
+        },
+        {
+          "level": 3,
+          "text": "Kỷ yếu lớp"
+        },
+        {
+          "level": 3,
+          "text": "Tốt nghiệp"
+        },
+        {
+          "level": 3,
+          "text": "Chân dung / CV"
+        },
+        {
+          "level": 2,
+          "text": "Sẵn sàng cho ngày của bạn."
+        },
+        {
+          "level": 3,
+          "text": "Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 3,
+          "text": "Make-up"
+        },
+        {
+          "level": 3,
+          "text": "Thuê trang phục"
+        },
+        {
+          "level": 2,
+          "text": "Kỷ niệm đẹp bắt đầu từ sự an tâm."
+        },
+        {
+          "level": 2,
+          "text": "Bạn mang câu chuyện.Chúng tôi lưu khoảnh khắc."
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "role": "visitor",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Một chặng đường. Ngàn kỷ niệm."
+        },
+        {
+          "level": 2,
+          "text": "Chọn cách kể câu chuyện."
+        },
+        {
+          "level": 3,
+          "text": "Kỷ yếu lớp"
+        },
+        {
+          "level": 3,
+          "text": "Tốt nghiệp"
+        },
+        {
+          "level": 3,
+          "text": "Chân dung / CV"
+        },
+        {
+          "level": 2,
+          "text": "Sẵn sàng cho ngày của bạn."
+        },
+        {
+          "level": 3,
+          "text": "Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 3,
+          "text": "Make-up"
+        },
+        {
+          "level": 3,
+          "text": "Thuê trang phục"
+        },
+        {
+          "level": 2,
+          "text": "Kỷ niệm đẹp bắt đầu từ sự an tâm."
+        },
+        {
+          "level": 2,
+          "text": "Bạn mang câu chuyện.Chúng tôi lưu khoảnh khắc."
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "role": "visitor",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Một chặng đường. Ngàn kỷ niệm."
+        },
+        {
+          "level": 2,
+          "text": "Chọn cách kể câu chuyện."
+        },
+        {
+          "level": 3,
+          "text": "Kỷ yếu lớp"
+        },
+        {
+          "level": 3,
+          "text": "Tốt nghiệp"
+        },
+        {
+          "level": 3,
+          "text": "Chân dung / CV"
+        },
+        {
+          "level": 2,
+          "text": "Sẵn sàng cho ngày của bạn."
+        },
+        {
+          "level": 3,
+          "text": "Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 3,
+          "text": "Make-up"
+        },
+        {
+          "level": 3,
+          "text": "Thuê trang phục"
+        },
+        {
+          "level": 2,
+          "text": "Kỷ niệm đẹp bắt đầu từ sự an tâm."
+        },
+        {
+          "level": 2,
+          "text": "Bạn mang câu chuyện.Chúng tôi lưu khoảnh khắc."
+        }
+      ]
+    },
+    {
+      "route": "/login",
+      "width": 360,
+      "role": "visitor",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Những kỷ niệm đẹp,ở cùng một nơi."
+        },
+        {
+          "level": 2,
+          "text": "Đăng nhập"
+        }
+      ]
+    },
+    {
+      "route": "/login",
+      "width": 768,
+      "role": "visitor",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Những kỷ niệm đẹp,ở cùng một nơi."
+        },
+        {
+          "level": 2,
+          "text": "Đăng nhập"
+        }
+      ]
+    },
+    {
+      "route": "/login",
+      "width": 1280,
+      "role": "visitor",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Những kỷ niệm đẹp,ở cùng một nơi."
+        },
+        {
+          "level": 2,
+          "text": "Đăng nhập"
+        }
+      ]
+    },
+    {
+      "route": "/missing-route",
+      "width": 360,
+      "role": "visitor",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Trang này chưa có ở đây."
+        }
+      ]
+    },
+    {
+      "route": "/missing-route",
+      "width": 768,
+      "role": "visitor",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Trang này chưa có ở đây."
+        }
+      ]
+    },
+    {
+      "route": "/missing-route",
+      "width": 1280,
+      "role": "visitor",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Trang này chưa có ở đây."
+        }
+      ]
+    },
+    {
+      "route": "/account",
+      "width": 360,
+      "role": "linh",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Xin chào, Linh."
+        },
+        {
+          "level": 2,
+          "text": "Bắt đầu từ một lời hỏi."
+        },
+        {
+          "level": 2,
+          "text": "Mọi cột mốc, một nơi."
+        },
+        {
+          "level": 2,
+          "text": "Lời nhắc của bạn"
+        },
+        {
+          "level": 3,
+          "text": "GS-1023"
+        }
+      ]
+    },
+    {
+      "route": "/account",
+      "width": 768,
+      "role": "linh",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Xin chào, Linh."
+        },
+        {
+          "level": 2,
+          "text": "Bắt đầu từ một lời hỏi."
+        },
+        {
+          "level": 2,
+          "text": "Mọi cột mốc, một nơi."
+        },
+        {
+          "level": 2,
+          "text": "Lời nhắc của bạn"
+        },
+        {
+          "level": 3,
+          "text": "GS-1023"
+        }
+      ]
+    },
+    {
+      "route": "/account",
+      "width": 1280,
+      "role": "linh",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Xin chào, Linh."
+        },
+        {
+          "level": 2,
+          "text": "Bắt đầu từ một lời hỏi."
+        },
+        {
+          "level": 2,
+          "text": "Mọi cột mốc, một nơi."
+        },
+        {
+          "level": 2,
+          "text": "Lời nhắc của bạn"
+        },
+        {
+          "level": 3,
+          "text": "GS-1023"
+        }
+      ]
+    },
+    {
+      "route": "/conversations",
+      "width": 360,
+      "role": "linh",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Tư vấn cùng studio"
+        },
+        {
+          "level": 2,
+          "text": "Cuộc trò chuyện của bạn"
+        },
+        {
+          "level": 2,
+          "text": "Gửi yêu cầu chụp ảnh"
+        }
+      ]
+    },
+    {
+      "route": "/conversations",
+      "width": 768,
+      "role": "linh",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Tư vấn cùng studio"
+        },
+        {
+          "level": 2,
+          "text": "Cuộc trò chuyện của bạn"
+        },
+        {
+          "level": 2,
+          "text": "Gửi yêu cầu chụp ảnh"
+        }
+      ]
+    },
+    {
+      "route": "/conversations",
+      "width": 1280,
+      "role": "linh",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Tư vấn cùng studio"
+        },
+        {
+          "level": 2,
+          "text": "Cuộc trò chuyện của bạn"
+        },
+        {
+          "level": 2,
+          "text": "Gửi yêu cầu chụp ảnh"
+        }
+      ]
+    },
+    {
+      "route": "/conversations/c-linh",
+      "width": 360,
+      "role": "linh",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Câu chuyện của một buổi chụp"
+        },
+        {
+          "level": 2,
+          "text": "Linh · Tốt nghiệp cá nhân"
+        },
+        {
+          "level": 2,
+          "text": "Đề xuất trong hội thoại"
+        }
+      ]
+    },
+    {
+      "route": "/conversations/c-linh",
+      "width": 768,
+      "role": "linh",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Câu chuyện của một buổi chụp"
+        },
+        {
+          "level": 2,
+          "text": "Linh · Tốt nghiệp cá nhân"
+        },
+        {
+          "level": 2,
+          "text": "Đề xuất trong hội thoại"
+        }
+      ]
+    },
+    {
+      "route": "/conversations/c-linh",
+      "width": 1280,
+      "role": "linh",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Câu chuyện của một buổi chụp"
+        },
+        {
+          "level": 2,
+          "text": "Linh · Tốt nghiệp cá nhân"
+        },
+        {
+          "level": 2,
+          "text": "Đề xuất trong hội thoại"
+        }
+      ]
+    },
+    {
+      "route": "/bookings",
+      "width": 360,
+      "role": "linh",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lịch chụp của tôi"
+        },
+        {
+          "level": 2,
+          "text": "Gói Tốt nghiệp Premium"
+        }
+      ]
+    },
+    {
+      "route": "/bookings",
+      "width": 768,
+      "role": "linh",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lịch chụp của tôi"
+        },
+        {
+          "level": 2,
+          "text": "Gói Tốt nghiệp Premium"
+        }
+      ]
+    },
+    {
+      "route": "/bookings",
+      "width": 1280,
+      "role": "linh",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lịch chụp của tôi"
+        },
+        {
+          "level": 2,
+          "text": "Gói Tốt nghiệp Premium"
+        }
+      ]
+    },
+    {
+      "route": "/bookings/GS-1023",
+      "width": 360,
+      "role": "linh",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Booking GS-1023"
+        },
+        {
+          "level": 2,
+          "text": "Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 2,
+          "text": "Thanh toán minh bạch"
+        }
+      ]
+    },
+    {
+      "route": "/bookings/GS-1023",
+      "width": 768,
+      "role": "linh",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Booking GS-1023"
+        },
+        {
+          "level": 2,
+          "text": "Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 2,
+          "text": "Thanh toán minh bạch"
+        }
+      ]
+    },
+    {
+      "route": "/bookings/GS-1023",
+      "width": 1280,
+      "role": "linh",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Booking GS-1023"
+        },
+        {
+          "level": 2,
+          "text": "Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 2,
+          "text": "Thanh toán minh bạch"
+        }
+      ]
+    },
+    {
+      "route": "/bookings/GS-1023/gallery",
+      "width": 360,
+      "role": "linh",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Thư viện ảnh · GS-1023"
+        }
+      ]
+    },
+    {
+      "route": "/bookings/GS-1023/gallery",
+      "width": 768,
+      "role": "linh",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Thư viện ảnh · GS-1023"
+        }
+      ]
+    },
+    {
+      "route": "/bookings/GS-1023/gallery",
+      "width": 1280,
+      "role": "linh",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Thư viện ảnh · GS-1023"
+        }
+      ]
+    },
+    {
+      "route": "/payments/pay-1",
+      "width": 360,
+      "role": "linh",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Thanh toán thử nghiệm"
+        }
+      ]
+    },
+    {
+      "route": "/payments/pay-1",
+      "width": 768,
+      "role": "linh",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Thanh toán thử nghiệm"
+        }
+      ]
+    },
+    {
+      "route": "/payments/pay-1",
+      "width": 1280,
+      "role": "linh",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Thanh toán thử nghiệm"
+        }
+      ]
+    },
+    {
+      "route": "/payments/result?id=pay-1",
+      "width": 360,
+      "role": "linh",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Trạng thái thanh toán"
+        }
+      ]
+    },
+    {
+      "route": "/payments/result?id=pay-1",
+      "width": 768,
+      "role": "linh",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Trạng thái thanh toán"
+        }
+      ]
+    },
+    {
+      "route": "/payments/result?id=pay-1",
+      "width": 1280,
+      "role": "linh",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Trạng thái thanh toán"
+        }
+      ]
+    },
+    {
+      "route": "/admin",
+      "width": 360,
+      "role": "thao",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Mỗi lịch chụp, đều chỉn chu."
+        },
+        {
+          "level": 2,
+          "text": "Lắng nghe và thống nhất."
+        },
+        {
+          "level": 2,
+          "text": "Mọi lịch hẹn trong tầm tay."
+        },
+        {
+          "level": 2,
+          "text": "Lịch đang theo dõi"
+        }
+      ]
+    },
+    {
+      "route": "/admin",
+      "width": 768,
+      "role": "thao",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Mỗi lịch chụp, đều chỉn chu."
+        },
+        {
+          "level": 2,
+          "text": "Lắng nghe và thống nhất."
+        },
+        {
+          "level": 2,
+          "text": "Mọi lịch hẹn trong tầm tay."
+        },
+        {
+          "level": 2,
+          "text": "Lịch đang theo dõi"
+        }
+      ]
+    },
+    {
+      "route": "/admin",
+      "width": 1280,
+      "role": "thao",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Mỗi lịch chụp, đều chỉn chu."
+        },
+        {
+          "level": 2,
+          "text": "Lắng nghe và thống nhất."
+        },
+        {
+          "level": 2,
+          "text": "Mọi lịch hẹn trong tầm tay."
+        },
+        {
+          "level": 2,
+          "text": "Lịch đang theo dõi"
+        }
+      ]
+    },
+    {
+      "route": "/admin/conversations",
+      "width": 360,
+      "role": "thao",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Hộp thư tư vấn"
+        },
+        {
+          "level": 2,
+          "text": "Linh"
+        }
+      ]
+    },
+    {
+      "route": "/admin/conversations",
+      "width": 768,
+      "role": "thao",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Hộp thư tư vấn"
+        },
+        {
+          "level": 2,
+          "text": "Linh"
+        }
+      ]
+    },
+    {
+      "route": "/admin/conversations",
+      "width": 1280,
+      "role": "thao",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Hộp thư tư vấn"
+        },
+        {
+          "level": 2,
+          "text": "Linh"
+        }
+      ]
+    },
+    {
+      "route": "/admin/conversations/c-linh",
+      "width": 360,
+      "role": "thao",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Câu chuyện của một buổi chụp"
+        },
+        {
+          "level": 2,
+          "text": "Linh · Tốt nghiệp cá nhân"
+        },
+        {
+          "level": 2,
+          "text": "Đề xuất trong hội thoại"
+        },
+        {
+          "level": 2,
+          "text": "Kiểm tra tài nguyên"
+        },
+        {
+          "level": 2,
+          "text": "Booking mới"
+        }
+      ]
+    },
+    {
+      "route": "/admin/conversations/c-linh",
+      "width": 768,
+      "role": "thao",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Câu chuyện của một buổi chụp"
+        },
+        {
+          "level": 2,
+          "text": "Linh · Tốt nghiệp cá nhân"
+        },
+        {
+          "level": 2,
+          "text": "Đề xuất trong hội thoại"
+        },
+        {
+          "level": 2,
+          "text": "Kiểm tra tài nguyên"
+        },
+        {
+          "level": 2,
+          "text": "Booking mới"
+        }
+      ]
+    },
+    {
+      "route": "/admin/conversations/c-linh",
+      "width": 1280,
+      "role": "thao",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Câu chuyện của một buổi chụp"
+        },
+        {
+          "level": 2,
+          "text": "Linh · Tốt nghiệp cá nhân"
+        },
+        {
+          "level": 2,
+          "text": "Đề xuất trong hội thoại"
+        },
+        {
+          "level": 2,
+          "text": "Kiểm tra tài nguyên"
+        },
+        {
+          "level": 2,
+          "text": "Booking mới"
+        }
+      ]
+    },
+    {
+      "route": "/admin/bookings",
+      "width": 360,
+      "role": "thao",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Booking của studio"
+        },
+        {
+          "level": 2,
+          "text": "Gói Tốt nghiệp Premium"
+        }
+      ]
+    },
+    {
+      "route": "/admin/bookings",
+      "width": 768,
+      "role": "thao",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Booking của studio"
+        },
+        {
+          "level": 2,
+          "text": "Gói Tốt nghiệp Premium"
+        }
+      ]
+    },
+    {
+      "route": "/admin/bookings",
+      "width": 1280,
+      "role": "thao",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Booking của studio"
+        },
+        {
+          "level": 2,
+          "text": "Gói Tốt nghiệp Premium"
+        }
+      ]
+    },
+    {
+      "route": "/admin/bookings/GS-1023",
+      "width": 360,
+      "role": "thao",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Booking GS-1023"
+        },
+        {
+          "level": 2,
+          "text": "Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 2,
+          "text": "Thanh toán minh bạch"
+        },
+        {
+          "level": 2,
+          "text": "Kiểm tra tài nguyên"
+        },
+        {
+          "level": 2,
+          "text": "Đổi lịch booking"
+        },
+        {
+          "level": 2,
+          "text": "Bàn giao ảnh hoàn thiện"
+        },
+        {
+          "level": 2,
+          "text": "Hủy booking"
+        }
+      ]
+    },
+    {
+      "route": "/admin/bookings/GS-1023",
+      "width": 768,
+      "role": "thao",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Booking GS-1023"
+        },
+        {
+          "level": 2,
+          "text": "Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 2,
+          "text": "Thanh toán minh bạch"
+        },
+        {
+          "level": 2,
+          "text": "Kiểm tra tài nguyên"
+        },
+        {
+          "level": 2,
+          "text": "Đổi lịch booking"
+        },
+        {
+          "level": 2,
+          "text": "Bàn giao ảnh hoàn thiện"
+        },
+        {
+          "level": 2,
+          "text": "Hủy booking"
+        }
+      ]
+    },
+    {
+      "route": "/admin/bookings/GS-1023",
+      "width": 1280,
+      "role": "thao",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Booking GS-1023"
+        },
+        {
+          "level": 2,
+          "text": "Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 2,
+          "text": "Thanh toán minh bạch"
+        },
+        {
+          "level": 2,
+          "text": "Kiểm tra tài nguyên"
+        },
+        {
+          "level": 2,
+          "text": "Đổi lịch booking"
+        },
+        {
+          "level": 2,
+          "text": "Bàn giao ảnh hoàn thiện"
+        },
+        {
+          "level": 2,
+          "text": "Hủy booking"
+        }
+      ]
+    },
+    {
+      "route": "/admin/bookings/GS-1023/gallery",
+      "width": 360,
+      "role": "thao",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Thư viện ảnh · GS-1023"
+        }
+      ]
+    },
+    {
+      "route": "/admin/bookings/GS-1023/gallery",
+      "width": 768,
+      "role": "thao",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Thư viện ảnh · GS-1023"
+        }
+      ]
+    },
+    {
+      "route": "/admin/bookings/GS-1023/gallery",
+      "width": 1280,
+      "role": "thao",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Thư viện ảnh · GS-1023"
+        }
+      ]
+    },
+    {
+      "route": "/staff",
+      "width": 360,
+      "role": "tuan",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Xin chào, Tuấn."
+        },
+        {
+          "level": 2,
+          "text": "Chụp ảnh và chỉnh sửa"
+        }
+      ]
+    },
+    {
+      "route": "/staff",
+      "width": 768,
+      "role": "tuan",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Xin chào, Tuấn."
+        },
+        {
+          "level": 2,
+          "text": "Chụp ảnh và chỉnh sửa"
+        }
+      ]
+    },
+    {
+      "route": "/staff",
+      "width": 1280,
+      "role": "tuan",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Xin chào, Tuấn."
+        },
+        {
+          "level": 2,
+          "text": "Chụp ảnh và chỉnh sửa"
+        }
+      ]
+    },
+    {
+      "route": "/staff/bookings/GS-1023",
+      "width": 360,
+      "role": "tuan",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Buổi chụp GS-1023"
+        },
+        {
+          "level": 2,
+          "text": "Linh · Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 2,
+          "text": "Thêm ảnh xem trước"
+        },
+        {
+          "level": 3,
+          "text": "Ảnh đã tải lên"
+        }
+      ]
+    },
+    {
+      "route": "/staff/bookings/GS-1023",
+      "width": 768,
+      "role": "tuan",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Buổi chụp GS-1023"
+        },
+        {
+          "level": 2,
+          "text": "Linh · Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 2,
+          "text": "Thêm ảnh xem trước"
+        },
+        {
+          "level": 3,
+          "text": "Ảnh đã tải lên"
+        }
+      ]
+    },
+    {
+      "route": "/staff/bookings/GS-1023",
+      "width": 1280,
+      "role": "tuan",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Buổi chụp GS-1023"
+        },
+        {
+          "level": 2,
+          "text": "Linh · Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 2,
+          "text": "Thêm ảnh xem trước"
+        },
+        {
+          "level": 3,
+          "text": "Ảnh đã tải lên"
+        }
+      ]
+    },
+    {
+      "route": "/staff",
+      "width": 360,
+      "role": "mai",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Xin chào, Mai."
+        },
+        {
+          "level": 2,
+          "text": "Trang điểm"
+        }
+      ]
+    },
+    {
+      "route": "/staff",
+      "width": 768,
+      "role": "mai",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Xin chào, Mai."
+        },
+        {
+          "level": 2,
+          "text": "Trang điểm"
+        }
+      ]
+    },
+    {
+      "route": "/staff",
+      "width": 1280,
+      "role": "mai",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Xin chào, Mai."
+        },
+        {
+          "level": 2,
+          "text": "Trang điểm"
+        }
+      ]
+    },
+    {
+      "route": "/staff/bookings/GS-1023",
+      "width": 360,
+      "role": "mai",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Buổi chụp GS-1023"
+        },
+        {
+          "level": 2,
+          "text": "Linh · Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 2,
+          "text": "Thêm ảnh xem trước"
+        },
+        {
+          "level": 3,
+          "text": "Ảnh đã tải lên"
+        }
+      ]
+    },
+    {
+      "route": "/staff/bookings/GS-1023",
+      "width": 768,
+      "role": "mai",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Buổi chụp GS-1023"
+        },
+        {
+          "level": 2,
+          "text": "Linh · Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 2,
+          "text": "Thêm ảnh xem trước"
+        },
+        {
+          "level": 3,
+          "text": "Ảnh đã tải lên"
+        }
+      ]
+    },
+    {
+      "route": "/staff/bookings/GS-1023",
+      "width": 1280,
+      "role": "mai",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Buổi chụp GS-1023"
+        },
+        {
+          "level": 2,
+          "text": "Linh · Gói Tốt nghiệp Premium"
+        },
+        {
+          "level": 2,
+          "text": "Thêm ảnh xem trước"
+        },
+        {
+          "level": 3,
+          "text": "Ảnh đã tải lên"
+        }
+      ]
+    },
+    {
+      "route": "/superadmin",
+      "width": 360,
+      "role": "superadmin",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Nền tảng cho một studio chỉn chu."
+        },
+        {
+          "level": 2,
+          "text": "Đúng người, đúng vai trò."
+        },
+        {
+          "level": 2,
+          "text": "Vận hành theo nhịp của bạn."
+        }
+      ]
+    },
+    {
+      "route": "/superadmin",
+      "width": 768,
+      "role": "superadmin",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Nền tảng cho một studio chỉn chu."
+        },
+        {
+          "level": 2,
+          "text": "Đúng người, đúng vai trò."
+        },
+        {
+          "level": 2,
+          "text": "Vận hành theo nhịp của bạn."
+        }
+      ]
+    },
+    {
+      "route": "/superadmin",
+      "width": 1280,
+      "role": "superadmin",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Nền tảng cho một studio chỉn chu."
+        },
+        {
+          "level": 2,
+          "text": "Đúng người, đúng vai trò."
+        },
+        {
+          "level": 2,
+          "text": "Vận hành theo nhịp của bạn."
+        }
+      ]
+    },
+    {
+      "route": "/superadmin/admins",
+      "width": 360,
+      "role": "superadmin",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Tài khoản Admin"
+        },
+        {
+          "level": 2,
+          "text": "Quản lý studio"
+        },
+        {
+          "level": 3,
+          "text": "Thảo"
+        },
+        {
+          "level": 2,
+          "text": "Tạo tài khoản Admin"
+        }
+      ]
+    },
+    {
+      "route": "/superadmin/admins",
+      "width": 768,
+      "role": "superadmin",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Tài khoản Admin"
+        },
+        {
+          "level": 2,
+          "text": "Quản lý studio"
+        },
+        {
+          "level": 3,
+          "text": "Thảo"
+        },
+        {
+          "level": 2,
+          "text": "Tạo tài khoản Admin"
+        }
+      ]
+    },
+    {
+      "route": "/superadmin/admins",
+      "width": 1280,
+      "role": "superadmin",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Tài khoản Admin"
+        },
+        {
+          "level": 2,
+          "text": "Quản lý studio"
+        },
+        {
+          "level": 3,
+          "text": "Thảo"
+        },
+        {
+          "level": 2,
+          "text": "Tạo tài khoản Admin"
+        }
+      ]
+    },
+    {
+      "route": "/superadmin/settings",
+      "width": 360,
+      "role": "superadmin",
+      "scrollWidth": 360,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Vận hành studio"
+        },
+        {
+          "level": 2,
+          "text": "Giờ hoạt động & nhắc hẹn"
+        }
+      ]
+    },
+    {
+      "route": "/superadmin/settings",
+      "width": 768,
+      "role": "superadmin",
+      "scrollWidth": 768,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Vận hành studio"
+        },
+        {
+          "level": 2,
+          "text": "Giờ hoạt động & nhắc hẹn"
+        }
+      ]
+    },
+    {
+      "route": "/superadmin/settings",
+      "width": 1280,
+      "role": "superadmin",
+      "scrollWidth": 1280,
+      "h1": 1,
+      "landmarks": {
+        "header": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeled": [],
+      "shortTargets": [],
+      "brokenImages": [],
+      "badDescriptions": [],
+      "headingSkips": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Vận hành studio"
+        },
+        {
+          "level": 2,
+          "text": "Giờ hoạt động & nhắc hẹn"
+        }
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "mode": "slow",
+      "role": "visitor",
+      "route": "/",
+      "pass": true,
+      "elapsedMs": 2402,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "linh",
+      "route": "/account",
+      "pass": true,
+      "elapsedMs": 2431,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "linh",
+      "route": "/conversations",
+      "pass": true,
+      "elapsedMs": 2413,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "linh",
+      "route": "/conversations/c-linh",
+      "pass": true,
+      "elapsedMs": 2425,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "slow",
+      "role": "linh",
+      "route": "/bookings",
+      "pass": true,
+      "elapsedMs": 2409,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "linh",
+      "route": "/bookings/GS-1023",
+      "pass": true,
+      "elapsedMs": 2409,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "linh",
+      "route": "/bookings/GS-1023/gallery",
+      "pass": true,
+      "elapsedMs": 2414,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "thao",
+      "route": "/admin",
+      "pass": true,
+      "elapsedMs": 2413,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "thao",
+      "route": "/admin/conversations",
+      "pass": true,
+      "elapsedMs": 2407,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "thao",
+      "route": "/admin/conversations/c-linh",
+      "pass": true,
+      "elapsedMs": 4475,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "slow",
+      "role": "thao",
+      "route": "/admin/bookings",
+      "pass": true,
+      "elapsedMs": 2411,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "thao",
+      "route": "/admin/bookings/GS-1023",
+      "pass": true,
+      "elapsedMs": 4458,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "thao",
+      "route": "/admin/bookings/GS-1023/gallery",
+      "pass": true,
+      "elapsedMs": 2413,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "tuan",
+      "route": "/staff",
+      "pass": true,
+      "elapsedMs": 2410,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "tuan",
+      "route": "/staff/bookings/GS-1023",
+      "pass": true,
+      "elapsedMs": 2415,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "slow",
+      "role": "mai",
+      "route": "/staff",
+      "pass": true,
+      "elapsedMs": 2422,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "mai",
+      "route": "/staff/bookings/GS-1023",
+      "pass": true,
+      "elapsedMs": 2406,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "slow",
+      "role": "superadmin",
+      "route": "/superadmin/admins",
+      "pass": true,
+      "elapsedMs": 2427,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "slow",
+      "role": "superadmin",
+      "route": "/superadmin/settings",
+      "pass": true,
+      "elapsedMs": 2423,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "visitor",
+      "route": "/",
+      "pass": true,
+      "elapsedMs": 588,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "linh",
+      "route": "/account",
+      "pass": true,
+      "elapsedMs": 601,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "linh",
+      "route": "/conversations",
+      "pass": true,
+      "elapsedMs": 769,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "linh",
+      "route": "/conversations/c-linh",
+      "pass": true,
+      "elapsedMs": 601,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "error",
+      "role": "linh",
+      "route": "/bookings",
+      "pass": true,
+      "elapsedMs": 598,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "linh",
+      "route": "/bookings/GS-1023",
+      "pass": true,
+      "elapsedMs": 597,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "linh",
+      "route": "/bookings/GS-1023/gallery",
+      "pass": true,
+      "elapsedMs": 626,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "thao",
+      "route": "/admin",
+      "pass": true,
+      "elapsedMs": 606,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "thao",
+      "route": "/admin/conversations",
+      "pass": true,
+      "elapsedMs": 599,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "thao",
+      "route": "/admin/conversations/c-linh",
+      "pass": true,
+      "elapsedMs": 793,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "error",
+      "role": "thao",
+      "route": "/admin/bookings",
+      "pass": true,
+      "elapsedMs": 611,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "thao",
+      "route": "/admin/bookings/GS-1023",
+      "pass": true,
+      "elapsedMs": 812,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "thao",
+      "route": "/admin/bookings/GS-1023/gallery",
+      "pass": true,
+      "elapsedMs": 650,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "tuan",
+      "route": "/staff",
+      "pass": true,
+      "elapsedMs": 587,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "tuan",
+      "route": "/staff/bookings/GS-1023",
+      "pass": true,
+      "elapsedMs": 635,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "error",
+      "role": "mai",
+      "route": "/staff",
+      "pass": true,
+      "elapsedMs": 589,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "mai",
+      "route": "/staff/bookings/GS-1023",
+      "pass": true,
+      "elapsedMs": 633,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "error",
+      "role": "superadmin",
+      "route": "/superadmin/admins",
+      "pass": true,
+      "elapsedMs": 595,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "error",
+      "role": "superadmin",
+      "route": "/superadmin/settings",
+      "pass": true,
+      "elapsedMs": 599,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "empty",
+      "role": "visitor",
+      "route": "/",
+      "pass": true,
+      "elapsedMs": 251,
+      "emptyMessages": 5
+    },
+    {
+      "mode": "empty",
+      "role": "linh",
+      "route": "/account",
+      "pass": true,
+      "elapsedMs": 252,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "empty",
+      "role": "linh",
+      "route": "/conversations",
+      "pass": true,
+      "elapsedMs": 248,
+      "emptyMessages": 3
+    },
+    {
+      "mode": "empty",
+      "role": "linh",
+      "route": "/conversations/c-linh",
+      "pass": true,
+      "elapsedMs": 264,
+      "emptyMessages": 3
+    },
+    {
+      "mode": "empty",
+      "role": "linh",
+      "route": "/bookings",
+      "pass": true,
+      "elapsedMs": 267,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "empty",
+      "role": "linh",
+      "route": "/bookings/GS-1023",
+      "pass": true,
+      "elapsedMs": 261,
+      "emptyMessages": 0
+    },
+    {
+      "mode": "empty",
+      "role": "linh",
+      "route": "/bookings/GS-1023/gallery",
+      "pass": true,
+      "elapsedMs": 262,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "empty",
+      "role": "thao",
+      "route": "/admin",
+      "pass": true,
+      "elapsedMs": 249,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "empty",
+      "role": "thao",
+      "route": "/admin/conversations",
+      "pass": true,
+      "elapsedMs": 262,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "empty",
+      "role": "thao",
+      "route": "/admin/conversations/c-linh",
+      "pass": true,
+      "elapsedMs": 882,
+      "emptyMessages": 6
+    },
+    {
+      "mode": "empty",
+      "role": "thao",
+      "route": "/admin/bookings",
+      "pass": true,
+      "elapsedMs": 263,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "empty",
+      "role": "thao",
+      "route": "/admin/bookings/GS-1023",
+      "pass": true,
+      "elapsedMs": 885,
+      "emptyMessages": 4
+    },
+    {
+      "mode": "empty",
+      "role": "thao",
+      "route": "/admin/bookings/GS-1023/gallery",
+      "pass": true,
+      "elapsedMs": 259,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "empty",
+      "role": "tuan",
+      "route": "/staff",
+      "pass": true,
+      "elapsedMs": 251,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "empty",
+      "role": "tuan",
+      "route": "/staff/bookings/GS-1023",
+      "pass": true,
+      "elapsedMs": 260,
+      "emptyMessages": 2
+    },
+    {
+      "mode": "empty",
+      "role": "mai",
+      "route": "/staff",
+      "pass": true,
+      "elapsedMs": 252,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "empty",
+      "role": "mai",
+      "route": "/staff/bookings/GS-1023",
+      "pass": true,
+      "elapsedMs": 262,
+      "emptyMessages": 2
+    },
+    {
+      "mode": "empty",
+      "role": "superadmin",
+      "route": "/superadmin/admins",
+      "pass": true,
+      "elapsedMs": 259,
+      "emptyMessages": 1
+    },
+    {
+      "mode": "empty",
+      "role": "superadmin",
+      "route": "/superadmin/settings",
+      "pass": true,
+      "elapsedMs": 248,
+      "emptyMessages": 0
+    }
+  ],
+  "api": [
+    {
+      "method": "GET",
+      "url": "/api/bookings/GS-1023",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/bookings",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "/api/settings",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "url": "/api/bookings/missing",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "url": "/api/conversations/c-linh/messages",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "url": "/api/bookings",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "url": "/api/bookings/GS-1023",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "url": "/api/bookings/GS-1023/selection",
+      "status": 400
+    }
+  ],
+  "consoleErrors": [],
+  "outsideRequests": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-2",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/c-2/messages",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/c-linh/messages",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/availability/check",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/availability/check",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/c-linh/proposals",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/conversations/c-linh/proposals/p-1",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/availability/check",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/availability/check",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/c-linh/proposals",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/conversations/c-linh/proposals/p-2",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1024",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1024",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/bookings/GS-1024/payments",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/pay-1",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/payments/pay-1/result",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/pay-1",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1024",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/bookings/GS-1024/payments",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/pay-2",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/payments/pay-2/result",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/pay-2",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1024",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/jobs/job-GS-1024-u-tuan",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1024",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/bookings/GS-1024/previews",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1024",
+      "authorization": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/bookings/GS-1024/selection",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/bookings/GS-1024/payments",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/pay-3",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/payments/pay-3/result",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/pay-3",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1024",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1024",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/bookings/GS-1024/delivery",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1024",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/bookings/GS-1024/receive",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/bookings/GS-1023/selection",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/admins",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admins",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admins",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "authorization": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/settings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/pay-1",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/pay-1",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/pay-1",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/pay-1",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/pay-1",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/pay-1",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/admins",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admins",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admins",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/admins",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/admins",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admins",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/c-linh",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1023",
+      "authorization": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "authorization": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/admins",
+      "authorization": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "authorization": true
+    }
+  ],
+  "htmlValidation": [
+    {
+      "route": "home",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "route": "admin-chat",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "route": "gallery",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "route": "settings",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "route": "_login-visitor",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "route": "_account-linh",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "route": "_bookings_GS-1023-linh",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "route": "_admin_bookings_GS-1023-thao",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "route": "_staff-tuan",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "route": "_staff_bookings_GS-1023-tuan",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "route": "_staff-mai",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "route": "_staff_bookings_GS-1023-mai",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "route": "_superadmin_admins-superadmin",
+      "status": 200,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "passed": true,
+  "finishedAt": "2026-12-02T05:08:14.271Z"
+}

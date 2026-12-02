@@ -1,0 +1,387 @@
+GradStudio mock http://localhost:3401 mode=normal
+POST /api/auth/login 200
+GET /api/catalogue 200
+POST /api/auth/login 200
+GET /api/conversations 200
+GET /api/conversations/c-linh 200
+POST /api/conversations 201
+POST /api/auth/login 200
+POST /api/conversations/c-linh/messages 200
+GET /api/resources 200
+POST /api/availability/check 200
+POST /api/conversations/c-linh/proposals 201
+PATCH /api/conversations/c-linh/proposals/p-1 200
+POST /api/conversations/c-linh/proposals 201
+PATCH /api/conversations/c-linh/proposals/p-2 200
+POST /api/bookings 201
+GET /api/bookings 200
+GET /api/bookings/GS-1024 200
+POST /api/bookings/GS-1024/payments 201
+GET /api/payments/pay-1 200
+POST /api/payments/pay-1/result 200
+POST /api/bookings/GS-1024/payments 201
+POST /api/payments/pay-2/result 200
+GET /api/reminders 200
+POST /api/auth/login 200
+GET /api/jobs 200
+PATCH /api/jobs/job-GS-1024-u-tuan 200
+POST /api/bookings/GS-1024/previews 201
+PUT /api/bookings/GS-1024/selection 200
+POST /api/bookings/GS-1024/payments 201
+POST /api/payments/pay-3/result 200
+PUT /api/bookings/GS-1024/delivery 200
+POST /api/bookings/GS-1024/receive 200
+PATCH /api/bookings/GS-1023 200
+PATCH /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/admins 200
+POST /api/admins 201
+GET /api/settings 200
+PUT /api/settings 200
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/catalogue 200
+POST /api/auth/login 200
+GET /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/reminders 200
+GET /api/catalogue 200
+GET /api/conversations 200
+POST /api/conversations 201
+GET /api/conversations/c-2 200
+POST /api/conversations/c-2/messages 200
+POST /api/auth/login 200
+GET /api/bookings 200
+GET /api/conversations/c-linh 200
+GET /api/resources 200
+GET /api/catalogue 200
+POST /api/conversations/c-linh/messages 200
+POST /api/availability/check 200
+POST /api/availability/check 200
+POST /api/conversations/c-linh/proposals 201
+POST /api/auth/login 200
+GET /api/reminders 200
+GET /api/conversations/c-linh 200
+PATCH /api/conversations/c-linh/proposals/p-1 200
+POST /api/auth/login 200
+GET /api/bookings 200
+GET /api/conversations/c-linh 200
+GET /api/resources 200
+GET /api/catalogue 200
+POST /api/availability/check 200
+POST /api/availability/check 200
+POST /api/conversations/c-linh/proposals 201
+POST /api/auth/login 200
+GET /api/reminders 200
+GET /api/conversations/c-linh 200
+PATCH /api/conversations/c-linh/proposals/p-2 200
+POST /api/auth/login 200
+GET /api/bookings 200
+GET /api/conversations/c-linh 200
+GET /api/resources 200
+GET /api/catalogue 200
+POST /api/bookings 201
+GET /api/bookings/GS-1024 200
+POST /api/auth/login 200
+GET /api/reminders 200
+GET /api/bookings 200
+GET /api/bookings/GS-1024 200
+POST /api/bookings/GS-1024/payments 201
+GET /api/payments/pay-1 200
+POST /api/payments/pay-1/result 200
+GET /api/payments/pay-1 200
+GET /api/bookings/GS-1024 200
+POST /api/bookings/GS-1024/payments 201
+GET /api/payments/pay-2 200
+POST /api/payments/pay-2/result 200
+GET /api/payments/pay-2 200
+GET /api/bookings/GS-1024 200
+GET /api/reminders 200
+POST /api/auth/login 200
+GET /api/jobs 200
+PATCH /api/jobs/job-GS-1024-u-tuan 200
+GET /api/bookings/GS-1024 200
+POST /api/bookings/GS-1024/previews 201
+POST /api/auth/login 200
+GET /api/reminders 200
+GET /api/bookings/GS-1024 200
+PUT /api/bookings/GS-1024/selection 200
+POST /api/bookings/GS-1024/payments 201
+GET /api/payments/pay-3 200
+POST /api/payments/pay-3/result 200
+GET /api/payments/pay-3 200
+GET /api/bookings/GS-1024 200
+POST /api/auth/login 200
+GET /api/bookings 200
+GET /api/bookings/GS-1024 200
+GET /api/resources 200
+PUT /api/bookings/GS-1024/delivery 200
+POST /api/auth/login 200
+GET /api/reminders 200
+GET /api/bookings/GS-1024 200
+POST /api/bookings/GS-1024/receive 200
+GET /api/bookings/GS-1023 200
+PUT /api/bookings/GS-1023/selection 200
+POST /api/auth/login 200
+GET /api/bookings 200
+GET /api/bookings/GS-1023 200
+GET /api/resources 200
+PATCH /api/bookings/GS-1023 409
+PATCH /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+PATCH /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/admins 200
+POST /api/admins 201
+POST /api/admins 409
+GET /api/settings 200
+PUT /api/settings 200
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/catalogue 200
+GET /api/catalogue 200
+GET /api/catalogue 200
+POST /api/auth/login 200
+GET /api/reminders 200
+GET /api/reminders 200
+GET /api/reminders 200
+GET /api/reminders 200
+GET /api/catalogue 200
+GET /api/conversations 200
+GET /api/catalogue 200
+GET /api/conversations 200
+GET /api/catalogue 200
+GET /api/conversations 200
+GET /api/conversations/c-linh 200
+GET /api/conversations/c-linh 200
+GET /api/conversations/c-linh 200
+GET /api/bookings 200
+GET /api/bookings 200
+GET /api/bookings 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+GET /api/payments/pay-1 404
+GET /api/payments/pay-1 404
+GET /api/payments/pay-1 404
+GET /api/payments/pay-1 404
+GET /api/payments/pay-1 404
+GET /api/payments/pay-1 404
+POST /api/auth/login 200
+GET /api/bookings 200
+GET /api/bookings 200
+GET /api/bookings 200
+GET /api/bookings 200
+GET /api/conversations 200
+GET /api/conversations 200
+GET /api/conversations 200
+GET /api/conversations/c-linh 200
+GET /api/resources 200
+GET /api/catalogue 200
+GET /api/conversations/c-linh 200
+GET /api/resources 200
+GET /api/catalogue 200
+GET /api/conversations/c-linh 200
+GET /api/resources 200
+GET /api/catalogue 200
+GET /api/bookings 200
+GET /api/bookings 200
+GET /api/bookings 200
+GET /api/bookings/GS-1023 200
+GET /api/resources 200
+GET /api/bookings/GS-1023 200
+GET /api/resources 200
+GET /api/bookings/GS-1023 200
+GET /api/resources 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/jobs 200
+GET /api/jobs 200
+GET /api/jobs 200
+GET /api/jobs 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/jobs 200
+GET /api/jobs 200
+GET /api/jobs 200
+GET /api/jobs 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/admins 200
+GET /api/admins 200
+GET /api/admins 200
+GET /api/settings 200
+GET /api/settings 200
+GET /api/settings 200
+GradStudio mock http://localhost:3401 mode=slow
+GET /api/catalogue 200
+POST /api/auth/login 200
+GET /api/reminders 200
+GET /api/reminders 200
+GET /api/catalogue 200
+GET /api/conversations 200
+GET /api/conversations/c-linh 200
+GET /api/bookings 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/bookings 200
+GET /api/bookings 200
+GET /api/conversations 200
+GET /api/conversations/c-linh 200
+GET /api/resources 200
+GET /api/catalogue 200
+GET /api/bookings 200
+GET /api/bookings/GS-1023 200
+GET /api/resources 200
+GET /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/jobs 200
+GET /api/jobs 200
+GET /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/jobs 200
+GET /api/jobs 200
+GET /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/admins 200
+GET /api/settings 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/catalogue 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/catalogue 200
+GradStudio mock http://localhost:3401 mode=error
+POST /api/auth/login 200
+GET /api/reminders 500
+GET /api/reminders 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/reminders 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/catalogue 500
+GET /api/conversations 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/conversations 200
+GET /api/catalogue 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/conversations/c-linh 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/conversations/c-linh 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/bookings 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/bookings 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/bookings/GS-1023 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/bookings/GS-1023 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/bookings/GS-1023 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/bookings/GS-1023 200
+GradStudio mock http://localhost:3401 mode=error
+POST /api/auth/login 200
+GET /api/bookings 500
+GET /api/bookings 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/bookings 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/conversations 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/conversations 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/conversations/c-linh 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/conversations/c-linh 200
+GET /api/resources 200
+GET /api/catalogue 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/bookings 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/bookings 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/bookings/GS-1023 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/bookings/GS-1023 200
+GET /api/resources 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/bookings/GS-1023 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/bookings/GS-1023 200
+GradStudio mock http://localhost:3401 mode=error
+POST /api/auth/login 200
+GET /api/jobs 500
+GET /api/jobs 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/jobs 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/bookings/GS-1023 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/bookings/GS-1023 200
+GradStudio mock http://localhost:3401 mode=error
+POST /api/auth/login 200
+GET /api/jobs 500
+GET /api/jobs 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/jobs 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/bookings/GS-1023 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/bookings/GS-1023 200
+GradStudio mock http://localhost:3401 mode=error
+POST /api/auth/login 200
+GET /api/admins 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/admins 200
+GradStudio mock http://localhost:3401 mode=error
+GET /api/settings 500
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/settings 200
+GradStudio mock http://localhost:3401 mode=error
+GradStudio mock http://localhost:3401 mode=empty
+GET /api/catalogue 200
+POST /api/auth/login 200
+GET /api/reminders 200
+GET /api/reminders 200
+GET /api/catalogue 200
+GET /api/conversations 200
+GET /api/conversations/c-linh 200
+GET /api/bookings 200
+GET /api/bookings/GS-1023 200
+GET /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/bookings 200
+GET /api/bookings 200
+GET /api/conversations 200
+GET /api/conversations/c-linh 200
+GET /api/resources 200
+GET /api/catalogue 200
+GET /api/bookings 200
+GET /api/bookings/GS-1023 200
+GET /api/resources 200
+GET /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/jobs 200
+GET /api/jobs 200
+GET /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/jobs 200
+GET /api/jobs 200
+GET /api/bookings/GS-1023 200
+POST /api/auth/login 200
+GET /api/admins 200
+GET /api/settings 200
+GradStudio mock http://localhost:3401 mode=normal
+GET /api/bookings 401
+GET /api/settings 403
+GET /api/bookings/missing 404
+POST /api/conversations/c-linh/messages 400
+POST /api/bookings 409
+GET /api/bookings/GS-1023 200
+PUT /api/bookings/GS-1023/selection 400
