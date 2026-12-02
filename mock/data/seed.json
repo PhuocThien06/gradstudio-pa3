@@ -1,0 +1,440 @@
+{
+  "users": [
+    {
+      "id": "u-linh",
+      "name": "Linh",
+      "role": "customer",
+      "email": "linh@gradstudio.test",
+      "password": "linh-demo"
+    },
+    {
+      "id": "u-thao",
+      "name": "Thảo",
+      "role": "admin",
+      "email": "thao@gradstudio.test",
+      "password": "thao-demo"
+    },
+    {
+      "id": "u-mai",
+      "name": "Mai",
+      "role": "staff",
+      "email": "mai@gradstudio.test",
+      "password": "mai-demo"
+    },
+    {
+      "id": "u-tuan",
+      "name": "Tuấn",
+      "role": "staff",
+      "email": "tuan@gradstudio.test",
+      "password": "tuan-demo"
+    },
+    {
+      "id": "u-superadmin",
+      "name": "Superadmin",
+      "role": "superadmin",
+      "email": "superadmin@gradstudio.test",
+      "password": "superadmin-demo"
+    }
+  ],
+  "catalogue": {
+    "studio": {
+      "name": "GradStudio",
+      "tagline": "Một chặng đường. Ngàn kỷ niệm.",
+      "description": "Lưu lại phiên bản rực rỡ nhất của bạn, trước khi hành trình mới bắt đầu.",
+      "address": "Studio trung tâm · TP. Hồ Chí Minh"
+    },
+    "services": [
+      {
+        "id": "yearbook",
+        "name": "Kỷ yếu lớp",
+        "description": "Cùng nhau giữ lại những năm tháng đẹp nhất.",
+        "fromPrice": 350000,
+        "unit": "/ người",
+        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2001%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+        "id": "graduation",
+        "name": "Tốt nghiệp",
+        "description": "Một dấu mốc xứng đáng được kể theo cách của bạn.",
+        "fromPrice": 1800000,
+        "unit": "/ gói",
+        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2002%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+        "id": "portrait",
+        "name": "Chân dung / CV",
+        "description": "Tự tin bước vào hành trình sự nghiệp.",
+        "fromPrice": 690000,
+        "unit": "/ gói",
+        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23284d70%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23a9cbd9%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23a9cbd9%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e4c48b%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e4c48b%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e4c48b%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23284d70%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23a9cbd9%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23a9cbd9%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2003%3C%2Ftext%3E%3C%2Fsvg%3E"
+      }
+    ],
+    "packages": [
+      {
+        "id": "premium",
+        "name": "Gói Tốt nghiệp Premium",
+        "price": 1800000,
+        "durationHours": 2,
+        "photoLimit": 30,
+        "description": "2 giờ chụp · 30 ảnh chỉnh sửa · toàn bộ ảnh gốc. Make-up theo yêu cầu trong gói minh họa."
+      }
+    ],
+    "extras": [
+      {
+        "id": "makeup",
+        "name": "Make-up",
+        "description": "Trang điểm theo phong cách riêng."
+      },
+      {
+        "id": "costume",
+        "name": "Thuê trang phục",
+        "description": "Áo cử nhân và phụ kiện theo lịch tư vấn."
+      }
+    ],
+    "photos": [
+      {
+        "id": "photo-seed-1",
+        "name": "Khoảnh khắc 01",
+        "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2001%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+        "id": "photo-seed-2",
+        "name": "Khoảnh khắc 02",
+        "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2002%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+        "id": "photo-seed-3",
+        "name": "Khoảnh khắc 03",
+        "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23284d70%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23a9cbd9%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23a9cbd9%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e4c48b%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e4c48b%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e4c48b%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23284d70%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23a9cbd9%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23a9cbd9%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2003%3C%2Ftext%3E%3C%2Fsvg%3E"
+      }
+    ],
+    "reviews": [
+      {
+        "id": "review-1",
+        "name": "Minh Anh",
+        "rating": 5,
+        "text": "Được tư vấn rõ từng mốc giờ, mình chỉ cần đến và tận hưởng buổi chụp."
+      },
+      {
+        "id": "review-2",
+        "name": "Hoàng Nam",
+        "rating": 5,
+        "text": "Chọn ảnh và nhận file ngay trong lịch chụp, rất thuận tiện."
+      }
+    ],
+    "shootTypes": [
+      "Tốt nghiệp cá nhân",
+      "Kỷ yếu lớp",
+      "Chân dung / CV"
+    ]
+  },
+  "resources": {
+    "staff": [
+      {
+        "id": "u-mai",
+        "name": "Mai",
+        "specialty": "makeup"
+      },
+      {
+        "id": "u-tuan",
+        "name": "Tuấn",
+        "specialty": "photographer"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "room-b",
+        "name": "Phòng B"
+      }
+    ]
+  },
+  "busy": [
+    {
+      "date": "2026-10-24",
+      "staffId": "u-mai",
+      "start": "08:00",
+      "end": "12:00",
+      "reason": "Mai bận 08:00–12:00 ngày 24/10/2026."
+    }
+  ],
+  "settings": {
+    "openingTime": "08:00",
+    "closingTime": "20:00",
+    "reminderHours": 24
+  },
+  "conversations": [
+    {
+      "id": "c-linh",
+      "customerId": "u-linh",
+      "customerName": "Linh",
+      "status": "Chưa trả lời",
+      "request": {
+        "shootType": "Tốt nghiệp cá nhân",
+        "preferredDate": "2026-10-24",
+        "preferredTime": "09:00",
+        "extras": [
+          "makeup"
+        ]
+      },
+      "messages": [
+        {
+          "id": "m-1",
+          "senderId": "u-linh",
+          "senderName": "Linh",
+          "text": "Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?",
+          "sentAt": "2026-10-20T09:00:00+07:00"
+        }
+      ],
+      "proposals": [],
+      "bookingId": null
+    }
+  ],
+  "bookings": [
+    {
+      "id": "GS-1023",
+      "customerId": "u-linh",
+      "customerName": "Linh",
+      "conversationId": null,
+      "packageId": "premium",
+      "packageName": "Gói Tốt nghiệp Premium",
+      "price": 1800000,
+      "deposit": 540000,
+      "remainder": 1260000,
+      "photoLimit": 30,
+      "schedule": {
+        "date": "2026-10-23",
+        "makeupStart": "13:00",
+        "shootStart": "14:00",
+        "shootEnd": "16:00",
+        "makeupArtistId": "u-mai",
+        "photographerId": "u-tuan",
+        "roomId": "room-b"
+      },
+      "staff": {
+        "makeupArtist": "Mai",
+        "photographer": "Tuấn",
+        "room": "Phòng B"
+      },
+      "status": "Đã đặt lịch",
+      "depositPaid": true,
+      "balancePaid": false,
+      "shootDone": true,
+      "photos": [
+        {
+          "id": "photo-seed-1",
+          "name": "Khoảnh khắc 01",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2001%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-2",
+          "name": "Khoảnh khắc 02",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2002%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-3",
+          "name": "Khoảnh khắc 03",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23284d70%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23a9cbd9%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23a9cbd9%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e4c48b%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e4c48b%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e4c48b%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23284d70%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23a9cbd9%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23a9cbd9%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2003%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-4",
+          "name": "Khoảnh khắc 04",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2004%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-5",
+          "name": "Khoảnh khắc 05",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2005%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-6",
+          "name": "Khoảnh khắc 06",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23284d70%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23a9cbd9%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23a9cbd9%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e4c48b%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e4c48b%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e4c48b%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23284d70%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23a9cbd9%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23a9cbd9%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2006%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-7",
+          "name": "Khoảnh khắc 07",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2007%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-8",
+          "name": "Khoảnh khắc 08",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2008%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-9",
+          "name": "Khoảnh khắc 09",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23284d70%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23a9cbd9%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23a9cbd9%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e4c48b%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e4c48b%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e4c48b%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23284d70%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23a9cbd9%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23a9cbd9%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2009%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-10",
+          "name": "Khoảnh khắc 10",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2010%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-11",
+          "name": "Khoảnh khắc 11",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2011%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-12",
+          "name": "Khoảnh khắc 12",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23284d70%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23a9cbd9%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23a9cbd9%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e4c48b%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e4c48b%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e4c48b%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23284d70%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23a9cbd9%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23a9cbd9%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2012%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-13",
+          "name": "Khoảnh khắc 13",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2013%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-14",
+          "name": "Khoảnh khắc 14",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2014%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-15",
+          "name": "Khoảnh khắc 15",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23284d70%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23a9cbd9%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23a9cbd9%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e4c48b%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e4c48b%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e4c48b%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23284d70%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23a9cbd9%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23a9cbd9%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2015%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-16",
+          "name": "Khoảnh khắc 16",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2016%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-17",
+          "name": "Khoảnh khắc 17",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2017%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-18",
+          "name": "Khoảnh khắc 18",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23284d70%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23a9cbd9%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23a9cbd9%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e4c48b%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e4c48b%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e4c48b%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23284d70%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23a9cbd9%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23a9cbd9%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2018%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-19",
+          "name": "Khoảnh khắc 19",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2019%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-20",
+          "name": "Khoảnh khắc 20",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2020%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-21",
+          "name": "Khoảnh khắc 21",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23284d70%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23a9cbd9%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23a9cbd9%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e4c48b%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e4c48b%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e4c48b%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23284d70%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23a9cbd9%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23a9cbd9%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2021%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-22",
+          "name": "Khoảnh khắc 22",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2022%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-23",
+          "name": "Khoảnh khắc 23",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2023%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-24",
+          "name": "Khoảnh khắc 24",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23284d70%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23a9cbd9%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23a9cbd9%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e4c48b%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e4c48b%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e4c48b%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23284d70%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23a9cbd9%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23a9cbd9%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2024%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-25",
+          "name": "Khoảnh khắc 25",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2025%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-26",
+          "name": "Khoảnh khắc 26",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2026%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-27",
+          "name": "Khoảnh khắc 27",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23284d70%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23a9cbd9%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23a9cbd9%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e4c48b%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e4c48b%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e4c48b%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23284d70%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23a9cbd9%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23a9cbd9%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2027%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-28",
+          "name": "Khoảnh khắc 28",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2028%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-29",
+          "name": "Khoảnh khắc 29",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2029%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-30",
+          "name": "Khoảnh khắc 30",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23284d70%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23a9cbd9%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23a9cbd9%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23284d70%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e4c48b%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e4c48b%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e4c48b%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23284d70%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23a9cbd9%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23a9cbd9%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2030%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-31",
+          "name": "Khoảnh khắc 31",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%23123f40%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23b5d5ca%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23b5d5ca%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%23123f40%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23e6b568%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23e6b568%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23e6b568%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%23123f40%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23b5d5ca%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23b5d5ca%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2031%3C%2Ftext%3E%3C%2Fsvg%3E"
+        },
+        {
+          "id": "photo-seed-32",
+          "name": "Khoảnh khắc 32",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22840%22%20viewBox%3D%220%200%20720%20840%22%3E%3Crect%20width%3D%22720%22%20height%3D%22840%22%20fill%3D%22%2351394d%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22180%22%20r%3D%22170%22%20fill%3D%22%23edd4c5%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M70%20840V400a290%20290%200%200%201%20580%200v440%22%20fill%3D%22%23edd4c5%22%2F%3E%3Cpath%20d%3D%22M110%20840L270%20480h180l160%20360%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22m195%20330%20165-85%20165%2085-165%2085z%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M250%20362v100q110%2065%20220%200V362%22%20fill%3D%22%2351394d%22%2F%3E%3Cpath%20d%3D%22M525%20330v160%22%20stroke%3D%22%23d9926f%22%20stroke-width%3D%228%22%2F%3E%3Ccircle%20cx%3D%22525%22%20cy%3D%22497%22%20r%3D%2215%22%20fill%3D%22%23d9926f%22%2F%3E%3Cpath%20d%3D%22M306%20590h108v170H306z%22%20fill%3D%22%23d9926f%22%20transform%3D%22rotate(-25%20360%20675)%22%2F%3E%3Cpath%20d%3D%22M322%20611h76M322%20636h76%22%20stroke%3D%22%2351394d%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2252%22%20y%3D%2290%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2224%22%20letter-spacing%3D%226%22%20fill%3D%22%23edd4c5%22%3EGRAD%20%2F%20STUDIO%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22790%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20letter-spacing%3D%223%22%20fill%3D%22%23edd4c5%22%3ETHE%20NEXT%20CHAPTER%20%C2%B7%2032%3C%2Ftext%3E%3C%2Fsvg%3E"
+        }
+      ],
+      "selectedPhotoIds": [],
+      "finalUrl": null
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job-GS-1023-u-tuan",
+      "bookingId": "GS-1023",
+      "staffId": "u-tuan",
+      "role": "Chụp ảnh và chỉnh sửa",
+      "status": "Hoàn thành",
+      "customerName": "Linh",
+      "schedule": {
+        "date": "2026-10-23",
+        "makeupStart": "13:00",
+        "shootStart": "14:00",
+        "shootEnd": "16:00",
+        "makeupArtistId": "u-mai",
+        "photographerId": "u-tuan",
+        "roomId": "room-b"
+      },
+      "room": "Phòng B"
+    },
+    {
+      "id": "job-GS-1023-u-mai",
+      "bookingId": "GS-1023",
+      "staffId": "u-mai",
+      "role": "Trang điểm",
+      "status": "Hoàn thành",
+      "customerName": "Linh",
+      "schedule": {
+        "date": "2026-10-23",
+        "makeupStart": "13:00",
+        "shootStart": "14:00",
+        "shootEnd": "16:00",
+        "makeupArtistId": "u-mai",
+        "photographerId": "u-tuan",
+        "roomId": "room-b"
+      },
+      "room": "Phòng B"
+    }
+  ],
+  "payments": [],
+  "reminders": [
+    {
+      "id": "reminder-GS-1023",
+      "bookingId": "GS-1023",
+      "sendAt": "2026-10-22T06:00:00.000Z",
+      "channels": [
+        "email",
+        "account"
+      ],
+      "emailStatus": "Đã gửi",
+      "text": "Linh vui lòng đến lúc 13:00 ngày 2026-10-23 để trang điểm; chụp 14:00–16:00 tại Phòng B."
+    }
+  ]
+}
