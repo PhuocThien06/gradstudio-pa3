@@ -25,37 +25,25 @@ Content-Type: application/json
 
 ## Error answer examples
 
-All applicable errors preserve this envelope; field keys correspond to the invalid submitted field.
+The HTTP status is written in the heading, not in the JSON body. Every response body contains only the shared `error` envelope. The entries below are representative field/message values; the precise applicability and field alternatives are listed here.
+
+Public GET has no credentials, body or parameters. The catalogue returns 200 (including empty lists) or 500 in error mode/unexpected failure. It does not return role, ownership or conflict errors.
+
+### HTTP 500
 
 ```json
-{"status":400,"error":{"code":"VALIDATION_ERROR","message":"Dữ liệu chưa hợp lệ.","fields":{"text":"Nhập từ 1 đến 2000 ký tự."}}}
-```
-
-```json
-{"status":401,"error":{"code":"UNAUTHORIZED","message":"Vui lòng đăng nhập.","fields":{}}}
-```
-
-```json
-{"status":403,"error":{"code":"FORBIDDEN","message":"Bạn không có quyền thực hiện thao tác này.","fields":{}}}
-```
-
-```json
-{"status":404,"error":{"code":"NOT_FOUND","message":"Không tìm thấy dữ liệu.","fields":{}}}
-```
-
-```json
-{"status":409,"error":{"code":"CONFLICT","message":"Thao tác chưa được phép ở trạng thái hiện tại.","fields":{}}}
-```
-
-```json
-{"status":413,"error":{"code":"PAYLOAD_TOO_LARGE","message":"Nội dung vượt quá 8 MiB.","fields":{}}}
-```
-
-```json
-{"status":500,"error":{"code":"INTERNAL_ERROR","message":"Máy chủ tạm thời gặp lỗi. Vui lòng thử lại.","fields":{}}}
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Máy chủ tạm thời gặp lỗi. Vui lòng thử lại.",
+    "fields": {}
+  }
+}
 ```
 
 ## Changes
+
+- 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.
 
 - 2026-12-02: Corrected initial illustrative list lengths, proposal history and payment booleans to the contract's ordered examples after reviewing contract-check notes. No endpoint or API behavior changed; variable timestamps and data URIs remain explicit wildcards.
 

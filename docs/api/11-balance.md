@@ -50,37 +50,99 @@ Content-Type: application/json
 
 ## Error answer examples
 
-All applicable errors preserve this envelope; field keys correspond to the invalid submitted field.
+The HTTP status is written in the heading, not in the JSON body. Every response body contains only the shared `error` envelope. The entries below are representative field/message values; the precise applicability and field alternatives are listed here.
+
+Same payment endpoints and validation/error contract as 07-payments.md. These later ordered success examples exercise balance after the upload and selection steps; the index has one row per method/path, not a second API. 409 additionally covers missing paid deposit, unfinished shoot, no photo selection, already paid balance or closed booking.
+
+### HTTP 400
 
 ```json
-{"status":400,"error":{"code":"VALIDATION_ERROR","message":"Dữ liệu chưa hợp lệ.","fields":{"text":"Nhập từ 1 đến 2000 ký tự."}}}
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Dữ liệu chưa hợp lệ.",
+    "fields": {
+      "kind": "Chọn khoản thanh toán."
+    }
+  }
+}
 ```
 
-```json
-{"status":401,"error":{"code":"UNAUTHORIZED","message":"Vui lòng đăng nhập.","fields":{}}}
-```
+### HTTP 401
 
 ```json
-{"status":403,"error":{"code":"FORBIDDEN","message":"Bạn không có quyền thực hiện thao tác này.","fields":{}}}
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Vui lòng đăng nhập.",
+    "fields": {}
+  }
+}
 ```
 
-```json
-{"status":404,"error":{"code":"NOT_FOUND","message":"Không tìm thấy dữ liệu.","fields":{}}}
-```
+### HTTP 403
 
 ```json
-{"status":409,"error":{"code":"CONFLICT","message":"Thao tác chưa được phép ở trạng thái hiện tại.","fields":{}}}
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "Bạn không có quyền thực hiện thao tác này.",
+    "fields": {}
+  }
+}
 ```
 
-```json
-{"status":413,"error":{"code":"PAYLOAD_TOO_LARGE","message":"Nội dung vượt quá 8 MiB.","fields":{}}}
-```
+### HTTP 404
 
 ```json
-{"status":500,"error":{"code":"INTERNAL_ERROR","message":"Máy chủ tạm thời gặp lỗi. Vui lòng thử lại.","fields":{}}}
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Không tìm thấy dữ liệu.",
+    "fields": {}
+  }
+}
+```
+
+### HTTP 409
+
+```json
+{
+  "error": {
+    "code": "CONFLICT",
+    "message": "Thao tác chưa được phép ở trạng thái hiện tại.",
+    "fields": {}
+  }
+}
+```
+
+### HTTP 413
+
+```json
+{
+  "error": {
+    "code": "PAYLOAD_TOO_LARGE",
+    "message": "Nội dung vượt quá 8 MiB.",
+    "fields": {}
+  }
+}
+```
+
+### HTTP 500
+
+```json
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Máy chủ tạm thời gặp lỗi. Vui lòng thử lại.",
+    "fields": {}
+  }
+}
 ```
 
 ## Changes
+
+- 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.
 
 - 2026-12-02: Corrected initial illustrative list lengths, proposal history and payment booleans to the contract's ordered examples after reviewing contract-check notes. No endpoint or API behavior changed; variable timestamps and data URIs remain explicit wildcards.
 
