@@ -277,6 +277,7 @@ async function route(req) {
   const path = new URL(req.url, "http://localhost").pathname;
   const method = req.method;
   const parts = path.split("/").filter(Boolean);
+  if (mode === "error" && !(method === "POST" && path === "/api/auth/login")) throw error(500, "INTERNAL_ERROR", "Máy chủ tạm thời gặp lỗi. Vui lòng thử lại.");
   const body = ["POST", "PUT", "PATCH"].includes(method)
     ? await readBody(req)
     : {};
