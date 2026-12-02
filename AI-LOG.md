@@ -27,3 +27,9 @@ This is the PA#3-only log. The user later supplied PA#1/PA#2 archives for inform
 - Checked: Production compilation; static review of relative API requests, route guards, per-field forms and every data resource's loading/error/empty handling.
 - Rejected: The first build caught a missing closing brace in delivery-link validation, client/src/bookings.jsx. Corrected the JSX expression and reran build successfully. A CSS draft also contained an invalid @import; removed it before the successful build. These are Codex's own checks/corrections, not claims of student manual review.
 - Environment correction: pnpm initially blocked esbuild's install script; allowBuilds now explicitly allows that existing build dependency. No new runtime dependency was added.
+
+### 4. Browser QA and dependency review - 2026-12-02
+- Tool: Codex, isolated Playwright browser, production build, npm audit, supplied checker with --strict-values.
+- Changed: Corrected ordered example snapshots in 79ebfa6 without changing endpoint behavior, added readable source formatting and built-in build server. Updated existing React/router/Vite packages to patched compatible releases; npm audit reported zero vulnerabilities after the update. Added npm package-lock for npm ci.
+- Rejected: Browser walkthrough found that a previous protected-route return target could survive sign-out, so the next login incorrectly returned to GS-1023 instead of that role's home. The waitForURL assertion caught it. Sign-out now clears the shared session and replaces the location with /login, preventing stale router state from carrying over.
+- Checked: Strict contract run passes all 35 examples with no value notes. Browser checks are rerun after the correction; final results are recorded separately in evidence/verification.json.

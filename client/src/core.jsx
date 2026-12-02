@@ -237,7 +237,7 @@ export function Layout() {
                 className="button secondary"
                 onClick={() => {
                   logout();
-                  navigate("/login");
+                  window.location.replace("/login");
                 }}
               >
                 Đăng xuất · {user.name}
