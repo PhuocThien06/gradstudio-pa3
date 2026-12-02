@@ -26,13 +26,13 @@ Always exactly error.code (string), error.message (string), error.fields (object
 | GET | `/api/catalogue` | public | [02-catalogue.md](02-catalogue.md) |
 | GET | `/api/conversations` | customer (own), admin | [03-chat.md](03-chat.md) |
 | GET | `/api/conversations/:id` | customer (own), admin | [03-chat.md](03-chat.md) |
-| POST | `/api/conversations` | customer (own), admin | [03-chat.md](03-chat.md) |
+| POST | `/api/conversations` | customer | [03-chat.md](03-chat.md) |
 | POST | `/api/conversations/:id/messages` | customer (own), admin | [03-chat.md](03-chat.md) |
 | GET | `/api/resources` | admin | [04-resources.md](04-resources.md) |
 | POST | `/api/availability/check` | admin | [04-resources.md](04-resources.md) |
-| POST | `/api/conversations/:id/proposals` | customer (own), admin | [05-proposals.md](05-proposals.md) |
-| PATCH | `/api/conversations/:id/proposals/:proposalId` | customer (own), admin | [05-proposals.md](05-proposals.md) |
-| POST | `/api/bookings` | customer (own), admin, staff (assigned) | [06-bookings.md](06-bookings.md) |
+| POST | `/api/conversations/:id/proposals` | admin | [05-proposals.md](05-proposals.md) |
+| PATCH | `/api/conversations/:id/proposals/:proposalId` | customer (own) | [05-proposals.md](05-proposals.md) |
+| POST | `/api/bookings` | admin | [06-bookings.md](06-bookings.md) |
 | GET | `/api/bookings` | customer (own), admin, staff (assigned) | [06-bookings.md](06-bookings.md) |
 | GET | `/api/bookings/:id` | customer (own), admin, staff (assigned) | [06-bookings.md](06-bookings.md) |
 | POST | `/api/bookings/:id/payments` | customer (own) | [11-balance.md](11-balance.md) |
@@ -227,5 +227,6 @@ normal: 150ms; slow: 2000ms; error: 500 for everything except login; empty: recu
 
 ## Changes
 
+- 2026-12-02: Corrected four over-broad role labels in the index to match the specified resource callers and server authorization. Request/response shapes and endpoint behavior are unchanged.
 - 2026-12-02: Corrected ordered response examples after reviewing checker notes; no API behavior changed. Formatting-only mock changes improve readability.
 - 2026-12-02: Initial contract before mock and client callers.
