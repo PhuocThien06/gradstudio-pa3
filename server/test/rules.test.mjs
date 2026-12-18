@@ -305,3 +305,15 @@ test('S5 preview upload rejects oversized and disguised files and sanitizes name
   assert.equal(good.status, 201);
   assert.ok(good.data.booking.photos.at(-1).url.startsWith('/api/previews/'));
 });
+
+test('C1 invalid path IDs and malformed JSON receive field errors', async () => {
+  const customer = await login('linh');
+  const longId = await send('GET', '/api/bookings/' + 'x'.repeat(81), customer);
+  assert.equal(longId.status, 400);
+  assert.equal(typeof longId.data.error.fields.id, 'string');
+  const response = await fetch(base + '/api/conversations', {
+    method: 'POST', headers: { Authorization: `Bearer ${customer}`, 'Content-Type': 'application/json' }, body: '{bad json',
+  });
+  assert.equal(response.status, 400);
+  assert.equal(typeof (await response.json()).error.fields.body, 'string');
+});
