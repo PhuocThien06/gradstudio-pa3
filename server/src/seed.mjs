@@ -11,6 +11,29 @@ export async function seed() {
   for (const file of await fs.readdir(config.uploadDir))
     if (/^photo-GS-\d+-\d+\.(?:jpg|png|webp)$/.test(file)) await fs.unlink(path.join(config.uploadDir, file));
   const state = JSON.parse(await fs.readFile(new URL('../../mock/data/seed.json', import.meta.url), 'utf8'));
+  const schedule = {
+    date: '2026-10-24', makeupStart: '13:00', shootStart: '14:00', shootEnd: '16:00',
+    makeupArtistId: 'u-mai', photographerId: 'u-tuan', roomId: 'room-b',
+  };
+  const contractConversation = structuredClone(state.conversations[0]);
+  Object.assign(contractConversation, {
+    id: 'c-booking', status: 'Đang tư vấn', messages: [], bookingId: null,
+    proposals: [{ id: 'p-booking', schedule, decision: 'pending' }],
+  });
+  state.conversations.push(contractConversation);
+  const depositFixture = structuredClone(state.bookings[0]);
+  Object.assign(depositFixture, {
+    id: 'GS-1022', conversationId: null, schedule, status: 'Chờ cọc 30%',
+    depositPaid: false, balancePaid: false, shootDone: false,
+    photos: [], selectedPhotoIds: [], finalUrl: null,
+  });
+  const deliveryFixture = structuredClone(state.bookings[0]);
+  Object.assign(deliveryFixture, {
+    id: 'GS-1021', conversationId: null,
+    schedule: { ...state.bookings[0].schedule, date: '2026-10-22' },
+    balancePaid: true, selectedPhotoIds: ['photo-seed-1'], finalUrl: null,
+  });
+  state.bookings.push(depositFixture, deliveryFixture);
   state.users.push(
     { id: 'u-customer2', name: 'Khách hàng 2', role: 'customer', email: 'customer2@gradstudio.test', password: 'customer2-demo' },
     { id: 'u-staff3', name: 'Nhân viên 3', role: 'staff', email: 'staff3@gradstudio.test', password: 'staff3-demo' },
