@@ -3,6 +3,17 @@ import pg from 'pg';
 import { config } from './config.mjs';
 
 export const pool = new pg.Pool({ connectionString: config.databaseUrl, max: 5 });
+const readTables = {
+  conversations: 'SELECT data FROM conversations ORDER BY id',
+  bookings: 'SELECT data FROM bookings ORDER BY id',
+  payments: 'SELECT data FROM payments ORDER BY id',
+  jobs: 'SELECT data FROM jobs ORDER BY id',
+  reminders: 'SELECT data FROM reminders ORDER BY id',
+};
+const deleteTables = [
+  'DELETE FROM reminders', 'DELETE FROM jobs', 'DELETE FROM payments',
+  'DELETE FROM bookings', 'DELETE FROM conversations',
+];
 
 export async function schema() {
   const sql = await fs.readFile(new URL('./schema.sql', import.meta.url), 'utf8');
@@ -15,8 +26,8 @@ async function load(client) {
   for (const row of singletons.rows) state[row.key] = row.data;
   const users = await client.query('SELECT id, name, role, email, password_hash AS "passwordHash" FROM users ORDER BY id');
   state.users = users.rows;
-  for (const name of ['conversations', 'bookings', 'payments', 'jobs', 'reminders']) {
-    const result = await client.query(`SELECT data FROM ${name} ORDER BY id`);
+  for (const [name, sql] of Object.entries(readTables)) {
+    const result = await client.query(sql);
     state[name] = result.rows.map((row) => row.data);
   }
   return state;
@@ -32,8 +43,7 @@ async function save(client, state) {
   for (const key of ['catalogue', 'resources', 'settings', 'busy']) {
     await client.query('INSERT INTO singleton_data (key, data) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET data=EXCLUDED.data', [key, JSON.stringify(state[key])]);
   }
-  for (const name of ['reminders', 'jobs', 'payments', 'bookings', 'conversations'])
-    await client.query(`DELETE FROM ${name}`);
+  for (const sql of deleteTables) await client.query(sql);
   for (const row of state.conversations)
     await client.query('INSERT INTO conversations (id,customer_id,data) VALUES ($1,$2,$3)', [row.id, row.customerId, row]);
   for (const row of state.bookings)
