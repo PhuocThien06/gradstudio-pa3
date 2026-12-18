@@ -114,6 +114,19 @@ test('R4 successful signed deposit rechecks resources and creates jobs and a rem
   assert.equal(jobsAgain.data.jobs.filter((j) => j.bookingId === booking.id).length, 1);
 });
 
+test('R4 second pending booking stays unpaid and names the resource taken at deposit', async () => {
+  const { customer, booking } = await createBooking();
+  const pending = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit' });
+  assert.equal(pending.status, 201);
+  await deposit({ id: 'GS-1022' }, customer);
+  const refused = await send('POST', `/api/payments/${pending.data.payment.id}/result`, customer, { returnQuery: signedReturn(pending.data.payment) });
+  assert.equal(refused.status, 409);
+  assert.match(refused.data.error.message, /Mai|Phòng B/);
+  const unchanged = await send('GET', `/api/bookings/${booking.id}`, customer);
+  assert.equal(unchanged.data.booking.depositPaid, false);
+  assert.equal(unchanged.data.booking.status, 'Chờ cọc 30%');
+});
+
 test('R5 only owner chooses from booking previews within the package limit', async () => {
   const customer = await login('linh');
   const other = await login('customer2');
