@@ -1,6 +1,6 @@
 # GradStudio API contract v1
 
-Base path: `/api`. JSON UTF-8. Every mutation body must be a JSON object; null, arrays and primitive values return 400 with error.fields.body. No query parameters are supported; unknown queries are ignored. Authorization: `Bearer <token>` on every authenticated request, including public requests when signed in. Stable mock tokens use `token-<user.id>`. Roles come from the server token lookup.
+Base path: `/api`. JSON UTF-8. Every mutation body must be a JSON object; null, arrays and primitive values return 400 with error.fields.body. Unless an endpoint documents query parameters, unknown queries are ignored. Authorization: `Bearer <token>` on authenticated requests. PA#4 uses a signed JWT (at most 24 hours); the stable `token-<user.id>` form applies only to the PA#3 mock. Roles are verified by the server.
 
 ## Shared error shape and codes
 
@@ -42,6 +42,7 @@ Always exactly error.code (string), error.message (string), error.fields (object
 | GET | `/api/jobs` | staff (assigned) | [09-jobs.md](09-jobs.md) |
 | PATCH | `/api/jobs/:id` | staff (assigned) | [09-jobs.md](09-jobs.md) |
 | POST | `/api/bookings/:id/previews` | staff (assigned) | [09-jobs.md](09-jobs.md) |
+| GET | `/api/previews/:id` | customer (own), admin, staff (assigned) | [09-jobs.md](09-jobs.md) |
 | PUT | `/api/bookings/:id/selection` | customer (own) | [10-selection.md](10-selection.md) |
 | PUT | `/api/bookings/:id/delivery` | admin | [12-delivery.md](12-delivery.md) |
 | POST | `/api/bookings/:id/receive` | customer (own) | [12-delivery.md](12-delivery.md) |
@@ -227,6 +228,7 @@ normal: 150ms; slow: 2000ms; error: 500 for everything except login; empty: recu
 
 ## Changes
 
+- 2026-12-18 PA#4: JWT replaces stable mock tokens; a protected preview download endpoint is added. Payment creation now returns a VNPay sandbox redirect, and payment results require a signed VNPay Return URL with a matching transaction reference and server-calculated amount. Uploads are decoded, checked by magic bytes and stored under a server-generated name. Each PA#4 contract example is intended to work from a fresh seed; examples needing a new state must create it in their own file.
 - 2026-12-02: Clarified shared object-body requirement after negative testing found null caused 500; repair returns the already specified 400 validation envelope, before changing mock parsing.
 - 2026-12-02: Resource response gains current opening/closing hours for client validation; see 04-resources.md. Contract committed before the corresponding implementation.
 - 2026-12-02: Corrected four over-broad role labels in the index to match the specified resource callers and server authorization. Request/response shapes and endpoint behavior are unchanged.

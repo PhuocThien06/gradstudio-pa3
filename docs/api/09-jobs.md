@@ -49,7 +49,7 @@ Content-Type: application/json
 
 ## POST /api/bookings/GS-1024/previews
 
-Upload preview bởi staff được phân công. Mock lưu data URI, không xử lý ảnh. 409 chưa cọc/hủy.
+Upload preview bởi staff được phân công. Server giải mã data URI, kiểm tra MIME bằng magic bytes, giới hạn 5 MiB và lưu dưới tên tự tạo trong `UPLOAD_DIR`; ảnh từ chối không được lưu. `photo.url` là đường dẫn `/api/previews/:id` cần token. 409 chưa cọc/hủy.
 
 Caller in example: tuan. Canonical roles: see endpoint table. name: required string 1–120; type: required image/jpeg|image/png|image/webp; size: required integer 1–5242880; dataUrl: required data URI đúng MIME, ≤7100000 chars. JSON body ≤8MiB. Kiểm tra client trước gửi.
 
@@ -167,6 +167,7 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 
 ## Changes
 
+- 2026-12-18 PA#4: Preview upload validates decoded bytes and stores an opaque file name; added authenticated, owner-checked `GET /api/previews/:id`. The PA#3 fixture with only a PNG signature is no longer a valid complete PNG and needs a replacement before PA#4 contract checking.
 - 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.
 
 - 2026-12-02: Corrected initial illustrative list lengths, proposal history and payment booleans to the contract's ordered examples after reviewing contract-check notes. No endpoint or API behavior changed; variable timestamps and data URIs remain explicit wildcards.

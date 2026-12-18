@@ -4,7 +4,7 @@ All endpoints use the response models and exact shared error shape in [README](R
 
 ## POST /api/bookings/GS-1024/payments
 
-Tạo phiên gateway test. Không đổi trạng thái trước callback. 409 đã trả/hủy; balance cần shootDone và ít nhất một ảnh chọn.
+Tạo phiên VNPay sandbox. Không đổi trạng thái trước kết quả đã xác minh. Số tiền do server tính từ booking. `redirectUrl` là URL VNPay đã ký; `returnUrl` là `http://localhost:4173/payments/result?id=<payment id>`. 409 đã trả/hủy; balance cần shootDone và ít nhất một ảnh chọn.
 
 Caller in example: linh. Canonical roles: see endpoint table. kind: required enum deposit|balance; path id booking. Chỉ customer sở hữu.
 
@@ -22,7 +22,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"payment":{"id":"pay-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"pending","redirectUrl":"/payments/pay-1","returnUrl":"/payments/result?id=pay-1"}}
+{"payment":{"id":"pay-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"pending","redirectUrl":"...","returnUrl":"..."}}
 ```
 
 ## GET /api/payments/pay-1
@@ -44,12 +44,12 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"payment":{"id":"pay-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"pending","redirectUrl":"/payments/pay-1","returnUrl":"/payments/result?id=pay-1"}}
+{"payment":{"id":"pay-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"pending","redirectUrl":"...","returnUrl":"..."}}
 ```
 
 ## POST /api/payments/pay-1/result
 
-Callback thất bại giữ Chờ cọc 30%. Kết quả lặp cùng outcome trả hiện trạng; đổi outcome sau kết quả 409.
+Xác minh Return URL có chữ ký VNPay HMAC-SHA512, `vnp_TxnRef`, `vnp_TmnCode` và `vnp_Amount` đúng phiên thanh toán. Mã `vnp_ResponseCode=00` và `vnp_TransactionStatus=00` mới là thành công. Kết quả thất bại giữ Chờ cọc 30%. Kết quả lặp hợp lệ trả hiện trạng, không tạo thêm jobs/reminders. Chữ ký, mã đơn hoặc số tiền không hợp lệ bị từ chối, kể cả khi trình duyệt gửi `outcome=success`.
 
 Caller in example: linh. Canonical roles: see endpoint table. outcome: required enum success|failed; path id phiên thuộc customer.
 
@@ -210,6 +210,7 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 
 ## Changes
 
+- 2026-12-18 PA#4: `redirectUrl` is a signed VNPay sandbox URL; result confirmation uses a signed return query instead of a client-declared outcome. The old PA#3 result examples below document the mock-only flow and will be replaced by independently runnable PA#4 examples before submission.
 - 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.
 
 - 2026-12-02: Corrected initial illustrative list lengths, proposal history and payment booleans to the contract's ordered examples after reviewing contract-check notes. No endpoint or API behavior changed; variable timestamps and data URIs remain explicit wildcards.
