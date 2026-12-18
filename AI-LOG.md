@@ -151,3 +151,10 @@ The student requested a high-quality completion and a careful follow-up, and lat
 - Changed: b088094 replaced even the fixed-table SQL template strings with literal allowlisted SQL statements, to make the S1 source rule explicit. Updated README.md, BACKEND.md and the PA#4 self-assessment from current evidence. The user said they will do the two suggested manual browser checks later; this is a pending check, not a result.
 - Checked: `npm test` passed 17/17 on PostgreSQL after the C1 fix. The provided checker covered 29/29 endpoints in one fresh run and the per-file tool passed 14/14. A Git scan across branches found no committed `.env` or `marking.env`; the only pattern-bearing file was the placeholder `server/.env.example`. Starting with `JWT_SECRET=REPLACE_WITH_LONG_RANDOM_SECRET` stopped with a missing-secret message.
 - Rejected: The initial `data.mjs` used template strings for table names from a fixed list. Although no request data reached those strings, the rubric's S1 source rule is stricter, so they were replaced with literal SQL. No live VNPay result or user-performed check is claimed.
+
+### 9. Deposit race reason — 2026-12-18
+- Tool: Codex, Node 22 HTTP test on PostgreSQL.
+- Request: Check the R4 race after the first clean-run audit.
+- Changed: Added `R4 second pending booking...` at 4a44125 and ran it red: a direct signed deposit on the second waiting booking returned 409 but only said “Tài nguyên vừa bị chiếm”, without naming Mai or the room. d67f8ac changed only the server error to include the actual `clashes` reasons.
+- Checked: The same test passed after the fix; the suite is now 18/18. `git diff -- server/test docs/api mock` was empty before the implementation commit.
+- Rejected: The generic reason was insufficient for the rubric's “says why” requirement. This was found by assistant-run testing; the user's two manual checks remain pending.
