@@ -53,7 +53,7 @@ async function createBooking() {
 function signedReturn(payment, code = '00', override = {}) {
   const params = new URLSearchParams({
     vnp_Amount: String(payment.amount * 100), vnp_TmnCode: config.vnpTmnCode,
-    vnp_TxnRef: payment.id, vnp_ResponseCode: code, vnp_TransactionStatus: code,
+    vnp_TxnRef: payment.id.replace(/[^A-Za-z0-9]/g, ''), vnp_ResponseCode: code, vnp_TransactionStatus: code,
     vnp_TransactionNo: '987654321', vnp_PayDate: '20261023150000', ...override,
   });
   const entries = [...params].sort(([a], [b]) => a.localeCompare(b));

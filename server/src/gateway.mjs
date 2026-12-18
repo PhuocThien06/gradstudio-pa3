@@ -17,6 +17,7 @@ function timeStamp(date) {
 function ready(config) {
   return config.vnpTmnCode && config.vnpHashSecret && !config.vnpTmnCode.startsWith('YOUR_') && !config.vnpHashSecret.startsWith('YOUR_');
 }
+const gatewayRef = (payment) => payment.id.replace(/[^A-Za-z0-9]/g, '');
 export function paymentUrl(payment, config) {
   if (!ready(config)) throw Object.assign(new Error('Thiếu cấu hình VNPay sandbox.'), { status: 503, code: 'SERVICE_UNAVAILABLE', fields: {} });
   const now = new Date();
@@ -24,7 +25,7 @@ export function paymentUrl(payment, config) {
   const params = new URLSearchParams({
     vnp_Version: '2.1.0', vnp_Command: 'pay', vnp_TmnCode: config.vnpTmnCode,
     vnp_Amount: String(payment.amount * 100), vnp_CurrCode: 'VND',
-    vnp_TxnRef: payment.id, vnp_OrderInfo: `GradStudio ${payment.bookingId} ${payment.kind}`,
+    vnp_TxnRef: gatewayRef(payment), vnp_OrderInfo: `GradStudio ${payment.bookingId} ${payment.kind}`,
     vnp_OrderType: 'other', vnp_Locale: 'vn', vnp_IpAddr: '127.0.0.1',
     vnp_CreateDate: timeStamp(now), vnp_ExpireDate: timeStamp(new Date(now.getTime() + 15 * 60_000)),
     vnp_ReturnUrl: returnUrl,
@@ -42,7 +43,7 @@ export function verifyReturn(returnQuery, payment, config) {
   if (!hash || !/^[a-f0-9]{128}$/i.test(hash)) bad();
   const expected = sign(params, config.vnpHashSecret);
   if (!timingSafeEqual(Buffer.from(hash.toLowerCase(), 'hex'), Buffer.from(expected, 'hex'))) bad();
-  if (params.get('vnp_TmnCode') !== config.vnpTmnCode || params.get('vnp_TxnRef') !== payment.id || params.get('vnp_Amount') !== String(payment.amount * 100)) bad();
+  if (params.get('vnp_TmnCode') !== config.vnpTmnCode || params.get('vnp_TxnRef') !== gatewayRef(payment) || params.get('vnp_Amount') !== String(payment.amount * 100)) bad();
   if (!/^\d{2}$/.test(params.get('vnp_ResponseCode') || '') || !/^\d{2}$/.test(params.get('vnp_TransactionStatus') || '')) bad();
   return params.get('vnp_ResponseCode') === '00' && params.get('vnp_TransactionStatus') === '00' ? 'success' : 'failed';
 }
