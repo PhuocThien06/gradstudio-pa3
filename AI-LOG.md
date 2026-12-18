@@ -165,3 +165,11 @@ The student requested a high-quality completion and a careful follow-up, and lat
 - Changed: The specification says `vnp_TxnRef` is alphanumeric. Added dated contract Changes at 60aff98, then committed `R8 VNPay URL uses...` at 615d645. It ran red because the original URL used `pay-1`. 92f614e changed the gateway reference to `pay1` while keeping the contract's internal payment ID and result path unchanged.
 - Checked: 19/19 tests pass after the change, including amount/reference/return-port checks. `git diff -- server/test` showed the synthetic signed-return helper was updated to use the protocol's new reference; its signature, amount and status assertions were retained. The contract's Changes entry explains this test-input change.
 - Rejected: Sending `pay-1` as the gateway reference risked rejection by VNPay. This is an assistant-discovered specification issue, not a completed live sandbox check.
+
+### 11. Final local rerun and four-role route smoke — 2026-12-18
+
+- Tool: Codex, Node 22, PostgreSQL 16, supplied contract checker, Vite preview and headless Chrome.
+- Request: Complete the checks possible without VNPay merchant credentials, then refresh the provisional ZIP.
+- Checked: After syncing the latest Git commit to the Linux test copy, `npm test` passed 19/19; the per-file checker passed 14/14 from separate seeds. Chrome opened 18 direct routes after browser sign-in as Linh, Thảo, Mai and the superadmin; none showed a Retry button, API 5xx or JavaScript page exception. The server was reseeded for the student's pending manual checks.
+- Changed: Updated only the verification notes. The ZIP named `24120139_79.zip` was rebuilt from a clean clone and audited for `.git`, `client/dist` and required reports, and for absence of `node_modules`, `.env`, `marking.env` and uploads.
+- Limit: The route smoke is an assistant-run navigation check, not the user's promised manual check or a full G1–G11 browser transaction. No real VNPay sandbox payment or merchant credentials are claimed.

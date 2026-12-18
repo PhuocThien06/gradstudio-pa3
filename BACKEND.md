@@ -99,5 +99,5 @@ No linked product-owner post was supplied or relied upon. The attached Classroom
 ## Not done or not yet verified
 
 - A live VNPay sandbox payment has not been verified because merchant credentials have not been supplied. Until a working `marking.env` is prepared and the payment page is walked, claim no live R8 evidence.
-- Browser checks so far cover responsive home, customer sign-in/direct routes, role guard and expired token behavior. The full G1–G11 browser walk with real sandbox payment is still pending. Server-side HTTP tests cover the full state flow with synthetic signed results.
+- Browser checks so far cover responsive home, customer sign-in/direct routes, role guard and expired token behavior. A later Chrome check opened 18 direct routes across customer, admin, staff and superadmin accounts without a Retry state, API 5xx or page exception. The full G1–G11 browser walk with real sandbox payment is still pending. Server-side HTTP tests cover the full state flow with synthetic signed results.
 - The local PostgreSQL version used for tests is 16; the marker uses 17. No version-specific SQL feature is used.
