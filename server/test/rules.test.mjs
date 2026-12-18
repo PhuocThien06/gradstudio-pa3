@@ -1,6 +1,7 @@
 import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
+import net from 'node:net';
 import { createApp } from '../src/app.mjs';
 import { seed } from '../src/seed.mjs';
 import { pool } from '../src/data.mjs';
@@ -167,6 +168,49 @@ test('R9 reminder is listed for the customer and absent after cancellation', asy
   await send('PATCH', `/api/bookings/${booking.id}`, admin, { action: 'cancel' });
   const second = await send('GET', '/api/reminders', customer);
   assert.equal(second.data.reminders.filter((r) => r.bookingId === booking.id).length, 0);
+});
+
+test('R9 due reminder reaches SMTP once with booking, time and place', async () => {
+  const received = [];
+  const smtp = net.createServer((socket) => {
+    socket.setEncoding('utf8');
+    socket.write('220 local test SMTP\r\n');
+    let buffer = '';
+    let data = false;
+    let message = '';
+    socket.on('data', (chunk) => {
+      buffer += chunk;
+      while (buffer.includes('\r\n')) {
+        const split = buffer.indexOf('\r\n');
+        const line = buffer.slice(0, split);
+        buffer = buffer.slice(split + 2);
+        if (data) {
+          if (line === '.') { received.push(message); message = ''; data = false; socket.write('250 queued\r\n'); }
+          else message += line + '\n';
+        } else if (/^EHLO|^HELO/i.test(line)) socket.write('250 localhost\r\n');
+        else if (/^DATA/i.test(line)) { data = true; socket.write('354 end with dot\r\n'); }
+        else if (/^QUIT/i.test(line)) { socket.write('221 bye\r\n'); socket.end(); }
+        else socket.write('250 ok\r\n');
+      }
+    });
+  });
+  await new Promise((resolve) => smtp.listen(0, '127.0.0.1', resolve));
+  try {
+    const { customer, booking } = await createBooking();
+    await deposit(booking, customer);
+    const { sendReminders } = await import('../src/reminders.mjs');
+    const local = { ...config, smtpHost: '127.0.0.1', smtpPort: smtp.address().port, smtpUser: '', smtpPass: '', mailFrom: 'GradStudio <reminders@gradstudio.test>' };
+    await sendReminders(local);
+    await sendReminders(local);
+    assert.equal(received.length, 1);
+    assert.match(received[0], /GS-1024/);
+    assert.match(received[0], /13:00/);
+    assert.match(received[0], /Phòng B/);
+    const list = await send('GET', '/api/reminders', customer);
+    assert.equal(list.data.reminders.find((item) => item.bookingId === booking.id).emailStatus, 'Đã gửi');
+  } finally {
+    await new Promise((resolve) => smtp.close(resolve));
+  }
 });
 
 test('S1 injection strings cannot sign in or expand lists', async () => {
