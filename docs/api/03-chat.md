@@ -21,7 +21,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"conversations":[{"id":"c-linh","customerId":"u-linh","customerName":"Linh","status":"Chưa trả lời","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"m-1","senderId":"u-linh","senderName":"Linh","text":"Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?","sentAt":"..."}],"proposals":[],"bookingId":null}]}
+{"conversations":[{"id":"c-booking","customerId":"u-linh","customerName":"Linh","status":"Đang tư vấn","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[],"proposals":[{"id":"p-booking","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"decision":"pending"}],"bookingId":null},{"id":"c-linh","customerId":"u-linh","customerName":"Linh","status":"Chưa trả lời","request":{"shootType":"Tốt nghiệp cá nhân","preferredDate":"2026-10-24","preferredTime":"09:00","extras":["makeup"]},"messages":[{"id":"m-1","senderId":"u-linh","senderName":"Linh","text":"Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?","sentAt":"..."}],"proposals":[],"bookingId":null}]}
 ```
 
 ## GET /api/conversations/c-linh
@@ -177,6 +177,8 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 ```
 
 ## Changes
+
+- 2026-12-18 PA#4: The fresh seed includes c-booking with a pending proposal for the independent booking contract file; the list example now shows both seeded conversations.
 
 - 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.
 
