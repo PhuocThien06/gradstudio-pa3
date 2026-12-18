@@ -1,0 +1,222 @@
+import { test, before, beforeEach, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
+import { createApp } from '../src/app.mjs';
+import { seed } from '../src/seed.mjs';
+import { pool } from '../src/data.mjs';
+import { config } from '../src/config.mjs';
+
+let server;
+let base;
+before(async () => {
+  server = createApp().listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+beforeEach(seed);
+after(async () => {
+  await new Promise((resolve) => server.close(resolve));
+  await pool.end();
+});
+
+async function send(method, path, token, body, headers = {}) {
+  const response = await fetch(base + path, {
+    method,
+    headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...headers },
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+  });
+  const type = response.headers.get('content-type') || '';
+  const data = type.includes('application/json') ? await response.json() : await response.arrayBuffer();
+  return { status: response.status, data, headers: response.headers };
+}
+async function login(name) {
+  const passwords = { linh: 'linh-demo', customer2: 'customer2-demo', thao: 'thao-demo', mai: 'mai-demo', tuan: 'tuan-demo', staff3: 'staff3-demo', superadmin: 'superadmin-demo' };
+  const result = await send('POST', '/api/auth/login', null, { email: `${name}@gradstudio.test`, password: passwords[name] });
+  assert.equal(result.status, 200, JSON.stringify(result.data));
+  assert.ok(result.data.token);
+  return result.data.token;
+}
+const schedule = { date: '2026-10-24', makeupStart: '13:00', shootStart: '14:00', shootEnd: '16:00', makeupArtistId: 'u-mai', photographerId: 'u-tuan', roomId: 'room-b' };
+async function createBooking() {
+  const admin = await login('thao');
+  const customer = await login('linh');
+  let r = await send('POST', '/api/conversations/c-linh/proposals', admin, schedule);
+  assert.equal(r.status, 201, JSON.stringify(r.data));
+  const id = r.data.conversation.proposals.at(-1).id;
+  r = await send('PATCH', `/api/conversations/c-linh/proposals/${id}`, customer, { decision: 'accepted' });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  r = await send('POST', '/api/bookings', admin, { conversationId: 'c-linh', packageId: 'premium' });
+  assert.equal(r.status, 201, JSON.stringify(r.data));
+  return { admin, customer, booking: r.data.booking };
+}
+function signedReturn(payment, code = '00', override = {}) {
+  const params = new URLSearchParams({
+    vnp_Amount: String(payment.amount * 100), vnp_TmnCode: config.vnpTmnCode,
+    vnp_TxnRef: payment.id, vnp_ResponseCode: code, vnp_TransactionStatus: code,
+    vnp_TransactionNo: '987654321', vnp_PayDate: '20261023150000', ...override,
+  });
+  const entries = [...params].sort(([a], [b]) => a.localeCompare(b));
+  const message = new URLSearchParams(entries).toString();
+  params.set('vnp_SecureHash', createHmac('sha512', config.vnpHashSecret).update(message).digest('hex'));
+  return params.toString();
+}
+async function deposit(booking, customer, code = '00') {
+  const created = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit' });
+  assert.equal(created.status, 201, JSON.stringify(created.data));
+  const payment = created.data.payment;
+  const confirmed = await send('POST', `/api/payments/${payment.id}/result`, customer, { returnQuery: signedReturn(payment, code) });
+  assert.equal(confirmed.status, 200, JSON.stringify(confirmed.data));
+  return { payment, confirmed };
+}
+
+test('R1 clash checks staff and room, names Mai, and offers a free time', async () => {
+  const admin = await login('thao');
+  const conflict = await send('POST', '/api/availability/check', admin, { ...schedule, makeupStart: '09:00', shootStart: '10:00', shootEnd: '12:00' });
+  assert.equal(conflict.status, 200);
+  assert.equal(conflict.data.availability.available, false);
+  assert.match(conflict.data.availability.reasons.join(' '), /Mai.*08:00.*12:00/);
+  assert.equal(conflict.data.availability.suggestion.makeupStart, '13:00');
+  const free = await send('POST', '/api/availability/check', admin, schedule);
+  assert.equal(free.data.availability.available, true);
+});
+
+test('R2 booking requires the customer to accept the proposed time', async () => {
+  const admin = await login('thao');
+  const refused = await send('POST', '/api/bookings', admin, { conversationId: 'c-linh', packageId: 'premium' });
+  assert.equal(refused.status, 409);
+  const made = await createBooking();
+  assert.equal(made.booking.status, 'Chờ cọc 30%');
+  assert.equal(made.booking.conversationId, 'c-linh');
+});
+
+test('R3 price, deposit and remainder come from the package', async () => {
+  const { customer, booking } = await createBooking();
+  assert.equal(booking.price, 1800000);
+  assert.equal(booking.deposit, 540000);
+  assert.equal(booking.remainder, 1260000);
+  const p = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit', amount: 1, price: 1 });
+  assert.equal(p.status, 201);
+  assert.equal(p.data.payment.amount, 540000);
+});
+
+test('R4 successful signed deposit rechecks resources and creates jobs and a reminder once', async () => {
+  const { customer, booking } = await createBooking();
+  const { payment, confirmed } = await deposit(booking, customer);
+  assert.equal(confirmed.data.booking.status, 'Đã đặt lịch');
+  const reminder = await send('GET', '/api/reminders', customer);
+  assert.equal(reminder.data.reminders.filter((r) => r.bookingId === booking.id).length, 1);
+  const jobs = await send('GET', '/api/jobs', await login('tuan'));
+  assert.equal(jobs.data.jobs.filter((j) => j.bookingId === booking.id).length, 1);
+  const again = await send('POST', `/api/payments/${payment.id}/result`, customer, { returnQuery: signedReturn(payment) });
+  assert.equal(again.status, 200);
+  const jobsAgain = await send('GET', '/api/jobs', await login('tuan'));
+  assert.equal(jobsAgain.data.jobs.filter((j) => j.bookingId === booking.id).length, 1);
+});
+
+test('R5 only owner chooses from booking previews within the package limit', async () => {
+  const customer = await login('linh');
+  const other = await login('customer2');
+  const own = await send('GET', '/api/bookings/GS-1023', customer);
+  assert.equal(own.status, 200);
+  const ids = own.data.booking.photos.map((p) => p.id);
+  const denied = await send('PUT', '/api/bookings/GS-1023/selection', other, { photoIds: [ids[0]] });
+  assert.ok([403, 404].includes(denied.status));
+  const overflow = await send('PUT', '/api/bookings/GS-1023/selection', customer, { photoIds: ids.slice(0, 31) });
+  assert.equal(overflow.status, 400);
+  const selected = await send('PUT', '/api/bookings/GS-1023/selection', customer, { photoIds: ids.slice(0, 30) });
+  assert.equal(selected.status, 200);
+});
+
+test('R6 remaining payment and receipt require earlier steps', async () => {
+  const customer = await login('linh');
+  const early = await send('POST', '/api/bookings/GS-1023/payments', customer, { kind: 'balance' });
+  assert.equal(early.status, 409);
+  const receipt = await send('POST', '/api/bookings/GS-1023/receive', customer, {});
+  assert.equal(receipt.status, 409);
+});
+
+test('R7 reschedule rechecks clash and cancellation frees resources', async () => {
+  const { admin, booking } = await createBooking();
+  await deposit(booking, await login('linh'));
+  const collision = await send('PATCH', `/api/bookings/${booking.id}`, admin, { action: 'reschedule', ...schedule, makeupStart: '09:00', shootStart: '10:00', shootEnd: '12:00' });
+  assert.equal(collision.status, 409);
+  const cancelled = await send('PATCH', `/api/bookings/${booking.id}`, admin, { action: 'cancel' });
+  assert.equal(cancelled.status, 200);
+  const availability = await send('POST', '/api/availability/check', admin, schedule);
+  assert.equal(availability.data.availability.available, true);
+});
+
+test('R8 signed result rejects forged amount and failed payment changes nothing', async () => {
+  const { customer, booking } = await createBooking();
+  const made = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit' });
+  const payment = made.data.payment;
+  const forged = await send('POST', `/api/payments/${payment.id}/result`, customer, { returnQuery: signedReturn(payment, '00', { vnp_Amount: '100' }) });
+  assert.equal(forged.status, 400);
+  const unsigned = await send('POST', `/api/payments/${payment.id}/result`, customer, { outcome: 'success' });
+  assert.equal(unsigned.status, 400);
+  const failed = await send('POST', `/api/payments/${payment.id}/result`, customer, { returnQuery: signedReturn(payment, '24') });
+  assert.equal(failed.status, 200);
+  assert.equal(failed.data.booking.depositPaid, false);
+});
+
+test('R9 reminder is listed for the customer and absent after cancellation', async () => {
+  const { admin, customer, booking } = await createBooking();
+  await deposit(booking, customer);
+  const first = await send('GET', '/api/reminders', customer);
+  assert.equal(first.data.reminders.filter((r) => r.bookingId === booking.id).length, 1);
+  await send('PATCH', `/api/bookings/${booking.id}`, admin, { action: 'cancel' });
+  const second = await send('GET', '/api/reminders', customer);
+  assert.equal(second.data.reminders.filter((r) => r.bookingId === booking.id).length, 0);
+});
+
+test('S1 injection strings cannot sign in or expand lists', async () => {
+  for (const text of ["' OR '1'='1", "'; DROP TABLE users; --"]) {
+    const response = await send('POST', '/api/auth/login', null, { email: text, password: text });
+    assert.ok([400, 401].includes(response.status));
+  }
+  const customer = await login('customer2');
+  const list = await send('GET', `/api/bookings?sort=${encodeURIComponent("'; DROP TABLE users; --")}`, customer);
+  assert.equal(list.status, 200);
+  assert.ok(list.data.bookings.every((booking) => booking.customerId === 'u-customer2'));
+});
+
+test('S2 missing or forged JWT is refused', async () => {
+  const noToken = await send('GET', '/api/bookings');
+  assert.equal(noToken.status, 401);
+  const forged = await send('GET', '/api/bookings', 'not-a-jwt');
+  assert.equal(forged.status, 401);
+});
+
+test('S3 attacker Origin receives no CORS permission', async () => {
+  const response = await send('GET', '/api/catalogue', null, undefined, { Origin: 'http://attacker.example' });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('access-control-allow-origin'), null);
+});
+
+test('S4 other customer and unassigned staff cannot act on a booking', async () => {
+  const other = await login('customer2');
+  const staff = await login('staff3');
+  const read = await send('GET', '/api/bookings/GS-1023', other);
+  assert.ok([403, 404].includes(read.status));
+  const pay = await send('POST', '/api/bookings/GS-1023/payments', other, { kind: 'balance' });
+  assert.ok([403, 404].includes(pay.status));
+  const job = await send('PATCH', '/api/jobs/job-GS-1023-u-tuan', staff, { status: 'Hoàn thành' });
+  assert.ok([403, 404].includes(job.status));
+  const own = await send('GET', '/api/bookings/GS-1023', await login('linh'));
+  const photoId = own.data.booking.photos[0].id;
+  const preview = await send('GET', `/api/previews/${photoId}`);
+  assert.equal(preview.status, 401);
+});
+
+test('S5 preview upload rejects oversized and disguised files and sanitizes names', async () => {
+  const staff = await login('tuan');
+  const html = Buffer.from('<html>not an image</html>').toString('base64');
+  const fake = await send('POST', '/api/bookings/GS-1023/previews', staff, { name: 'photo.jpg', type: 'image/jpeg', size: 25, dataUrl: `data:image/jpeg;base64,${html}` });
+  assert.equal(fake.status, 400);
+  const oversized = await send('POST', '/api/bookings/GS-1023/previews', staff, { name: 'big.png', type: 'image/png', size: 5242881, dataUrl: 'data:image/png;base64,iVBORw0KGgo=' });
+  assert.ok([400, 413].includes(oversized.status));
+  const image = Buffer.from('89504e470d0a1a0a0000000049454e44ae426082', 'hex');
+  const good = await send('POST', '/api/bookings/GS-1023/previews', staff, { name: '../../index.js', type: 'image/png', size: image.length, dataUrl: `data:image/png;base64,${image.toString('base64')}` });
+  assert.equal(good.status, 201);
+  assert.ok(good.data.booking.photos.at(-1).url.startsWith('/api/previews/'));
+});
