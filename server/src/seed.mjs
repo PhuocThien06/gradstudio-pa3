@@ -3,9 +3,13 @@ import { hashPassword } from './passwords.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pool, schema } from './data.mjs';
+import { config } from './config.mjs';
 
 export async function seed() {
   await schema();
+  await fs.mkdir(config.uploadDir, { recursive: true });
+  for (const file of await fs.readdir(config.uploadDir))
+    if (/^photo-GS-\d+-\d+\.(?:jpg|png|webp)$/.test(file)) await fs.unlink(path.join(config.uploadDir, file));
   const state = JSON.parse(await fs.readFile(new URL('../../mock/data/seed.json', import.meta.url), 'utf8'));
   state.users.push(
     { id: 'u-customer2', name: 'Khách hàng 2', role: 'customer', email: 'customer2@gradstudio.test', password: 'customer2-demo' },

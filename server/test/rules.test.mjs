@@ -205,7 +205,9 @@ test('R9 due reminder reaches SMTP once with booking, time and place', async () 
     assert.equal(received.length, 1);
     assert.match(received[0], /GS-1024/);
     assert.match(received[0], /13:00/);
-    assert.match(received[0], /Phòng B/);
+    const encodedBody = received[0].split('\n\n').slice(1).join('\n\n').replace(/=\n/g, '');
+    const decodedBody = Buffer.from(encodedBody.replace(/=([0-9A-F]{2})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16))), 'binary').toString('utf8');
+    assert.match(decodedBody, /Phòng B/);
     const list = await send('GET', '/api/reminders', customer);
     assert.equal(list.data.reminders.find((item) => item.bookingId === booking.id).emailStatus, 'Đã gửi');
   } finally {
