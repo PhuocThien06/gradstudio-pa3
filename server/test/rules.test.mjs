@@ -203,6 +203,17 @@ test('R8 signed result rejects forged amount and failed payment changes nothing'
   assert.equal(failed.data.booking.depositPaid, false);
 });
 
+test('R8 VNPay URL uses an alphanumeric reference and the server amount', async () => {
+  const { customer, booking } = await createBooking();
+  const made = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit' });
+  assert.equal(made.status, 201);
+  const url = new URL(made.data.payment.redirectUrl);
+  assert.equal(url.hostname, 'sandbox.vnpayment.vn');
+  assert.match(url.searchParams.get('vnp_TxnRef'), /^[A-Za-z0-9]+$/);
+  assert.equal(url.searchParams.get('vnp_Amount'), '54000000');
+  assert.ok(url.searchParams.get('vnp_ReturnUrl').startsWith('http://localhost:4173/'));
+});
+
 test('R9 reminder is listed for the customer and absent after cancellation', async () => {
   const { admin, customer, booking } = await createBooking();
   await deposit(booking, customer);
