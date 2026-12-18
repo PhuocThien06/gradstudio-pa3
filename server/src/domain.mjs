@@ -638,9 +638,10 @@ async function route(req) {
           if (p.kind === "deposit") {
             check(!b.depositPaid, "Cọc đã trả ở phiên khác.");
             const s = scheduleBody(b.schedule);
+            const taken = clashes(s, b.id);
             check(
-              !clashes(s, b.id).length,
-              "Tài nguyên vừa bị chiếm. Vui lòng liên hệ studio đổi lịch.",
+              !taken.length,
+              `Tài nguyên vừa bị chiếm: ${taken.join(" ")} Vui lòng liên hệ studio đổi lịch.`,
             );
             b.depositPaid = true;
             b.status = "Đã đặt lịch";
