@@ -25,6 +25,11 @@ export const homes = {
   staff: "/staff",
   superadmin: "/superadmin",
 };
+function sessionExpired() {
+  localStorage.removeItem('gradstudio.session');
+  const here = window.location.pathname + window.location.search;
+  window.location.assign('/login?expired=1&returnTo=' + encodeURIComponent(here));
+}
 export async function request(
   path,
   { token, method = "GET", body, signal } = {},
@@ -45,11 +50,32 @@ export async function request(
     throw new Error("Máy chủ trả về dữ liệu không hợp lệ.");
   }
   if (!res.ok)
+    if (res.status === 401 && path !== '/api/auth/login') sessionExpired();
+  if (!res.ok)
     throw Object.assign(
       new Error(data.error?.message || "Không thể kết nối máy chủ."),
       { status: res.status, fields: data.error?.fields || {} },
     );
   return data;
+}
+export function PrivateImage({ src, alt, ...props }) {
+  const { token } = useAuth();
+  const [objectUrl, setObjectUrl] = useState(null);
+  useEffect(() => {
+    if (!src?.startsWith('/api/previews/')) return;
+    const ctrl = new AbortController();
+    let activeUrl;
+    fetch(src, { headers: { Authorization: 'Bearer ' + token }, signal: ctrl.signal })
+      .then((res) => {
+        if (res.status === 401) sessionExpired();
+        if (!res.ok) throw new Error('Không mở được ảnh.');
+        return res.blob();
+      })
+      .then((blob) => { activeUrl = URL.createObjectURL(blob); setObjectUrl(activeUrl); })
+      .catch((error) => { if (error.name !== 'AbortError') setObjectUrl(null); });
+    return () => { ctrl.abort(); if (activeUrl) URL.revokeObjectURL(activeUrl); };
+  }, [src, token]);
+  return <img src={src?.startsWith('/api/previews/') ? objectUrl || undefined : src} alt={alt} {...props} />;
 }
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(() => {

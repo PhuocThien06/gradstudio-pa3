@@ -7,6 +7,7 @@ import {
   Field,
   Form,
   Page,
+  PrivateImage,
   Schedule,
   emailError,
   request,
@@ -177,7 +178,7 @@ export function StaffBooking() {
                     .filter((x) => b.selectedPhotoIds.includes(x.id))
                     .map((p) => (
                       <figure key={p.id} style={{ margin: 0 }}>
-                        <img src={p.url} alt={"Ảnh khách chọn " + p.name} />
+                        <PrivateImage src={p.url} alt={"Ảnh khách chọn " + p.name} />
                         <figcaption>{p.name}</figcaption>
                       </figure>
                     ))}
@@ -251,7 +252,7 @@ export function StaffBooking() {
                 <div className="photos">
                   {b.photos.map((p) => (
                     <figure key={p.id} style={{ margin: 0 }}>
-                      <img src={p.url} alt={p.name} loading="lazy" />
+                      <PrivateImage src={p.url} alt={p.name} loading="lazy" />
                       <figcaption>{p.name}</figcaption>
                     </figure>
                   ))}

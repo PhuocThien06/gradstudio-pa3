@@ -210,6 +210,7 @@ export function Login() {
       <section className="auth-card" aria-labelledby="login-title">
         <p className="eyebrow">CHÀO MỪNG TRỞ LẠI</p>
         <h2 id="login-title">Đăng nhập</h2>
+        {new URLSearchParams(location.search).has('expired') && <p role="alert" className="notice">Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.</p>}
         <p className="muted">Tiếp tục hành trình của bạn tại GradStudio.</p>
         <Form
           initial={{ email: "", password: "" }}

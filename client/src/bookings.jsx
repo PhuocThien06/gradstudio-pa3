@@ -1,7 +1,6 @@
 import React from "react";
 import {
   Link,
-  useNavigate,
   useParams,
   useSearchParams,
 } from "react-router-dom";
@@ -13,6 +12,7 @@ import {
   Field,
   Form,
   Page,
+  PrivateImage,
   Schedule,
   day,
   money,
@@ -547,7 +547,7 @@ export function Gallery() {
                           }
                           key={p.id}
                         >
-                          <img
+                          <PrivateImage
                             src={p.url}
                             alt={"Ảnh xem trước " + p.name}
                             loading="lazy"
@@ -610,14 +610,12 @@ export function Gallery() {
 }
 export function Gateway() {
   const { id } = useParams(),
-    r = useResource("/api/payments/" + encodeURIComponent(id)),
-    { token } = useAuth(),
-    navigate = useNavigate();
+    r = useResource("/api/payments/" + encodeURIComponent(id));
   return (
     <Page
-      eyebrow="TEST GATEWAY · KHÔNG GIAO DỊCH TIỀN THẬT"
-      title="Thanh toán thử nghiệm"
-      description="Trang kiểm thử trả về kết quả thành công hoặc thất bại cho studio."
+      eyebrow="VNPAY SANDBOX · KHÔNG GIAO DỊCH TIỀN THẬT"
+      title="Thanh toán qua VNPay"
+      description="Mở trang sandbox của VNPay để hoàn tất giao dịch thử nghiệm."
     >
       <Data resource={r}>
         {({ payment: p }) => (
@@ -635,42 +633,7 @@ export function Gateway() {
                   ? "Thanh toán thành công"
                   : "Thanh toán thất bại"}
             </Badge>
-            {p.status === "pending" ? (
-              <Form
-                initial={{ outcome: "" }}
-                validate={(v) => ({
-                  outcome: !["success", "failed"].includes(v.outcome)
-                    ? "Chọn kết quả kiểm thử."
-                    : null,
-                })}
-                submitLabel="Xác nhận kết quả thanh toán"
-                onSubmit={async (v) => {
-                  const res = await request(`/api/payments/${p.id}/result`, {
-                    token,
-                    method: "POST",
-                    body: v,
-                  });
-                  navigate(res.payment.returnUrl, { replace: true });
-                }}
-              >
-                {(f) => (
-                  <Field
-                    form={f}
-                    name="outcome"
-                    label="Kết quả thanh toán thử nghiệm"
-                    type="select"
-                    options={[
-                      { value: "success", label: "Thanh toán thành công" },
-                      { value: "failed", label: "Thanh toán thất bại" },
-                    ]}
-                  />
-                )}
-              </Form>
-            ) : (
-              <Link className="button" to={p.returnUrl}>
-                Xem kết quả thanh toán
-              </Link>
-            )}
+            {p.status === "pending" ? <a className="button" href={p.redirectUrl}>Mở VNPay sandbox</a> : <Link className="button" to={'/payments/result?id=' + p.id}>Xem kết quả thanh toán</Link>}
             <Link className="back-link" to={"/bookings/" + p.bookingId}>
               Về booking
             </Link>
@@ -679,7 +642,7 @@ export function Gateway() {
       </Data>
       <p className="hint">
         Nếu chưa tạo phiên, hãy vào booking và chọn thanh toán trước. Phiên
-        không tồn tại sau khi khởi động lại mock.
+        được lưu lại trên server sau khi khởi động lại.
       </p>
     </Page>
   );
@@ -688,8 +651,22 @@ export function PaymentResult() {
   const [params] = useSearchParams();
   const id = params.get("id") || "missing";
   const r = useResource("/api/payments/" + encodeURIComponent(id));
+  const { token } = useAuth();
+  const [confirmation, setConfirmation] = React.useState({ loading: false, error: null });
+  const query = params.toString();
+  React.useEffect(() => {
+    if (!params.has('vnp_SecureHash') || id === 'missing') return;
+    const signed = new URLSearchParams(query);
+    signed.delete('id');
+    setConfirmation({ loading: true, error: null });
+    request(`/api/payments/${encodeURIComponent(id)}/result`, { token, method: 'POST', body: { returnQuery: signed.toString() } })
+      .then(() => { setConfirmation({ loading: false, error: null }); r.refresh(); })
+      .catch((error) => setConfirmation({ loading: false, error }));
+  }, [id, query, token]);
   return (
     <Page eyebrow="KẾT QUẢ TỪ CỔNG THANH TOÁN" title="Trạng thái thanh toán">
+      {confirmation.loading && <p role="status">Đang xác minh kết quả có chữ ký từ VNPay…</p>}
+      {confirmation.error && <p role="alert" className="notice error">{confirmation.error.message}</p>}
       <Data resource={r}>
         {({ payment: p }) => (
           <section className="card">
@@ -715,9 +692,9 @@ export function PaymentResult() {
                 Về lịch chụp
               </Link>
               {p.status === "pending" && (
-                <Link className="button secondary" to={p.redirectUrl}>
+                <a className="button secondary" href={p.redirectUrl}>
                   Mở cổng thanh toán
-                </Link>
+                </a>
               )}
             </div>
           </section>
