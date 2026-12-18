@@ -3,3 +3,5 @@ work/
 *.log
 .DS_Store
 .env
+marking.env
+server/uploads/
