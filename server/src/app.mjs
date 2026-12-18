@@ -1,4 +1,7 @@
 import express from 'express';
+import { withState } from './data.mjs';
+import { createDomain } from './domain.mjs';
+import { config } from './config.mjs';
 
 export function apiError(status, code, message, fields = {}) {
   return Object.assign(new Error(message), { status, code, fields });
@@ -12,6 +15,18 @@ export function createApp() {
     res.set('Cache-Control', 'no-store');
     res.set('X-Content-Type-Options', 'nosniff');
     next();
+  });
+  app.all(/^\/api(?:\/|$)/, async (req, res, next) => {
+    try {
+      if (['POST', 'PUT', 'PATCH'].includes(req.method) && (req.body === null || Array.isArray(req.body) || (req.body !== undefined && typeof req.body !== 'object')))
+        throw apiError(400, 'VALIDATION_ERROR', 'Dữ liệu chưa hợp lệ.', { body: 'Gửi JSON object hợp lệ.' });
+      const write = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) && req.path !== '/api/auth/login';
+      const [status, payload, contentType] = await withState((state) => createDomain(state, config).route(req), write);
+      if (contentType) res.type(contentType);
+      res.status(status).send(payload);
+    } catch (error) {
+      next(error);
+    }
   });
   app.use((req, res, next) => next(apiError(404, 'NOT_FOUND', 'Không tìm thấy dữ liệu.')));
   app.use((error, req, res, next) => {
