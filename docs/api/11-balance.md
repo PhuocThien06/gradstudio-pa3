@@ -157,6 +157,7 @@ Same payment endpoints and validation/error contract as 07-payments.md. These la
 
 ## Changes
 
+- 2026-12-18 PA#4: The gateway transaction reference follows 07-payments.md (`pay-1` internally, `pay1` in VNPay) for balance payments too; API paths are unchanged.
 - 2026-12-18 PA#4: Balance examples select a seeded photo first, then create the server-calculated payment and reject an unsigned result on a fresh seed.
 
 - 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.

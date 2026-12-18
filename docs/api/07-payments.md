@@ -162,6 +162,7 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 
 ## Changes
 
+- 2026-12-18 PA#4: VNPay `vnp_TxnRef` is alphanumeric as required by its sandbox API; it is deterministically derived from the internal `pay-N` payment ID (for example `pay-1` → `pay1`). The API payment ID and result path are unchanged. Signed returns must match this gateway reference.
 - 2026-12-18 PA#4: Deposit examples use independently seeded GS-1022 and document the forged-result refusal; real success must come from a signed VNPay Return URL.
 
 - 2026-12-18 PA#4: `redirectUrl` is a signed VNPay sandbox URL; result confirmation uses a signed return query instead of a client-declared outcome. The old PA#3 result examples below document the mock-only flow and will be replaced by independently runnable PA#4 examples before submission.
