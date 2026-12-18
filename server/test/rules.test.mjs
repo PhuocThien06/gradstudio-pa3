@@ -136,6 +136,36 @@ test('R6 remaining payment and receipt require earlier steps', async () => {
   assert.equal(receipt.status, 409);
 });
 
+test('R6 full server flow advances only after shoot, preview, selection, balance and delivery', async () => {
+  const { admin, customer, booking } = await createBooking();
+  await deposit(booking, customer);
+  const staff = await login('tuan');
+  let response = await send('PATCH', `/api/jobs/job-${booking.id}-u-tuan`, staff, { status: 'Hoàn thành' });
+  assert.equal(response.status, 200);
+  const image = Buffer.from('89504e470d0a1a0a0000000049454e44ae426082', 'hex');
+  response = await send('POST', `/api/bookings/${booking.id}/previews`, staff, { name: 'preview.png', type: 'image/png', size: image.length, dataUrl: `data:image/png;base64,${image.toString('base64')}` });
+  assert.equal(response.status, 201, JSON.stringify(response.data));
+  const photo = response.data.booking.photos.at(-1);
+  response = await send('GET', photo.url, customer);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type'), /^image\/png/);
+  response = await send('PUT', `/api/bookings/${booking.id}/selection`, customer, { photoIds: [photo.id] });
+  assert.equal(response.status, 200);
+  response = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'balance' });
+  assert.equal(response.status, 201);
+  assert.equal(response.data.payment.amount, 1260000);
+  const payment = response.data.payment;
+  response = await send('POST', `/api/payments/${payment.id}/result`, customer, { returnQuery: signedReturn(payment) });
+  assert.equal(response.status, 200);
+  response = await send('PUT', `/api/bookings/${booking.id}/delivery`, admin, { url: 'https://example.com/gradstudio/final.zip' });
+  assert.equal(response.status, 200);
+  response = await send('POST', `/api/bookings/${booking.id}/receive`, customer, {});
+  assert.equal(response.status, 200);
+  assert.equal(response.data.booking.status, 'Hoàn thành');
+  const reread = await send('GET', `/api/bookings/${booking.id}`, customer);
+  assert.equal(reread.data.booking.status, 'Hoàn thành');
+});
+
 test('R7 reschedule rechecks clash and cancellation frees resources', async () => {
   const { admin, booking } = await createBooking();
   await deposit(booking, await login('linh'));
@@ -231,6 +261,11 @@ test('S2 missing or forged JWT is refused', async () => {
   assert.equal(noToken.status, 401);
   const forged = await send('GET', '/api/bookings', 'not-a-jwt');
   assert.equal(forged.status, 401);
+  const jwt = await import('jsonwebtoken');
+  const expired = jwt.default.sign({ sub: 'u-linh', role: 'customer' }, config.jwtSecret, { expiresIn: -1 });
+  assert.equal((await send('GET', '/api/bookings', expired)).status, 401);
+  const none = `${Buffer.from('{"alg":"none","typ":"JWT"}').toString('base64url')}.${Buffer.from('{"sub":"u-linh","role":"customer"}').toString('base64url')}.`;
+  assert.equal((await send('GET', '/api/bookings', none)).status, 401);
 });
 
 test('S3 attacker Origin receives no CORS permission', async () => {
@@ -252,6 +287,10 @@ test('S4 other customer and unassigned staff cannot act on a booking', async () 
   const photoId = own.data.booking.photos[0].id;
   const preview = await send('GET', `/api/previews/${photoId}`);
   assert.equal(preview.status, 401);
+  assert.ok([403, 404].includes((await send('GET', '/api/conversations/c-linh', other)).status));
+  assert.ok([403, 404].includes((await send('POST', '/api/bookings/GS-1023/previews', staff, { name: 'x.png' })).status));
+  assert.equal((await send('POST', '/api/admins', await login('thao'), { name: 'Admin 2', email: 'admin2@gradstudio.test', password: 'password123' })).status, 403);
+  assert.equal((await send('PUT', '/api/settings', await login('thao'), { openingTime: '08:00', closingTime: '20:00', reminderHours: 24 })).status, 403);
 });
 
 test('S5 preview upload rejects oversized and disguised files and sanitizes names', async () => {
