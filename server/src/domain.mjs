@@ -274,6 +274,7 @@ async function route(req) {
     u = state.users.find((x) => x.id === claims.sub && x.role === claims.role);
   } catch {}
   if (!u) throw error(401, "UNAUTHORIZED", "Vui lòng đăng nhập.");
+  if (parts.some((part) => part.length > 80)) invalid({ id: "ID tối đa 80 ký tự." });
   if (parts[1] === "previews" && parts.length === 3 && method === "GET") {
     const b = state.bookings.find((booking) => booking.photos.some((photo) => photo.id === parts[2]));
     if (!b) throw error(404, "NOT_FOUND", "Không tìm thấy dữ liệu.");
