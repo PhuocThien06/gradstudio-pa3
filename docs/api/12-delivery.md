@@ -2,7 +2,7 @@
 
 All endpoints use the response models and exact shared error shape in [README](README.md). Authenticated paths may return 401, 403 (including ownership), 404 and 500; mutation validation returns 400 with error.fields and does not change state; oversized body 413. No query parameters.
 
-## PUT /api/bookings/GS-1024/delivery
+## PUT /api/bookings/GS-1021/delivery
 
 Admin thêm link cuối sau chụp/chọn ảnh và đủ tiền. 409 nếu thiếu.
 
@@ -11,21 +11,21 @@ Caller in example: thao. Canonical roles: see endpoint table. url: required abso
 Success: 200, JSON shape below; mutable scalar values use the checker's wildcard. Response types/fields: README response models.
 
 ```http
-PUT /api/bookings/GS-1024/delivery
+PUT /api/bookings/GS-1021/delivery
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
-{"url":"https://example.com/gradstudio/GS-1024.zip"}
+{"url":"https://example.com/gradstudio/GS-1021.zip"}
 ```
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":true,"shootDone":true,"photos":[{"id":"photo-GS-1024-1","name":"preview.png","url":"..."}],"selectedPhotoIds":["photo-GS-1024-1"],"finalUrl":"https://example.com/gradstudio/GS-1024.zip"}}
+{"booking":{"id":"GS-1021","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":true,"shootDone":true,"photos":[{"id":"photo-seed-1","name":"preview.png","url":"..."}],"selectedPhotoIds":["photo-seed-1"],"finalUrl":"https://example.com/gradstudio/GS-1021.zip"}}
 ```
 
-## POST /api/bookings/GS-1024/receive
+## POST /api/bookings/GS-1021/receive
 
 Khách Nhận ảnh khi đủ tiền và có link; hội thoại chuyển Hoàn thành. 409 chưa sẵn sàng.
 
@@ -34,7 +34,7 @@ Caller in example: linh. Canonical roles: see endpoint table. Body rỗng.
 Success: 200, JSON shape below; mutable scalar values use the checker's wildcard. Response types/fields: README response models.
 
 ```http
-POST /api/bookings/GS-1024/receive
+POST /api/bookings/GS-1021/receive
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -45,7 +45,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Hoàn thành","depositPaid":true,"balancePaid":true,"shootDone":true,"photos":[{"id":"photo-GS-1024-1","name":"preview.png","url":"..."}],"selectedPhotoIds":["photo-GS-1024-1"],"finalUrl":"https://example.com/gradstudio/GS-1024.zip"}}
+{"booking":{"id":"GS-1021","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Hoàn thành","depositPaid":true,"balancePaid":true,"shootDone":true,"photos":[{"id":"photo-seed-1","name":"preview.png","url":"..."}],"selectedPhotoIds":["photo-seed-1"],"finalUrl":"https://example.com/gradstudio/GS-1021.zip"}}
 ```
 
 ## Error answer examples
@@ -141,6 +141,8 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 ```
 
 ## Changes
+
+- 2026-12-18 PA#4: Delivery examples use the fully paid GS-1021 seed fixture, independent of the gateway and earlier contract files.
 
 - 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.
 

@@ -21,7 +21,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"reminders":[{"id":"reminder-GS-1023","bookingId":"GS-1023","sendAt":"2026-10-22T06:00:00.000Z","channels":["email","account"],"emailStatus":"Đã gửi","text":"Linh vui lòng đến lúc 13:00 ngày 2026-10-23 để trang điểm; chụp 14:00–16:00 tại Phòng B."},{"id":"reminder-GS-1024","bookingId":"GS-1024","sendAt":"2026-10-23T06:00:00.000Z","channels":["email","account"],"emailStatus":"Đã gửi","text":"Linh vui lòng đến lúc 13:00 ngày 2026-10-24 để trang điểm; chụp 14:00–16:00 tại Phòng B."}]}
+{"reminders":[{"id":"reminder-GS-1023","bookingId":"GS-1023","sendAt":"2026-10-22T06:00:00.000Z","channels":["email","account"],"emailStatus":"Đã gửi","text":"Linh vui lòng đến lúc 13:00 ngày 2026-10-23 để trang điểm; chụp 14:00–16:00 tại Phòng B."}]}
 ```
 
 ## Error answer examples
@@ -67,6 +67,8 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 ```
 
 ## Changes
+
+- 2026-12-18 PA#4: Account reminder example uses the independently seeded GS-1023 reminder; new reminders are created only by a verified deposit.
 
 - 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.
 

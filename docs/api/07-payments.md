@@ -2,7 +2,7 @@
 
 All endpoints use the response models and exact shared error shape in [README](README.md). Authenticated paths may return 401, 403 (including ownership), 404 and 500; mutation validation returns 400 with error.fields and does not change state; oversized body 413. No query parameters.
 
-## POST /api/bookings/GS-1024/payments
+## POST /api/bookings/GS-1022/payments
 
 Tạo phiên VNPay sandbox. Không đổi trạng thái trước kết quả đã xác minh. Số tiền do server tính từ booking. `redirectUrl` là URL VNPay đã ký; `returnUrl` là `http://localhost:4173/payments/result?id=<payment id>`. 409 đã trả/hủy; balance cần shootDone và ít nhất một ảnh chọn.
 
@@ -11,7 +11,7 @@ Caller in example: linh. Canonical roles: see endpoint table. kind: required enu
 Success: 201, JSON shape below; mutable scalar values use the checker's wildcard. Response types/fields: README response models.
 
 ```http
-POST /api/bookings/GS-1024/payments
+POST /api/bookings/GS-1022/payments
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -22,7 +22,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"payment":{"id":"pay-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"pending","redirectUrl":"...","returnUrl":"..."}}
+{"payment":{"id":"pay-1","bookingId":"GS-1022","kind":"deposit","amount":540000,"status":"pending","redirectUrl":"...","returnUrl":"..."}}
 ```
 
 ## GET /api/payments/pay-1
@@ -44,83 +44,35 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"payment":{"id":"pay-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"pending","redirectUrl":"...","returnUrl":"..."}}
+{"payment":{"id":"pay-1","bookingId":"GS-1022","kind":"deposit","amount":540000,"status":"pending","redirectUrl":"...","returnUrl":"..."}}
 ```
 
 ## POST /api/payments/pay-1/result
 
-Xác minh Return URL có chữ ký VNPay HMAC-SHA512, `vnp_TxnRef`, `vnp_TmnCode` và `vnp_Amount` đúng phiên thanh toán. Mã `vnp_ResponseCode=00` và `vnp_TransactionStatus=00` mới là thành công. Kết quả thất bại giữ Chờ cọc 30%. Kết quả lặp hợp lệ trả hiện trạng, không tạo thêm jobs/reminders. Chữ ký, mã đơn hoặc số tiền không hợp lệ bị từ chối, kể cả khi trình duyệt gửi `outcome=success`.
+A browser-supplied outcome is not evidence of payment. This negative example is independently runnable; the successful signed VNPay return is exercised by the sandbox walk and R8 check in BACKEND.md.
 
-Caller in example: linh. Canonical roles: see endpoint table. outcome: required enum success|failed; path id phiên thuộc customer.
-
-Success: 200, JSON shape below; mutable scalar values use the checker's wildcard. Response types/fields: README response models.
+Caller in example: linh. `returnQuery`: required signed VNPay return query string. The server verifies the signature, merchant code, transaction reference and amount before any mutation.
 
 ```http
 POST /api/payments/pay-1/result
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
-{"outcome":"failed"}
+{"returnQuery":"outcome=success"}
 ```
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 400 Bad Request
 Content-Type: application/json
 
-{"payment":{"id":"pay-1","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"failed","redirectUrl":"/payments/pay-1","returnUrl":"/payments/result?id=pay-1"},"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Chờ cọc 30%","depositPaid":false,"balancePaid":false,"shootDone":false,"photos":[],"selectedPhotoIds":[],"finalUrl":null},"message":"Thanh toán thất bại. Bạn chưa bị ghi nhận khoản thanh toán; có thể thử lại."}
-```
-
-## POST /api/bookings/GS-1024/payments
-
-Tạo lại sau thất bại.
-
-Caller in example: linh. Canonical roles: see endpoint table. Không có body. Không có query. Path IDs: chuỗi không rỗng, tối đa 80 ký tự.
-
-Success: 201, JSON shape below; mutable scalar values use the checker's wildcard. Response types/fields: README response models.
-
-```http
-POST /api/bookings/GS-1024/payments
-Authorization: Bearer {{token:linh}}
-Content-Type: application/json
-
-{"kind":"deposit"}
-```
-
-```http
-HTTP/1.1 201 Created
-Content-Type: application/json
-
-{"payment":{"id":"pay-2","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"pending","redirectUrl":"/payments/pay-2","returnUrl":"/payments/result?id=pay-2"}}
-```
-
-## POST /api/payments/pay-2/result
-
-Recheck xung đột khi cọc thành công; 409 nếu vừa bị chiếm; chỉ sau đó giữ lịch, tạo jobs và nhắc hẹn.
-
-Caller in example: linh. Canonical roles: see endpoint table. outcome: required enum success|failed.
-
-Success: 200, JSON shape below; mutable scalar values use the checker's wildcard. Response types/fields: README response models.
-
-```http
-POST /api/payments/pay-2/result
-Authorization: Bearer {{token:linh}}
-Content-Type: application/json
-
-{"outcome":"success"}
-```
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{"payment":{"id":"pay-2","bookingId":"GS-1024","kind":"deposit","amount":540000,"status":"success","redirectUrl":"/payments/pay-2","returnUrl":"/payments/result?id=pay-2"},"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":false,"shootDone":false,"photos":[],"selectedPhotoIds":[],"finalUrl":null},"message":"Thanh toán thành công."}
+{"error":{"code":"VALIDATION_ERROR","message":"Kết quả VNPay không hợp lệ.","fields":{"returnQuery":"Chữ ký, mã giao dịch hoặc số tiền không hợp lệ."}}}
 ```
 
 ## Error answer examples
 
 The HTTP status is written in the heading, not in the JSON body. Every response body contains only the shared `error` envelope. The entries below are representative field/message values; the precise applicability and field alternatives are listed here.
 
-400: kind must be deposit/balance; outcome must be success/failed (fields.outcome: Kết quả thanh toán không hợp lệ.). 401: missing/invalid token. 403: non-customer or another customer’s booking/payment. 404: booking/payment missing (including before a payment exists). 409: already paid, closed booking, balance before shoot/selection, changed outcome on a completed payment, or deposit recheck conflict. 413: oversized mutation body. 500: error mode/unexpected failure. A simulated failed payment is a valid 200 result, not an HTTP error.
+400: kind must be deposit/balance; returnQuery must be a signed VNPay return (fields.outcome: Kết quả thanh toán không hợp lệ.). 401: missing/invalid token. 403: non-customer or another customer’s booking/payment. 404: booking/payment missing (including before a payment exists). 409: already paid, closed booking, balance before shoot/selection, changed outcome on a completed payment, or deposit recheck conflict. 413: oversized mutation body. 500: error mode/unexpected failure. A simulated failed payment is a valid 200 result, not an HTTP error.
 
 ### HTTP 400
 
@@ -209,6 +161,8 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 ```
 
 ## Changes
+
+- 2026-12-18 PA#4: Deposit examples use independently seeded GS-1022 and document the forged-result refusal; real success must come from a signed VNPay Return URL.
 
 - 2026-12-18 PA#4: `redirectUrl` is a signed VNPay sandbox URL; result confirmation uses a signed return query instead of a client-declared outcome. The old PA#3 result examples below document the mock-only flow and will be replaced by independently runnable PA#4 examples before submission.
 - 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.

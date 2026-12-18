@@ -2,7 +2,26 @@
 
 All endpoints use the response models and exact shared error shape in [README](README.md). Authenticated paths may return 401, 403 (including ownership), 404 and 500; mutation validation returns 400 with error.fields and does not change state; oversized body 413. No query parameters.
 
-## POST /api/bookings/GS-1024/payments
+## PA#4 fresh-seed setup
+
+GS-1023 has a paid deposit and finished shoot. Linh selects a seeded preview before creating the balance payment.
+
+```http
+PUT /api/bookings/GS-1023/selection
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"photoIds":["photo-seed-1"]}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"booking":{…}}
+```
+
+## POST /api/bookings/GS-1023/payments
 
 Thanh toán còn lại sau chụp và chọn ảnh.
 
@@ -11,7 +30,7 @@ Caller in example: linh. Canonical roles: see endpoint table. kind: required enu
 Success: 201, JSON shape below; mutable scalar values use the checker's wildcard. Response types/fields: README response models.
 
 ```http
-POST /api/bookings/GS-1024/payments
+POST /api/bookings/GS-1023/payments
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -22,30 +41,26 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"payment":{"id":"pay-3","bookingId":"GS-1024","kind":"balance","amount":1260000,"status":"pending","redirectUrl":"/payments/pay-3","returnUrl":"/payments/result?id=pay-3"}}
+{"payment":{"id":"pay-1","bookingId":"GS-1023","kind":"balance","amount":1260000,"status":"pending","redirectUrl":"...","returnUrl":"..."}}
 ```
 
-## POST /api/payments/pay-3/result
+## POST /api/payments/pay-1/result
 
-Kết quả thanh toán 70%.
-
-Caller in example: linh. Canonical roles: see endpoint table. outcome: required enum success|failed.
-
-Success: 200, JSON shape below; mutable scalar values use the checker's wildcard. Response types/fields: README response models.
+An unsigned balance result is refused. A successful balance result needs the VNPay sandbox signed return.
 
 ```http
-POST /api/payments/pay-3/result
+POST /api/payments/pay-1/result
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
-{"outcome":"success"}
+{"returnQuery":"outcome=success"}
 ```
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 400 Bad Request
 Content-Type: application/json
 
-{"payment":{"id":"pay-3","bookingId":"GS-1024","kind":"balance","amount":1260000,"status":"success","redirectUrl":"/payments/pay-3","returnUrl":"/payments/result?id=pay-3"},"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":true,"shootDone":true,"photos":[{"id":"photo-GS-1024-1","name":"preview.png","url":"..."}],"selectedPhotoIds":["photo-GS-1024-1"],"finalUrl":null},"message":"Thanh toán thành công."}
+{"error":{"code":"VALIDATION_ERROR","message":"Kết quả VNPay không hợp lệ.","fields":{"returnQuery":"Chữ ký, mã giao dịch hoặc số tiền không hợp lệ."}}}
 ```
 
 ## Error answer examples
@@ -141,6 +156,8 @@ Same payment endpoints and validation/error contract as 07-payments.md. These la
 ```
 
 ## Changes
+
+- 2026-12-18 PA#4: Balance examples select a seeded photo first, then create the server-calculated payment and reject an unsigned result on a fresh seed.
 
 - 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.
 

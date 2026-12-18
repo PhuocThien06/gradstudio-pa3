@@ -54,7 +54,7 @@ Always exactly error.code (string), error.message (string), error.fields (object
 
 ## Response models
 
-All object fields below are always present. `...` denotes variable scalar values in examples; arrays follow the listed item models. Nullable fields: bookingId, finalUrl, suggestion. Request fields never use wildcards. Schedule fields and IDs have the same types as request definitions. Money is integer VND. photos are data URI images, not third-party URLs. Dates are studio local time Asia/Ho_Chi_Minh.
+All object fields below are always present. `...` denotes variable scalar values in examples; arrays follow the listed item models. Nullable fields: bookingId, finalUrl, suggestion. Request fields never use wildcards. Schedule fields and IDs have the same types as request definitions. Money is integer VND. catalogue photos are data URI images; uploaded previews use authenticated relative /api/previews/:id paths. Dates are studio local time Asia/Ho_Chi_Minh.
 
 ### user
 

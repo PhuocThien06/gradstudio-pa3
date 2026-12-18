@@ -21,10 +21,10 @@ Authorization: Bearer {{token:tuan}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"jobs":[{"id":"job-GS-1023-u-tuan","bookingId":"GS-1023","staffId":"u-tuan","role":"Chụp ảnh và chỉnh sửa","status":"Hoàn thành","customerName":"Linh","schedule":{"date":"2026-10-23","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"room":"Phòng B"},{"id":"job-GS-1024-u-tuan","bookingId":"GS-1024","staffId":"u-tuan","role":"Chụp ảnh và chỉnh sửa","status":"Chưa bắt đầu","customerName":"Linh","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"room":"Phòng B"}]}
+{"jobs":[{"id":"job-GS-1023-u-tuan","bookingId":"GS-1023","staffId":"u-tuan","role":"Chụp ảnh và chỉnh sửa","status":"Hoàn thành","customerName":"Linh","schedule":{"date":"2026-10-23","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"room":"Phòng B"}]}
 ```
 
-## PATCH /api/jobs/job-GS-1024-u-tuan
+## PATCH /api/jobs/job-GS-1023-u-tuan
 
 Cập nhật việc; photographer Hoàn thành đánh dấu shootDone. 409 booking hủy.
 
@@ -33,7 +33,7 @@ Caller in example: tuan. Canonical roles: see endpoint table. status: required e
 Success: 200, JSON shape below; mutable scalar values use the checker's wildcard. Response types/fields: README response models.
 
 ```http
-PATCH /api/jobs/job-GS-1024-u-tuan
+PATCH /api/jobs/job-GS-1023-u-tuan
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
@@ -44,10 +44,10 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"job":{"id":"job-GS-1024-u-tuan","bookingId":"GS-1024","staffId":"u-tuan","role":"Chụp ảnh và chỉnh sửa","status":"Hoàn thành","customerName":"Linh","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"room":"Phòng B"}}
+{"job":{"id":"job-GS-1023-u-tuan","bookingId":"GS-1023","staffId":"u-tuan","role":"Chụp ảnh và chỉnh sửa","status":"Hoàn thành","customerName":"Linh","schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"room":"Phòng B"}}
 ```
 
-## POST /api/bookings/GS-1024/previews
+## POST /api/bookings/GS-1023/previews
 
 Upload preview bởi staff được phân công. Server giải mã data URI, kiểm tra MIME bằng magic bytes, giới hạn 5 MiB và lưu dưới tên tự tạo trong `UPLOAD_DIR`; ảnh từ chối không được lưu. `photo.url` là đường dẫn `/api/previews/:id` cần token. 409 chưa cọc/hủy.
 
@@ -56,18 +56,35 @@ Caller in example: tuan. Canonical roles: see endpoint table. name: required str
 Success: 201, JSON shape below; mutable scalar values use the checker's wildcard. Response types/fields: README response models.
 
 ```http
-POST /api/bookings/GS-1024/previews
+POST /api/bookings/GS-1023/previews
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
-{"name":"preview.png","type":"image/png","size":100,"dataUrl":"data:image/png;base64,iVBORw0KGgo="}
+{"name":"preview.png","type":"image/png","size":67,"dataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9WsPIgAAAABJRU5ErkJggg=="}
 ```
 
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":false,"shootDone":true,"photos":[{"id":"photo-GS-1024-1","name":"preview.png","url":"..."}],"selectedPhotoIds":[],"finalUrl":null}}
+{"booking":{"id":"GS-1023","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":false,"shootDone":true,"photos":[{"id":"photo-GS-1023-1","name":"preview.png","url":"..."}],"selectedPhotoIds":[],"finalUrl":null}}
+```
+
+## GET /api/previews/photo-GS-1023-33
+
+The previous upload creates this photo after the 32 seeded previews. A Bearer token is required; the response body is binary image data.
+
+```http
+GET /api/previews/photo-GS-1023-33
+Authorization: Bearer {{token:linh}}
+
+
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: image/png
+
 ```
 
 ## Error answer examples
@@ -166,6 +183,8 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 ```
 
 ## Changes
+
+- 2026-12-18 PA#4: Use seeded GS-1023 for independently runnable staff examples, a real 67-byte PNG, and a protected binary download example.
 
 - 2026-12-18 PA#4: Preview upload validates decoded bytes and stores an opaque file name; added authenticated, owner-checked `GET /api/previews/:id`. The PA#3 fixture with only a PNG signature is no longer a valid complete PNG and needs a replacement before PA#4 contract checking.
 - 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.

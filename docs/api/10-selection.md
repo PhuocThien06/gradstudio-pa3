@@ -2,7 +2,7 @@
 
 All endpoints use the response models and exact shared error shape in [README](README.md). Authenticated paths may return 401, 403 (including ownership), 404 and 500; mutation validation returns 400 with error.fields and does not change state; oversized body 413. No query parameters.
 
-## PUT /api/bookings/GS-1024/selection
+## PUT /api/bookings/GS-1023/selection
 
 Lưu ảnh chọn, tối đa photoLimit, ít nhất 1. 409 chưa chụp/chưa cọc/hủy/đã giao; ID không hợp lệ trả 400.
 
@@ -11,18 +11,18 @@ Caller in example: linh. Canonical roles: see endpoint table. photoIds: required
 Success: 200, JSON shape below; mutable scalar values use the checker's wildcard. Response types/fields: README response models.
 
 ```http
-PUT /api/bookings/GS-1024/selection
+PUT /api/bookings/GS-1023/selection
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
-{"photoIds":["photo-GS-1024-1"]}
+{"photoIds":["photo-seed-1"]}
 ```
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":false,"shootDone":true,"photos":[{"id":"photo-GS-1024-1","name":"preview.png","url":"..."}],"selectedPhotoIds":["photo-GS-1024-1"],"finalUrl":null}}
+{"booking":{"id":"GS-1023","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":false,"shootDone":true,"photos":[{"id":"photo-seed-1","name":"preview.png","url":"..."}],"selectedPhotoIds":["photo-seed-1"],"finalUrl":null}}
 ```
 
 ## Error answer examples
@@ -118,6 +118,8 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 ```
 
 ## Changes
+
+- 2026-12-18 PA#4: Selection uses the 32 previews already present on seeded GS-1023, so this file runs without the upload file.
 
 - 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.
 

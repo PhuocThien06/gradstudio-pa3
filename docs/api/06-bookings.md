@@ -2,6 +2,25 @@
 
 All endpoints use the response models and exact shared error shape in [README](README.md). Authenticated paths may return 401, 403 (including ownership), 404 and 500; mutation validation returns 400 with error.fields and does not change state; oversized body 413. No query parameters.
 
+## PA#4 fresh-seed setup
+
+The seeded c-booking proposal is pending. This file first records Linh's agreement; it does not rely on 05-proposals.md having run.
+
+```http
+PATCH /api/conversations/c-booking/proposals/p-booking
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"decision":"accepted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"conversation":{…}}
+```
+
 ## POST /api/bookings
 
 Tạo booking chỉ khi đề xuất cuối được đồng ý; liên kết hội thoại; 409 chưa đồng ý/đã tạo/xung đột.
@@ -15,14 +34,14 @@ POST /api/bookings
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
-{"conversationId":"c-linh","packageId":"premium"}
+{"conversationId":"c-booking","packageId":"premium"}
 ```
 
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Chờ cọc 30%","depositPaid":false,"balancePaid":false,"shootDone":false,"photos":[],"selectedPhotoIds":[],"finalUrl":null}}
+{"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-booking","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Chờ cọc 30%","depositPaid":false,"balancePaid":false,"shootDone":false,"photos":[],"selectedPhotoIds":[],"finalUrl":null}}
 ```
 
 ## GET /api/bookings
@@ -44,7 +63,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"bookings":[{"id":"GS-1023","customerId":"u-linh","customerName":"Linh","conversationId":null,"packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-23","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":false,"shootDone":true,"photos":[{"id":"photo-seed-1","name":"Khoảnh khắc 01","url":"..."},{"id":"photo-seed-2","name":"Khoảnh khắc 02","url":"..."},{"id":"photo-seed-3","name":"Khoảnh khắc 03","url":"..."},{"id":"photo-seed-4","name":"Khoảnh khắc 04","url":"..."},{"id":"photo-seed-5","name":"Khoảnh khắc 05","url":"..."},{"id":"photo-seed-6","name":"Khoảnh khắc 06","url":"..."},{"id":"photo-seed-7","name":"Khoảnh khắc 07","url":"..."},{"id":"photo-seed-8","name":"Khoảnh khắc 08","url":"..."},{"id":"photo-seed-9","name":"Khoảnh khắc 09","url":"..."},{"id":"photo-seed-10","name":"Khoảnh khắc 10","url":"..."},{"id":"photo-seed-11","name":"Khoảnh khắc 11","url":"..."},{"id":"photo-seed-12","name":"Khoảnh khắc 12","url":"..."},{"id":"photo-seed-13","name":"Khoảnh khắc 13","url":"..."},{"id":"photo-seed-14","name":"Khoảnh khắc 14","url":"..."},{"id":"photo-seed-15","name":"Khoảnh khắc 15","url":"..."},{"id":"photo-seed-16","name":"Khoảnh khắc 16","url":"..."},{"id":"photo-seed-17","name":"Khoảnh khắc 17","url":"..."},{"id":"photo-seed-18","name":"Khoảnh khắc 18","url":"..."},{"id":"photo-seed-19","name":"Khoảnh khắc 19","url":"..."},{"id":"photo-seed-20","name":"Khoảnh khắc 20","url":"..."},{"id":"photo-seed-21","name":"Khoảnh khắc 21","url":"..."},{"id":"photo-seed-22","name":"Khoảnh khắc 22","url":"..."},{"id":"photo-seed-23","name":"Khoảnh khắc 23","url":"..."},{"id":"photo-seed-24","name":"Khoảnh khắc 24","url":"..."},{"id":"photo-seed-25","name":"Khoảnh khắc 25","url":"..."},{"id":"photo-seed-26","name":"Khoảnh khắc 26","url":"..."},{"id":"photo-seed-27","name":"Khoảnh khắc 27","url":"..."},{"id":"photo-seed-28","name":"Khoảnh khắc 28","url":"..."},{"id":"photo-seed-29","name":"Khoảnh khắc 29","url":"..."},{"id":"photo-seed-30","name":"Khoảnh khắc 30","url":"..."},{"id":"photo-seed-31","name":"Khoảnh khắc 31","url":"..."},{"id":"photo-seed-32","name":"Khoảnh khắc 32","url":"..."}],"selectedPhotoIds":[],"finalUrl":null},{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Chờ cọc 30%","depositPaid":false,"balancePaid":false,"shootDone":false,"photos":[],"selectedPhotoIds":[],"finalUrl":null}]}
+{"bookings":[{"id":"GS-1023","customerId":"u-linh","customerName":"Linh","conversationId":null,"packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-23","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Đã đặt lịch","depositPaid":true,"balancePaid":false,"shootDone":true,"photos":[{"id":"photo-seed-1","name":"Khoảnh khắc 01","url":"..."},{"id":"photo-seed-2","name":"Khoảnh khắc 02","url":"..."},{"id":"photo-seed-3","name":"Khoảnh khắc 03","url":"..."},{"id":"photo-seed-4","name":"Khoảnh khắc 04","url":"..."},{"id":"photo-seed-5","name":"Khoảnh khắc 05","url":"..."},{"id":"photo-seed-6","name":"Khoảnh khắc 06","url":"..."},{"id":"photo-seed-7","name":"Khoảnh khắc 07","url":"..."},{"id":"photo-seed-8","name":"Khoảnh khắc 08","url":"..."},{"id":"photo-seed-9","name":"Khoảnh khắc 09","url":"..."},{"id":"photo-seed-10","name":"Khoảnh khắc 10","url":"..."},{"id":"photo-seed-11","name":"Khoảnh khắc 11","url":"..."},{"id":"photo-seed-12","name":"Khoảnh khắc 12","url":"..."},{"id":"photo-seed-13","name":"Khoảnh khắc 13","url":"..."},{"id":"photo-seed-14","name":"Khoảnh khắc 14","url":"..."},{"id":"photo-seed-15","name":"Khoảnh khắc 15","url":"..."},{"id":"photo-seed-16","name":"Khoảnh khắc 16","url":"..."},{"id":"photo-seed-17","name":"Khoảnh khắc 17","url":"..."},{"id":"photo-seed-18","name":"Khoảnh khắc 18","url":"..."},{"id":"photo-seed-19","name":"Khoảnh khắc 19","url":"..."},{"id":"photo-seed-20","name":"Khoảnh khắc 20","url":"..."},{"id":"photo-seed-21","name":"Khoảnh khắc 21","url":"..."},{"id":"photo-seed-22","name":"Khoảnh khắc 22","url":"..."},{"id":"photo-seed-23","name":"Khoảnh khắc 23","url":"..."},{"id":"photo-seed-24","name":"Khoảnh khắc 24","url":"..."},{"id":"photo-seed-25","name":"Khoảnh khắc 25","url":"..."},{"id":"photo-seed-26","name":"Khoảnh khắc 26","url":"..."},{"id":"photo-seed-27","name":"Khoảnh khắc 27","url":"..."},{"id":"photo-seed-28","name":"Khoảnh khắc 28","url":"..."},{"id":"photo-seed-29","name":"Khoảnh khắc 29","url":"..."},{"id":"photo-seed-30","name":"Khoảnh khắc 30","url":"..."},{"id":"photo-seed-31","name":"Khoảnh khắc 31","url":"..."},{"id":"photo-seed-32","name":"Khoảnh khắc 32","url":"..."}],"selectedPhotoIds":[],"finalUrl":null},{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-booking","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Chờ cọc 30%","depositPaid":false,"balancePaid":false,"shootDone":false,"photos":[],"selectedPhotoIds":[],"finalUrl":null}]}
 ```
 
 ## GET /api/bookings/GS-1024
@@ -66,7 +85,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-linh","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Chờ cọc 30%","depositPaid":false,"balancePaid":false,"shootDone":false,"photos":[],"selectedPhotoIds":[],"finalUrl":null}}
+{"booking":{"id":"GS-1024","customerId":"u-linh","customerName":"Linh","conversationId":"c-booking","packageId":"premium","packageName":"Gói Tốt nghiệp Premium","price":1800000,"deposit":540000,"remainder":1260000,"photoLimit":30,"schedule":{"date":"2026-10-24","makeupStart":"13:00","shootStart":"14:00","shootEnd":"16:00","makeupArtistId":"u-mai","photographerId":"u-tuan","roomId":"room-b"},"staff":{"makeupArtist":"Mai","photographer":"Tuấn","room":"Phòng B"},"status":"Chờ cọc 30%","depositPaid":false,"balancePaid":false,"shootDone":false,"photos":[],"selectedPhotoIds":[],"finalUrl":null}}
 ```
 
 ## Error answer examples
@@ -163,6 +182,8 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 ```
 
 ## Changes
+
+- 2026-12-18 PA#4: Added the own-customer agreement request inside this file so booking creation works on a fresh seed; the fixture conversation is separate from the G3-G6 c-linh story.
 
 - 2026-12-02: Rubric audit corrected error examples to the actual single-error envelope (HTTP status outside the JSON), resource-specific fields and applicable statuses. Endpoint behavior and ordered success examples are unchanged.
 
