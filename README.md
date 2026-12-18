@@ -7,7 +7,7 @@ This branch adds an Express API behind the PA#3 React client. The public reposit
 ## PA#4 status
 
 - Express routes implement the contract under [docs/api](docs/api/README.md) using PostgreSQL, JWT roles, protected preview files, signed VNPay Return URL verification and SMTP reminders.
-- `npm test` passes 18 HTTP tests for R1–R9, S1–S5, validation, a deposit race and a full deposit-to-delivery state path on a local database.
+- `npm test` passes 19 HTTP tests for R1–R9, S1–S5, validation, a deposit race and a full deposit-to-delivery state path on a local database.
 - The provided checker passes all 29 documented endpoints in one run. [The per-file checker](tools/check-pa4-contract.mjs) passes 14/14 files when reseeded before each.
 - The React build in `client/dist/` has been updated for VNPay and authenticated images. A focused Vite-preview browser check passed responsive home, customer sign-in/routes, role guard and 401 redirect.
 - A **live VNPay sandbox payment remains unverified** until merchant `VNP_TMN_CODE`/`VNP_HASH_SECRET` are supplied in ignored local `server/.env`. Do not treat this branch as a final Classroom submission yet.

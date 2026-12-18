@@ -158,3 +158,10 @@ The student requested a high-quality completion and a careful follow-up, and lat
 - Changed: Added `R4 second pending booking...` at 4a44125 and ran it red: a direct signed deposit on the second waiting booking returned 409 but only said “Tài nguyên vừa bị chiếm”, without naming Mai or the room. d67f8ac changed only the server error to include the actual `clashes` reasons.
 - Checked: The same test passed after the fix; the suite is now 18/18. `git diff -- server/test docs/api mock` was empty before the implementation commit.
 - Rejected: The generic reason was insufficient for the rubric's “says why” requirement. This was found by assistant-run testing; the user's two manual checks remain pending.
+
+### 10. VNPay transaction reference — 2026-12-18
+- Tool: Codex, VNPay's published sandbox PAY specification and Node 22 HTTP tests.
+- Request: Independently review the gateway URL format while merchant credentials are pending.
+- Changed: The specification says `vnp_TxnRef` is alphanumeric. Added dated contract Changes at 60aff98, then committed `R8 VNPay URL uses...` at 615d645. It ran red because the original URL used `pay-1`. 92f614e changed the gateway reference to `pay1` while keeping the contract's internal payment ID and result path unchanged.
+- Checked: 19/19 tests pass after the change, including amount/reference/return-port checks. `git diff -- server/test` showed the synthetic signed-return helper was updated to use the protocol's new reference; its signature, amount and status assertions were retained. The contract's Changes entry explains this test-input change.
+- Rejected: Sending `pay-1` as the gateway reference risked rejection by VNPay. This is an assistant-discovered specification issue, not a completed live sandbox check.
