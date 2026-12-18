@@ -2,7 +2,7 @@
 
 ## PA#4 server rules
 
-Server stack: Express, PostgreSQL 17 through `DATABASE_URL`, `pg` parameterized queries, `bcryptjs`, signed JWT, local preview storage under `UPLOAD_DIR`, VNPay sandbox and SMTP reminders. `server/.env.example` lists all variables. The PA#4 rubric and `docs/api/` govern the server. Keep payment amounts and roles on the server.
+Server stack: Express, PostgreSQL 17 through `DATABASE_URL`, `pg` parameterized queries, Node `crypto.scrypt` password hashes, signed JWT, local preview storage under `UPLOAD_DIR`, VNPay sandbox and SMTP reminders. `server/.env.example` lists all variables. The PA#4 rubric and `docs/api/` govern the server. Keep payment amounts and roles on the server.
 
 Never commit `.env`, sandbox credentials or upload files; use open `cors()`; put request data in SQL string interpolation; trust a payment result without verifying its signature and amount; accept a file by extension or declared MIME alone; edit a test or contract to make code pass; claim a check or human decision that did not happen. Commit tests red before implementation and inspect `git diff -- server/test docs/api mock` after code changes.
 

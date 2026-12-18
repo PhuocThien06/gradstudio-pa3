@@ -6,10 +6,11 @@ The user supplied the PA#4 rubric, contract-check tool and assignment screenshot
 
 ## Constraints handed to the assistant
 
-Implement the existing `docs/api/` contract with the server rules R1–R9 and flaws S1–S5 in the PA#4 rubric. Keep the PA#3 client on relative `/api` paths and make it work on the real server. PostgreSQL 17 through `DATABASE_URL`; Express, `pg`, `bcryptjs`, `jsonwebtoken`, `nodemailer` and Node built-ins. Store uploaded previews under `UPLOAD_DIR`, outside `server/src/`, after checking decoded size and magic bytes. Use VNPay sandbox with server-calculated amounts and verified signed returns at `http://localhost:4173`. JWT must have an expiry within 24 hours and no fallback secret. No dependency requiring an install script.
+Implement the existing `docs/api/` contract with the server rules R1–R9 and flaws S1–S5 in the PA#4 rubric. Keep the PA#3 client on relative `/api` paths and make it work on the real server. PostgreSQL 17 through `DATABASE_URL`; Express, `pg`, Node `crypto.scrypt`, `jsonwebtoken`, `nodemailer` and Node built-ins. Store uploaded previews under `UPLOAD_DIR`, outside `server/src/`, after checking decoded size and magic bytes. Use VNPay sandbox with server-calculated amounts and verified signed returns at `http://localhost:4173`. JWT must have an expiry within 24 hours and no fallback secret. No dependency requiring an install script.
 
 Do the work in this order: update the contract first where PA#4 changes it, with a dated `## Changes` line and its own commit; write each rule/security HTTP test, see it fail for the expected reason, commit it; implement the corresponding code and commit it separately. Never change a test, contract or seed simply to make a failing result pass. Stop and report any genuine mismatch. Inspect `git diff -- server/test docs/api mock` after each implementation step. Keep the real commit sequence; do not rebuild history or invent user checks.
 
 Done means: `npm ci --ignore-scripts` in `server/`, `npm test` on an empty local PostgreSQL database, `npm run seed` twice, `npm start` within 30 seconds, the contract checker on fresh seeds, the checks in `BACKEND.md`, G1–G11 through `client/dist/` with a real server, restart persistence, and no local or remote secrets in Git. Rebuild `client/dist/`. Document failed or unavailable checks rather than claiming they passed.
 
 The PA#3 brief remains in Git history at `main:brief.md`.
+
