@@ -91,3 +91,63 @@ The student requested a high-quality completion and a careful follow-up, and lat
 - Test-process correction: An initial Vite audit coincided with a rebuild deleting/recreating dist, causing a transient /login 404. The complete suite was rerun against a stable final build with no concurrent rebuild and passed. This is not hidden as an application fix.
 - Remaining limits: exact Classroom assessment template and product-owner posts were not supplied; no post is relied on or invented. PA2 history was imported late, transparently; rubric-process points remain the marker's decision. RUBRIC_AUDIT.md states the findings/limits, and the self-assessment remains the student's requested conservative 96, not a guaranteed lecturer grade.
 - Verification-report correction: the W3C service transiently returned HTML instead of JSON for six saved documents. The old aggregate condition could pass an unavailable result because it checked only error arrays. Tightened it to require HTTP 200 and complete results, added tools/revalidate-html.mjs, then re-posted those six exact rendered documents; all 13 are now confirmed with 0 errors/0 warnings. evidence/verification.json records revalidatedAt and w3cComplete=true. No HTML/app change was made to hide a validation failure.
+
+---
+
+## PA#4
+
+### 1. Request, rubric and brief — 2026-12-18
+- Tool: Codex in this chat; local PDF extraction and Git.
+- Request: “đây là pa4, lần này làm cho đàng hoàng”. The user additionally asked me to read the lecturer's answer in the attached screenshot. Asked for user-authored constraints; the user answered “bạn hãy chọn hướng làm tốt nhất”. This delegates implementation choices, not a claim that the user wrote them.
+- Changed: Read all 12 rubric pages and the screenshot comment. Recorded PostgreSQL, scrypt, local preview storage, signed VNPay Return URL and test-before-code requirements in brief.md and AGENTS.md at e3a4858. The lecturer's comment says a correctly checked signed Return URL suffices for R8 without QUERYDR; tampered amount/signature, duplicate result and failed result must be handled.
+- Checked: Existing PA#3 main was clean before the codex/pa4 worktree. PA#2 and PA#3 remain in Git history. No product-owner post URL was supplied.
+- Rejected: Do not attribute the technical choices or subsequent automated checks to the student.
+
+### 2. Contract, environment and first red tests — 2026-12-18
+- Tool: Codex, PowerShell, WSL Ubuntu, PostgreSQL 16, Node/npm, supplied contract checker.
+- Request: Implement PA#4 contract and server with the rubric's R1–R9/S1–S5 constraints.
+- Changed: Contract-first amendment a9d7425 specified signed VNPay return and protected preview downloads. Scaffold/schema/seed was committed at a3cac97. Tests for all nine rules and five flaws were committed at 3bdbf1b before the routes. The first run was red because the HTTP login request returned 404 on the scaffold.
+- Checked: Seed ran twice with 7 demo users and one original booking before extra contract fixtures. Used an isolated local PostgreSQL database. Inspected git diff -- server/test docs/api mock.
+- Rejected: npm ci on the Windows-mounted WSL path produced corrupt extracted dependency files (a bcryptjs source file and pg/package.json were truncated). Replaced bcryptjs with Node crypto.scrypt and installed dependencies on the WSL Linux filesystem; the repository's package lock still installs with npm ci --ignore-scripts there. This was an environment failure, not a passing server run.
+
+### 3. Routes, signed payment and preview checks — 2026-12-18
+- Tool: Codex, Express, PostgreSQL and node:test HTTP requests.
+- Request: Make the red rule/security tests pass without weakening them.
+- Changed: 2bc20a3 added PA#3 route shapes backed by PostgreSQL, JWT/roles, VNPay HMAC validation, decoded image size/type checks and protected preview files. The mid-run got 9/14 green; R4, R7, R8 and R9 failed because the old mock still expected client-declared outcomes, and S5 failed because MIME was trusted. After implementing signed returns and magic-byte checks, all 14 passed.
+- Checked: Tests sent HTTP requests, including forged amounts/results, other-role access and duplicate signed results. The domain reuses business transitions from the PA#3 mock, while persistence and authorization are server-side. Inspected git diff -- server/test docs/api mock before the implementation commit.
+- Rejected: A browser-supplied outcome=success must not mark payment paid. A file named .jpg with HTML bytes must not be stored. Both were found by my tests, not by a student manual check.
+
+### 4. SMTP and repeatable uploads — 2026-12-18
+- Tool: Codex, node:test, a local fake SMTP catcher and PostgreSQL.
+- Request: Verify R9 e-mail delivery and seed repeatability.
+- Changed: Committed the SMTP HTTP-flow test red at 570f538, then implemented npm run reminders and upload cleanup in seed at e5e4922. The command sends due messages once and updates the account reminder.
+- Checked: The first SMTP test failed because reminders.mjs did not exist. After implementation, a second failure showed my test was looking for literal Vietnamese in a quoted-printable MIME message. I changed only the test's decoding step, retaining the same assertion for “Phòng B”; git diff -- server/test exposed this exact test change before commit. A repeated suite run also exposed an EEXIST upload left from the previous run, so seed now clears generated preview files. Final run passed 15/15.
+- Rejected: The raw SMTP assertion was not a valid check of decoded e-mail text; no business rule or expected place was weakened. The earlier seed behavior was not repeatable for uploaded files.
+
+### 5. Independent contract files and end-to-end HTTP checks — 2026-12-18
+- Tool: Codex, supplied contract-check.mjs, PostgreSQL, node:test.
+- Request: Match the PA#4 marker's fresh-seed-per-file procedure.
+- Changed: 19ff12d amended contract examples before changing seed fixtures. 2a16b53 corrected the conversation-list example before c37f3bd added the c-booking/GS-1021/GS-1022 fixtures. The 06 file records customer agreement itself; 07/11 show refusal of unsigned results; 09/10/12 use independently seeded jobs/photos/delivery states. Added a repeatable per-file checker. Additional HTTP integration assertions at 93ada26 cover the full deposit-to-delivery state path, JWT variants and ownership.
+- Checked: Initial server checker revealed the PA#3 cross-file state dependency. After corrections, the provided checker passed all 29/29 endpoint examples in one run, and tools/check-pa4-contract.mjs passed 14/14 files from separate seeds. The extended HTTP suite passed 16/16, with no skips.
+- Rejected: I did not edit docs/api/ or mock merely to fit a server error; the PA#4 rubric changed the checker reset procedure, and each amended file has a dated Changes line. The mock remains unchanged.
+
+### 6. Client connection and browser check — 2026-12-18
+- Tool: Codex, Vite production build/preview, headless Chrome via Playwright core.
+- Request: Run the PA#3 front end against the real server.
+- Changed: React now sends signed VNPay Return URL parameters to the API, displays no fake success/failure selector, fetches protected previews with Bearer, and returns a 401 user to sign-in with a message. Rebuilt client/dist.
+- Checked: Vite build succeeded. In a Chrome browser with non-local requests blocked, the home page had no horizontal scroll at 360/768/1280; customer sign-in, direct conversation/gallery routes, wrong-role guard and invalid-token sign-in message worked; no JavaScript page errors were observed in those checks. A server-side deposit-to-delivery state progression with synthetic signed gateway data passed.
+- Rejected: These are assistant-run checks. A live VNPay sandbox payment and the complete browser G1–G11 walk cannot yet be claimed without merchant credentials.
+
+### 7. Path validation and remaining gate — 2026-12-18
+- Tool: Codex, node:test.
+- Request: Tighten contract validation after the browser check.
+- Changed: Added a C1 HTTP test for an overlong path ID and malformed JSON at a222ced. It ran red: the path returned 404 where the contract requires a 400 field message; code was changed after the test commit.
+- Checked: Final rerun and submission checks are recorded in BACKEND.md/SELF_ASSESSMENT_REPORT.md as they complete.
+- Rejected: No user manual findings or live gateway credentials have been invented.
+
+### 8. SQL hardening, history scan and provisional assessment — 2026-12-18
+- Tool: Codex, Git history search, PostgreSQL and node:test.
+- Request: Finish the independently checkable parts of PA#4 while VNPay sandbox credentials are unavailable.
+- Changed: b088094 replaced even the fixed-table SQL template strings with literal allowlisted SQL statements, to make the S1 source rule explicit. Updated README.md, BACKEND.md and the PA#4 self-assessment from current evidence. The user said they will do the two suggested manual browser checks later; this is a pending check, not a result.
+- Checked: `npm test` passed 17/17 on PostgreSQL after the C1 fix. The provided checker covered 29/29 endpoints in one fresh run and the per-file tool passed 14/14. A Git scan across branches found no committed `.env` or `marking.env`; the only pattern-bearing file was the placeholder `server/.env.example`. Starting with `JWT_SECRET=REPLACE_WITH_LONG_RANDOM_SECRET` stopped with a missing-secret message.
+- Rejected: The initial `data.mjs` used template strings for table names from a fixed list. Although no request data reached those strings, the rubric's S1 source rule is stricter, so they were replaced with literal SQL. No live VNPay result or user-performed check is claimed.
