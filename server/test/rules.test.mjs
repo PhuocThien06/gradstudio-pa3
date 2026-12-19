@@ -474,3 +474,22 @@ test('C1 required fields across resource writes report 400 per field', async () 
     assert.equal(JSON.stringify(response.data).includes('stack'), false);
   }
 });
+
+test('R8 pending gateway link refreshes with current merchant configuration', async () => {
+  const { booking, customer } = await createBooking();
+  const first = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit' });
+  assert.equal(first.status, 201);
+  const originalCode = config.vnpTmnCode;
+  const originalSecret = config.vnpHashSecret;
+  try {
+    config.vnpTmnCode = 'LOCAL_REISSUE_TERMINAL';
+    config.vnpHashSecret = 'test-only-merchant-secret-for-reissue';
+    const second = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit' });
+    assert.equal(second.status, 201);
+    assert.equal(second.data.payment.id, first.data.payment.id);
+    assert.equal(new URL(second.data.payment.redirectUrl).searchParams.get('vnp_TmnCode'), config.vnpTmnCode);
+  } finally {
+    config.vnpTmnCode = originalCode;
+    config.vnpHashSecret = originalSecret;
+  }
+});
