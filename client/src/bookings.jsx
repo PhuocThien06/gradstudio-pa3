@@ -698,9 +698,9 @@ export function PaymentResult() {
                 Về lịch chụp
               </Link>
               {p.status === "pending" && (
-                <a className="button secondary" href={p.redirectUrl}>
-                  Mở cổng thanh toán
-                </a>
+                <Link className="button secondary" to={"/bookings/" + p.bookingId}>
+                  Tạo giao dịch mới từ booking
+                </Link>
               )}
             </div>
           </section>
