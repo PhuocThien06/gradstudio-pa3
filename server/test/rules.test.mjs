@@ -214,6 +214,28 @@ test('R8 VNPay URL uses an alphanumeric reference and the server amount', async 
   assert.ok(url.searchParams.get('vnp_ReturnUrl').startsWith('http://localhost:4173/'));
 });
 
+test('R8 public IPN verifies the signature, updates once, and rejects a forged callback', async () => {
+  const { customer, booking } = await createBooking();
+  const made = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit' });
+  const payment = made.data.payment;
+  const forged = await send('GET', `/vnpay/ipn?${signedReturn(payment, '00', { vnp_Amount: '100' })}`);
+  assert.equal(forged.status, 200);
+  assert.equal(forged.data.RspCode, '97');
+  const before = await send('GET', `/api/bookings/${booking.id}`, customer);
+  assert.equal(before.data.booking.depositPaid, false);
+  const query = signedReturn(payment);
+  const valid = await send('GET', `/vnpay/ipn?${query}`);
+  assert.equal(valid.status, 200);
+  assert.equal(valid.data.RspCode, '00');
+  const duplicate = await send('GET', `/vnpay/ipn?${query}`);
+  assert.equal(duplicate.status, 200);
+  assert.equal(duplicate.data.RspCode, '02');
+  const after = await send('GET', `/api/bookings/${booking.id}`, customer);
+  assert.equal(after.data.booking.depositPaid, true);
+  const reminders = await send('GET', '/api/reminders', customer);
+  assert.equal(reminders.data.reminders.filter((item) => item.bookingId === booking.id).length, 1);
+});
+
 test('R9 reminder is listed for the customer and absent after cancellation', async () => {
   const { admin, customer, booking } = await createBooking();
   await deposit(booking, customer);
