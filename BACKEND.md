@@ -98,8 +98,8 @@ VNPay's [published sandbox test card](https://sandbox.vnpayment.vn/apis/docs/gio
 
 No linked product-owner post was supplied or relied upon. The attached Classroom screenshot includes a lecturer reply on R8, but no shareable post URL; the exact clarification is recorded under payments above without inventing a link.
 
-## Not done or not yet verified
+## Limits and separate verification
 
 - Both VNPay sandbox payments and a separate local `marking.env` are verified. The test used a generated preview and an illustrative HTTPS delivery URL; it does not demonstrate delivery of a real customer's final photo archive. A live IPN callback itself was not separately observed, though the signed browser Return URL was observed and confirmed as the lecturer allows.
-- Browser checks so far cover responsive home, customer sign-in/direct routes, role guard and expired token behavior. A later Chrome check opened 18 direct routes across customer, admin, staff and superadmin accounts without a Retry state, API 5xx or page exception. The full G1–G11 browser walk with real sandbox payment is still pending. Server-side HTTP tests cover the full state flow with synthetic signed results.
+- Browser checks cover responsive home, customer sign-in/direct routes, role guard and expired token behavior. A Chrome check opened 18 direct routes across customer, admin, staff and superadmin accounts without a Retry state, API 5xx or page exception. A further G1–G11 walk through `client/dist/` on a third isolated PostgreSQL database passed: catalogue, sign-in return route, request/chat, schedule clash/proposal, booking, failed and successful deposit, reminder, staff job/preview, photo selection, remaining payment, delivery/receipt, 30-photo limit, admin reschedule/cancel and superadmin accounts/settings. Its two payment callbacks were signed with a local test key; the two separate real VNPay sandbox payments and persistence after restart are described above. The student's promised manual checks have not been reported.
 - The local PostgreSQL version used for tests is 16; the marker uses 17. No version-specific SQL feature is used.
