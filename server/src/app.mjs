@@ -16,6 +16,20 @@ export function createApp() {
     res.set('X-Content-Type-Options', 'nosniff');
     next();
   });
+  app.get('/vnpay/ipn', async (req, res, next) => {
+    try {
+      const returnQuery = new URL(req.originalUrl, 'http://localhost').search.slice(1);
+      const [status, payload] = await withState((state) => createDomain(state, config).ipn(returnQuery), true);
+      res.status(status).json(payload);
+    } catch (error) {
+      if (error.status >= 500 || !error.status) console.error(error);
+      const invalid = error.code === 'VALIDATION_ERROR';
+      res.status(200).json({
+        RspCode: invalid ? '97' : '99',
+        Message: invalid ? 'Invalid checksum or payment data' : 'Transaction could not be applied',
+      });
+    }
+  });
   app.all(/^\/api(?:\/|$)/, async (req, res, next) => {
     try {
       if (['POST', 'PUT', 'PATCH'].includes(req.method) && (req.body === null || Array.isArray(req.body) || (req.body !== undefined && typeof req.body !== 'object')))

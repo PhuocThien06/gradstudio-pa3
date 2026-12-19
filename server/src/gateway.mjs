@@ -17,7 +17,7 @@ function timeStamp(date) {
 function ready(config) {
   return config.vnpTmnCode && config.vnpHashSecret && !config.vnpTmnCode.startsWith('YOUR_') && !config.vnpHashSecret.startsWith('YOUR_');
 }
-const gatewayRef = (payment) => payment.id.replace(/[^A-Za-z0-9]/g, '');
+export const gatewayRef = (payment) => payment.id.replace(/[^A-Za-z0-9]/g, '');
 export function paymentUrl(payment, config) {
   if (!ready(config)) throw Object.assign(new Error('Thiếu cấu hình VNPay sandbox.'), { status: 503, code: 'SERVICE_UNAVAILABLE', fields: {} });
   const now = new Date();

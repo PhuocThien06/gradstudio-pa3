@@ -173,3 +173,12 @@ The student requested a high-quality completion and a careful follow-up, and lat
 - Checked: After syncing the latest Git commit to the Linux test copy, `npm test` passed 19/19; the per-file checker passed 14/14 from separate seeds. Chrome opened 18 direct routes after browser sign-in as Linh, Thảo, Mai and the superadmin; none showed a Retry button, API 5xx or JavaScript page exception. The server was reseeded for the student's pending manual checks.
 - Changed: Updated only the verification notes. The ZIP named `24120139_79.zip` was rebuilt from a clean clone and audited for `.git`, `client/dist` and required reports, and for absence of `node_modules`, `.env`, `marking.env` and uploads.
 - Limit: The route smoke is an assistant-run navigation check, not the user's promised manual check or a full G1–G11 browser transaction. No real VNPay sandbox payment or merchant credentials are claimed.
+
+### 12. VNPay registration IPN field — 2026-12-19
+
+- Tool: Codex, official VNPay PAY/IPN documentation, the registration form HTML, Node 22/PostgreSQL HTTP tests, and a temporary Cloudflare Quick Tunnel.
+- Request: The user showed the merchant registration form and asked for detailed instructions for each field.
+- Finding: The form marks Website and IPN URL as required. The existing server had only the signed browser Return URL, so it could not honestly supply a public IPN endpoint. This is an assistant finding, not a user-performed payment check.
+- Changed: Added a test at 51a5db2 before code; it failed with 404 on `/vnpay/ipn`. Added a public GET callback that uses the same signature/amount/reference verification and one-time payment transition as Return URL. Vite preview proxies `/vnpay` for a temporary HTTPS tunnel. No placeholder IPN URL or GitHub repository link was submitted as the studio website.
+- Checked: The HTTP suite passed 20/20 after the change. The temporary HTTPS website returned 200, and an empty IPN callback returned `RspCode=01` for an unknown order. This is transport evidence only; a live VNPay callback still requires merchant credentials and has not been claimed.
+- Limit: Quick Tunnel URLs are temporary and may change. The user must personally provide an email and complete CAPTCHA. The two previously requested manual UI checks remain pending.

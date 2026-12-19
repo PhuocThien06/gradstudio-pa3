@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import { hashPassword, verifyPassword } from "./passwords.mjs";
-import { paymentUrl, verifyReturn } from "./gateway.mjs";
+import { gatewayRef, paymentUrl, verifyReturn } from "./gateway.mjs";
 import { decodePreview, storePreview, openPreview } from "./previews.mjs";
 
 export function createDomain(state, config) {
@@ -249,6 +249,52 @@ function assign(b) {
     });
   }
 }
+function confirmPayment(p, b, returnQuery) {
+  const outcome = verifyReturn(returnQuery, p, config);
+  check(p.status === "pending" || p.status === outcome, "Phiên thanh toán đã có kết quả khác.");
+  if (p.status === "pending") {
+    check(b.status === "Chờ cọc 30%" || b.status === "Đã đặt lịch", "Booking đã hủy hoặc hoàn thành.");
+    if (outcome === "success") {
+      if (p.kind === "deposit") {
+        check(!b.depositPaid, "Cọc đã trả ở phiên khác.");
+        const s = scheduleBody(b.schedule);
+        const taken = clashes(s, b.id);
+        check(!taken.length, `Tài nguyên vừa bị chiếm: ${taken.join(" ")} Vui lòng liên hệ studio đổi lịch.`);
+        b.depositPaid = true;
+        b.status = "Đã đặt lịch";
+        assign(b);
+        remind(b);
+      } else {
+        check(b.depositPaid && b.shootDone && b.selectedPhotoIds.length > 0 && !b.balancePaid, "Booking chưa đủ điều kiện trả phần còn lại.");
+        b.balancePaid = true;
+      }
+    }
+    p.status = outcome;
+  }
+  return {
+    payment: p,
+    booking: b,
+    message: p.status === "success"
+      ? "Thanh toán thành công."
+      : "Thanh toán thất bại. Bạn chưa bị ghi nhận khoản thanh toán; có thể thử lại.",
+  };
+}
+
+function ipn(returnQuery) {
+  if (typeof returnQuery !== "string" || returnQuery.length > 8192)
+    return [200, { RspCode: "97", Message: "Invalid checksum" }];
+  const params = new URLSearchParams(returnQuery);
+  const p = state.payments.find((payment) => gatewayRef(payment) === params.get('vnp_TxnRef'));
+  if (!p) return [200, { RspCode: "01", Message: "Order not found" }];
+  const b = state.bookings.find((booking) => booking.id === p.bookingId);
+  if (!b) return [200, { RspCode: "01", Message: "Order not found" }];
+  const previous = p.status;
+  confirmPayment(p, b, returnQuery);
+  return previous === "pending"
+    ? [200, { RspCode: "00", Message: "Confirm success" }]
+    : [200, { RspCode: "02", Message: "Order already confirmed" }];
+}
+
 async function route(req) {
   const path = new URL(req.url, "http://localhost").pathname;
   const method = req.method;
@@ -624,53 +670,7 @@ async function route(req) {
     const b = getBooking(u, p.bookingId);
     if (parts.length === 3 && method === "GET") return [200, { payment: p }];
     if (parts[3] === "result" && method === "POST") {
-      const outcome = verifyReturn(body.returnQuery, p, config);
-      check(
-        p.status === "pending" || p.status === outcome,
-        "Phiên thanh toán đã có kết quả khác.",
-      );
-      if (p.status === "pending") {
-        check(
-          b.status === "Chờ cọc 30%" || b.status === "Đã đặt lịch",
-          "Booking đã hủy hoặc hoàn thành.",
-        );
-        if (outcome === "success") {
-          if (p.kind === "deposit") {
-            check(!b.depositPaid, "Cọc đã trả ở phiên khác.");
-            const s = scheduleBody(b.schedule);
-            const taken = clashes(s, b.id);
-            check(
-              !taken.length,
-              `Tài nguyên vừa bị chiếm: ${taken.join(" ")} Vui lòng liên hệ studio đổi lịch.`,
-            );
-            b.depositPaid = true;
-            b.status = "Đã đặt lịch";
-            assign(b);
-            remind(b);
-          } else {
-            check(
-              b.depositPaid &&
-                b.shootDone &&
-                b.selectedPhotoIds.length > 0 &&
-                !b.balancePaid,
-              "Booking chưa đủ điều kiện trả phần còn lại.",
-            );
-            b.balancePaid = true;
-          }
-        }
-        p.status = outcome;
-      }
-      return [
-        200,
-        {
-          payment: p,
-          booking: b,
-          message:
-            p.status === "success"
-              ? "Thanh toán thành công."
-              : "Thanh toán thất bại. Bạn chưa bị ghi nhận khoản thanh toán; có thể thử lại.",
-        },
-      ];
+      return [200, confirmPayment(p, b, body.returnQuery)];
     }
   }
   if (path === "/api/reminders" && method === "GET") {
@@ -773,5 +773,5 @@ async function route(req) {
 }
 
 
-return { route };
+return { route, ipn };
 }
