@@ -6,7 +6,7 @@ All endpoints use the response models and exact shared error shape in [README](R
 
 Tạo phiên VNPay sandbox. Không đổi trạng thái trước kết quả đã xác minh. Số tiền do server tính từ booking. `redirectUrl` là URL VNPay đã ký; `returnUrl` là `http://localhost:4173/payments/result?id=<payment id>`. 409 đã trả/hủy; balance cần shootDone và ít nhất một ảnh chọn.
 
-Caller in example: linh. Canonical roles: see endpoint table. kind: required enum deposit|balance; path id booking. Chỉ customer sở hữu.
+Caller in example: linh. Canonical roles: see endpoint table. `kind`: required enum deposit|balance. `retry`: optional boolean. When omitted or false, an existing pending attempt is returned unchanged; when true, that attempt is abandoned as failed and a fresh payment with a new internal ID and unique VNPay transaction reference is created. Neither action changes the booking's paid status. Path id booking. Chỉ customer sở hữu.
 
 Success: 201, JSON shape below; mutable scalar values use the checker's wildcard. Response types/fields: README response models.
 
@@ -72,7 +72,7 @@ Content-Type: application/json
 
 The HTTP status is written in the heading, not in the JSON body. Every response body contains only the shared `error` envelope. The entries below are representative field/message values; the precise applicability and field alternatives are listed here.
 
-400: kind must be deposit/balance; returnQuery must be a signed VNPay return (fields.outcome: Kết quả thanh toán không hợp lệ.). 401: missing/invalid token. 403: non-customer or another customer’s booking/payment. 404: booking/payment missing (including before a payment exists). 409: already paid, closed booking, balance before shoot/selection, changed outcome on a completed payment, or deposit recheck conflict. 413: oversized mutation body. 500: error mode/unexpected failure. A simulated failed payment is a valid 200 result, not an HTTP error.
+400: kind must be deposit/balance; retry, if supplied, must be boolean; returnQuery must be a signed VNPay return (fields.returnQuery: Chữ ký, mã giao dịch hoặc số tiền không hợp lệ.). 401: missing/invalid token. 403: non-customer or another customer’s booking/payment. 404: booking/payment missing (including before a payment exists). 409: already paid, closed booking, balance before shoot/selection, changed outcome on a completed payment, or deposit recheck conflict. 413: oversized mutation body. 500: error mode/unexpected failure. A simulated failed payment is a valid 200 result, not an HTTP error.
 
 ### HTTP 400
 
@@ -161,6 +161,8 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 ```
 
 ## Changes
+
+- 2026-12-19 PA#4: Each new payment attempt uses a fresh alphanumeric VNPay `vnp_TxnRef` stored in its signed redirect URL, independent of the sequential internal `pay-N` ID. This prevents reference collisions across reseeded or separate local databases using the same merchant on one day. `POST /api/bookings/:id/payments` accepts optional boolean `retry`; true abandons an existing pending attempt and returns a new attempt/reference without marking the booking paid. Without retry the endpoint returns the existing pending attempt unchanged. The public payment JSON fields and signed Return URL result path remain the same. This change follows the student's observed duplicate/expired VNPay payment page.
 
 - 2026-12-18 PA#4: VNPay `vnp_TxnRef` is alphanumeric as required by its sandbox API; it is deterministically derived from the internal `pay-N` payment ID (for example `pay-1` → `pay1`). The API payment ID and result path are unchanged. Signed returns must match this gateway reference.
 - 2026-12-18 PA#4: Deposit examples use independently seeded GS-1022 and document the forged-result refusal; real success must come from a signed VNPay Return URL.
