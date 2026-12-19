@@ -55,7 +55,7 @@ async function createBooking() {
 function signedReturn(payment, code = '00', override = {}) {
   const params = new URLSearchParams({
     vnp_Amount: String(payment.amount * 100), vnp_TmnCode: config.vnpTmnCode,
-    vnp_TxnRef: payment.id.replace(/[^A-Za-z0-9]/g, ''), vnp_ResponseCode: code, vnp_TransactionStatus: code,
+    vnp_TxnRef: new URL(payment.redirectUrl).searchParams.get('vnp_TxnRef'), vnp_ResponseCode: code, vnp_TransactionStatus: code,
     vnp_TransactionNo: '987654321', vnp_PayDate: '20261023150000', ...override,
   });
   const entries = [...params].sort(([a], [b]) => a.localeCompare(b));
@@ -475,7 +475,7 @@ test('C1 required fields across resource writes report 400 per field', async () 
   }
 });
 
-test('R8 pending gateway link refreshes with current merchant configuration', async () => {
+test('R8 explicit retry uses current merchant configuration with a new attempt', async () => {
   const { booking, customer } = await createBooking();
   const first = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit' });
   assert.equal(first.status, 201);
@@ -484,12 +484,47 @@ test('R8 pending gateway link refreshes with current merchant configuration', as
   try {
     config.vnpTmnCode = 'LOCAL_REISSUE_TERMINAL';
     config.vnpHashSecret = 'test-only-merchant-secret-for-reissue';
-    const second = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit' });
+    const second = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit', retry: true });
     assert.equal(second.status, 201);
-    assert.equal(second.data.payment.id, first.data.payment.id);
+    assert.notEqual(second.data.payment.id, first.data.payment.id);
     assert.equal(new URL(second.data.payment.redirectUrl).searchParams.get('vnp_TmnCode'), config.vnpTmnCode);
   } finally {
     config.vnpTmnCode = originalCode;
     config.vnpHashSecret = originalSecret;
   }
+});
+
+test('R8 retry creates a new reference and cannot apply an abandoned attempt', async () => {
+  const { booking, customer } = await createBooking();
+  const path = `/api/bookings/${booking.id}/payments`;
+  const first = await send('POST', path, customer, { kind: 'deposit' });
+  assert.equal(first.status, 201);
+  const oldPayment = first.data.payment;
+  const same = await send('POST', path, customer, { kind: 'deposit' });
+  assert.equal(same.data.payment.id, oldPayment.id);
+  const wrongType = await send('POST', path, customer, { kind: 'deposit', retry: 'yes' });
+  assert.equal(wrongType.status, 400);
+  assert.equal(typeof wrongType.data.error.fields.retry, 'string');
+  const retried = await send('POST', path, customer, { kind: 'deposit', retry: true });
+  assert.equal(retried.status, 201);
+  const newPayment = retried.data.payment;
+  assert.notEqual(newPayment.id, oldPayment.id);
+  assert.notEqual(new URL(newPayment.redirectUrl).searchParams.get('vnp_TxnRef'), new URL(oldPayment.redirectUrl).searchParams.get('vnp_TxnRef'));
+  assert.equal((await send('GET', `/api/payments/${oldPayment.id}`, customer)).data.payment.status, 'failed');
+  assert.equal((await send('GET', `/api/bookings/${booking.id}`, customer)).data.booking.depositPaid, false);
+  assert.equal((await send('POST', `/api/payments/${oldPayment.id}/result`, customer, { returnQuery: signedReturn(oldPayment) })).status, 409);
+  const result = await send('POST', `/api/payments/${newPayment.id}/result`, customer, { returnQuery: signedReturn(newPayment) });
+  assert.equal(result.status, 200);
+  assert.equal(result.data.booking.depositPaid, true);
+});
+
+test('R8 gateway reference stays unique after reseeding the same merchant database', async () => {
+  let { booking, customer } = await createBooking();
+  const first = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit' });
+  const oldRef = new URL(first.data.payment.redirectUrl).searchParams.get('vnp_TxnRef');
+  await seed();
+  ({ booking, customer } = await createBooking());
+  const second = await send('POST', `/api/bookings/${booking.id}/payments`, customer, { kind: 'deposit' });
+  assert.equal(second.data.payment.id, first.data.payment.id);
+  assert.notEqual(new URL(second.data.payment.redirectUrl).searchParams.get('vnp_TxnRef'), oldRef);
 });
