@@ -561,11 +561,14 @@ async function route(req) {
     }
     if (parts[3] === "payments" && method === "POST") {
       allow(u, "customer");
-      invalid(
-        ["deposit", "balance"].includes(body.kind)
+      invalid({
+        ...(["deposit", "balance"].includes(body.kind)
           ? {}
-          : { kind: "Chọn khoản thanh toán." },
-      );
+          : { kind: "Chọn khoản thanh toán." }),
+        ...(body.retry === undefined || typeof body.retry === "boolean"
+          ? {}
+          : { retry: "Chọn có hoặc không thử lại giao dịch." }),
+      });
       check(!["Đã hủy", "Hoàn thành"].includes(b.status));
       check(
         body.kind === "deposit"
@@ -584,10 +587,8 @@ async function route(req) {
           p.kind === body.kind &&
           p.status === "pending",
       );
-      if (existing) {
-        Object.assign(existing, paymentUrl(existing, config));
-        return [201, { payment: existing }];
-      }
+      if (existing && !body.retry) return [201, { payment: existing }];
+      if (existing) existing.status = "failed";
       const id = "pay-" + ++paymentCounter;
       const p = {
         id,

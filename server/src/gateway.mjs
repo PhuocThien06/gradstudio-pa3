@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 function canonical(params) {
   return new URLSearchParams([...params.entries()].filter(([key]) => key !== 'vnp_SecureHash' && key !== 'vnp_SecureHashType').sort(([a], [b]) => a.localeCompare(b))).toString();
@@ -17,7 +17,7 @@ function timeStamp(date) {
 function ready(config) {
   return config.vnpTmnCode && config.vnpHashSecret && !config.vnpTmnCode.startsWith('YOUR_') && !config.vnpHashSecret.startsWith('YOUR_');
 }
-export const gatewayRef = (payment) => payment.id.replace(/[^A-Za-z0-9]/g, '');
+export const gatewayRef = (payment) => new URL(payment.redirectUrl).searchParams.get('vnp_TxnRef');
 export function paymentUrl(payment, config) {
   if (!ready(config)) throw Object.assign(new Error('Thiếu cấu hình VNPay sandbox.'), { status: 503, code: 'SERVICE_UNAVAILABLE', fields: {} });
   const now = new Date();
@@ -25,7 +25,7 @@ export function paymentUrl(payment, config) {
   const params = new URLSearchParams({
     vnp_Version: '2.1.0', vnp_Command: 'pay', vnp_TmnCode: config.vnpTmnCode,
     vnp_Amount: String(payment.amount * 100), vnp_CurrCode: 'VND',
-    vnp_TxnRef: gatewayRef(payment), vnp_OrderInfo: `GradStudio ${payment.bookingId} ${payment.kind}`,
+    vnp_TxnRef: `GS${randomBytes(12).toString('hex')}`, vnp_OrderInfo: `GradStudio ${payment.bookingId} ${payment.kind}`,
     vnp_OrderType: 'other', vnp_Locale: 'vn', vnp_IpAddr: '127.0.0.1',
     vnp_CreateDate: timeStamp(now), vnp_ExpireDate: timeStamp(new Date(now.getTime() + 15 * 60_000)),
     vnp_ReturnUrl: returnUrl,

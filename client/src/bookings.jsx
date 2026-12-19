@@ -182,7 +182,7 @@ function PaymentButton({ b, kind }) {
         const res = await request(`/api/bookings/${b.id}/payments`, {
           token,
           method: "POST",
-          body: v,
+          body: { ...v, retry: true },
         });
         window.location.assign(res.payment.redirectUrl);
       }}
@@ -639,7 +639,7 @@ export function Gateway() {
                   ? "Thanh toán thành công"
                   : "Thanh toán thất bại"}
             </Badge>
-            {p.status === "pending" ? <a className="button" href={p.redirectUrl}>Mở VNPay sandbox</a> : <Link className="button" to={'/payments/result?id=' + p.id}>Xem kết quả thanh toán</Link>}
+            {p.status === "pending" ? <Link className="button" to={'/bookings/' + p.bookingId}>Tạo giao dịch mới từ booking</Link> : <Link className="button" to={'/payments/result?id=' + p.id}>Xem kết quả thanh toán</Link>}
             <Link className="back-link" to={"/bookings/" + p.bookingId}>
               Về booking
             </Link>
@@ -647,8 +647,8 @@ export function Gateway() {
         )}
       </Data>
       <p className="hint">
-        Nếu chưa tạo phiên, hãy vào booking và chọn thanh toán trước. Phiên
-        được lưu lại trên server sau khi khởi động lại.
+        Nếu lần thanh toán trước bị lỗi hoặc hết hạn, hãy trở lại booking và
+        bấm thanh toán để tạo mã giao dịch mới. Đóng tab VNPay cũ trước khi thử lại.
       </p>
     </Page>
   );
