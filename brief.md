@@ -18,3 +18,5 @@ The PA#3 brief remains in Git history at `main:brief.md`.
 
 After seeing the provisional PA#4 score, the user said: “pa3 làm điểm kì cục thì phải cải thiện việc pa4 hông phải tự chấm thấp xuống” and “làm tương tự pa2 đừng để giống pa3”. The user also supplied the actual PA#2 result: self-assessed 96, marked 95. This is a request to improve and verify the PA#4 work before changing the self-assessment, rather than reducing the claimed mark out of fear of another gap. It arrived after the initial server implementation and is recorded here at its actual time; it is not an initial stack or design constraint.
 
+The user then said “87 vẫn chưa làm hài lòng t” and requested a fuller rubric audit. They personally sent a screenshot of the expected 09:00/Mai conflict and a later screenshot of VNPay error 72 after trying to pay from Linh's gallery. Finally, they asked to replace the website's generic-looking typography and decorative interface with a more natural style. These are later review requests and observed browser evidence, not original instructions retroactively attributed to them.
+
