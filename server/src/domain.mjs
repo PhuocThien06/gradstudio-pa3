@@ -584,7 +584,10 @@ async function route(req) {
           p.kind === body.kind &&
           p.status === "pending",
       );
-      if (existing) return [201, { payment: existing }];
+      if (existing) {
+        Object.assign(existing, paymentUrl(existing, config));
+        return [201, { payment: existing }];
+      }
       const id = "pay-" + ++paymentCounter;
       const p = {
         id,
