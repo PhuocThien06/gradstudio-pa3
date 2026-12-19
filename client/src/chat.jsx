@@ -507,7 +507,7 @@ export function AvailabilityTool({
         validate={(v) => validateSchedule(v, resources)}
         submitLabel="Kiểm tra xung đột"
         disabledReason={disabledReason}
-        successMessage="Đã kiểm tra tài nguyên."
+        successMessage=""
         onSubmit={async (v) => {
           setChecked(null);
           const res = await request("/api/availability/check", {
