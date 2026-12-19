@@ -195,6 +195,22 @@ test('R6 full server flow advances only after shoot, preview, selection, balance
   assert.equal(reread.data.booking.status, 'Hoàn thành');
 });
 
+test('R6 paid shoot cannot regress when photographer updates the job', async () => {
+  const customer = await login('linh');
+  const staff = await login('tuan');
+  const booking = (await send('GET', '/api/bookings/GS-1023', customer)).data.booking;
+  assert.equal((await send('PUT', '/api/bookings/GS-1023/selection', customer, { photoIds: [booking.photos[0].id] })).status, 200);
+  const payment = (await send('POST', '/api/bookings/GS-1023/payments', customer, { kind: 'balance' })).data.payment;
+  assert.equal((await send('POST', `/api/payments/${payment.id}/result`, customer, { returnQuery: signedReturn(payment) })).status, 200);
+  const changed = await send('PATCH', '/api/jobs/job-GS-1023-u-tuan', staff, { status: 'Đang thực hiện' });
+  assert.equal(changed.status, 409);
+  const after = (await send('GET', '/api/bookings/GS-1023', customer)).data.booking;
+  assert.equal(after.shootDone, true);
+  assert.equal(after.balancePaid, true);
+  const jobs = (await send('GET', '/api/jobs', staff)).data.jobs;
+  assert.equal(jobs.find((job) => job.id === 'job-GS-1023-u-tuan').status, 'Hoàn thành');
+});
+
 test('R7 reschedule rechecks clash and cancellation frees resources', async () => {
   const { admin, booking } = await createBooking();
   await deposit(booking, await login('linh'));
