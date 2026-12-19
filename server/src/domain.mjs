@@ -710,6 +710,8 @@ async function route(req) {
     );
     const b = find(state.bookings, j.bookingId);
     check(b.status === "Đã đặt lịch");
+    if (j.staffId === b.schedule.photographerId)
+      check(!b.balancePaid || body.status === "Hoàn thành", "Buổi chụp đã được thanh toán đủ; không thể chuyển công việc về chưa hoàn thành.");
     j.status = body.status;
     if (j.staffId === b.schedule.photographerId)
       b.shootDone = j.status === "Hoàn thành";
