@@ -14,3 +14,7 @@ Done means: `npm ci --ignore-scripts` in `server/`, `npm test` on an empty local
 
 The PA#3 brief remains in Git history at `main:brief.md`.
 
+## Later user review — 2026-12-19
+
+After seeing the provisional PA#4 score, the user said: “pa3 làm điểm kì cục thì phải cải thiện việc pa4 hông phải tự chấm thấp xuống” and “làm tương tự pa2 đừng để giống pa3”. The user also supplied the actual PA#2 result: self-assessed 96, marked 95. This is a request to improve and verify the PA#4 work before changing the self-assessment, rather than reducing the claimed mark out of fear of another gap. It arrived after the initial server implementation and is recorded here at its actual time; it is not an initial stack or design constraint.
+

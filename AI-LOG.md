@@ -200,3 +200,9 @@ The student requested a high-quality completion and a careful follow-up, and lat
 - Changed: Updated the direct dependencies to Express 4.22.3 and Nodemailer 10.6.8 with a fresh lockfile; no application route change was required. The test database was owned by the local PostgreSQL role.
 - Checked: The clean install then passed 20/20 HTTP tests, 14/14 contract files from separate seeds and 36/36 checker examples in one run across 29 endpoint patterns. A clean Vite build matched committed `client/dist` byte-for-byte. `npm audit --audit-level=moderate` found 0 vulnerabilities. The live booking remained in the separate database.
 - Limit: Local PostgreSQL is 16 while the marker uses 17. The student's two promised manual browser checks remain pending.
+
+### 15. User score correction and browser audit request — 2026-12-19
+
+- Request: The user supplied the PA#2 lecturer result (96 self-assessed, 95 marked), then said “pa3 làm điểm kì cục thì phải cải thiện việc pa4 hông phải tự chấm thấp xuống” and “làm tương tự pa2 đừng để giống pa3”.
+- Decision: Reassess PA#4 from observed rubric evidence after a real-server G1–G11 browser audit. Do not lower the claim merely to avoid an adjustment, and do not invent historical user constraints or checks to raise it. The browser audit runs against a third isolated database so the student's pending manual-check environment and the live VNPay booking remain intact.
+- Status: The user has not yet reported the 09:00/Mai or over-30-photo observations. This entry records their instruction, not a finding from those checks.
