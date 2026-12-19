@@ -143,6 +143,20 @@ test('R5 only owner chooses from booking previews within the package limit', asy
   assert.equal(selected.status, 200);
 });
 
+test('R5 paid photo selection cannot be changed after the balance succeeds', async () => {
+  const customer = await login('linh');
+  const before = await send('GET', '/api/bookings/GS-1021', customer);
+  assert.equal(before.status, 200);
+  assert.equal(before.data.booking.balancePaid, true);
+  const original = before.data.booking.selectedPhotoIds;
+  const different = before.data.booking.photos.find((photo) => !original.includes(photo.id));
+  assert.ok(different);
+  const changed = await send('PUT', '/api/bookings/GS-1021/selection', customer, { photoIds: [different.id] });
+  assert.equal(changed.status, 409);
+  const after = await send('GET', '/api/bookings/GS-1021', customer);
+  assert.deepEqual(after.data.booking.selectedPhotoIds, original);
+});
+
 test('R6 remaining payment and receipt require earlier steps', async () => {
   const customer = await login('linh');
   const early = await send('POST', '/api/bookings/GS-1023/payments', customer, { kind: 'balance' });
