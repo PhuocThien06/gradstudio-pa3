@@ -4,7 +4,7 @@ All endpoints use the response models and exact shared error shape in [README](R
 
 ## PUT /api/bookings/GS-1023/selection
 
-Lưu ảnh chọn, tối đa photoLimit, ít nhất 1. 409 chưa chụp/chưa cọc/hủy/đã giao; ID không hợp lệ trả 400.
+Lưu ảnh chọn, tối đa photoLimit, ít nhất 1. 409 chưa chụp/chưa cọc/hủy/đã giao hoặc đã thanh toán 70%; ID không hợp lệ trả 400.
 
 Caller in example: linh. Canonical roles: see endpoint table. photoIds: required string[], unique, 1..booking.photoLimit, ID phải có trong booking.photos.
 
@@ -29,7 +29,7 @@ Content-Type: application/json
 
 The HTTP status is written in the heading, not in the JSON body. Every response body contains only the shared `error` envelope. The entries below are representative field/message values; the precise applicability and field alternatives are listed here.
 
-400: photoIds must be a unique nonempty array of existing photo IDs, no more than booking.photoLimit (message interpolates the limit). 401: missing/invalid token. 403: non-customer or non-owner. 404: booking missing. 409: shoot/deposit incomplete or booking not active. 413: oversized body. 500: error mode/unexpected failure.
+400: photoIds must be a unique nonempty array of existing photo IDs, no more than booking.photoLimit (message interpolates the limit). 401: missing/invalid token. 403: non-customer or non-owner. 404: booking missing. 409: shoot/deposit incomplete, booking not active, or balance already paid. 413: oversized body. 500: error mode/unexpected failure.
 
 ### HTTP 400
 
@@ -118,6 +118,8 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 ```
 
 ## Changes
+
+- 2026-12-19 PA#4 follow-up: Once the 70% balance is confirmed, the selected photo IDs become final. A later `PUT /api/bookings/:id/selection` returns 409 and does not change the paid order. The gallery must show the final selection read-only. This closes an observed server/UI gap found during the student's request to improve the real commit history.
 
 - 2026-12-18 PA#4: Selection uses the 32 previews already present on seeded GS-1023, so this file runs without the upload file.
 
