@@ -618,7 +618,7 @@ async function route(req) {
     }
     if (parts[3] === "selection" && method === "PUT") {
       allow(u, "customer");
-      check(b.depositPaid && b.shootDone && b.status === "Đã đặt lịch");
+      check(b.depositPaid && b.shootDone && !b.balancePaid && b.status === "Đã đặt lịch", "Chỉ được đổi ảnh trước khi thanh toán 70%. Đơn đã thanh toán giữ nguyên ảnh đã chọn.");
       invalid(
         Array.isArray(body.photoIds) &&
           body.photoIds.length >= 1 &&

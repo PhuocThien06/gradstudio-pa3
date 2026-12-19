@@ -505,6 +505,8 @@ export function Gallery() {
                 disabledReason={
                   admin
                     ? "Chỉ khách hàng sở hữu booking được chọn ảnh."
+                    : b.balancePaid
+                      ? "Đã thanh toán đủ; danh sách ảnh đã chọn không thể thay đổi."
                     : b.status !== "Đã đặt lịch" || !b.shootDone
                       ? "Chỉ chọn ảnh sau khi buổi chụp hoàn tất."
                       : null
@@ -559,6 +561,7 @@ export function Gallery() {
                               disabled={
                                 f.pending ||
                                 admin ||
+                                b.balancePaid ||
                                 b.status !== "Đã đặt lịch" ||
                                 !b.shootDone ||
                                 (!f.values.photoIds.includes(p.id) &&
