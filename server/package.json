@@ -10,9 +10,9 @@
     "reminders": "node src/reminders.mjs"
   },
   "dependencies": {
-    "express": "4.21.2",
+    "express": "4.22.3",
     "jsonwebtoken": "9.0.2",
-    "nodemailer": "6.10.1",
+    "nodemailer": "10.6.8",
     "pg": "8.16.3"
   }
 }

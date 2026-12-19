@@ -182,3 +182,21 @@ The student requested a high-quality completion and a careful follow-up, and lat
 - Changed: Added a test at 51a5db2 before code; it failed with 404 on `/vnpay/ipn`. Added a public GET callback that uses the same signature/amount/reference verification and one-time payment transition as Return URL. Vite preview proxies `/vnpay` for a temporary HTTPS tunnel. No placeholder IPN URL or GitHub repository link was submitted as the studio website.
 - Checked: The HTTP suite passed 20/20 after the change. The temporary HTTPS website returned 200, and an empty IPN callback returned `RspCode=01` for an unknown order. This is transport evidence only; a live VNPay callback still requires merchant credentials and has not been claimed.
 - Limit: Quick Tunnel URLs are temporary and may change. The user must personally provide an email and complete CAPTCHA. The two previously requested manual UI checks remain pending.
+
+### 13. Real sandbox deposit and balance — 2026-12-19
+
+- Tool: Codex, the user's locally supplied merchant credentials, VNPay sandbox browser, Express API, PostgreSQL and the live signed Return URL. The credential values and signed URLs are deliberately absent from Git and this log.
+- Request: After registering the sandbox merchant, the user supplied a two-line local credential file and authorized a second sandbox transaction to check the remaining 70%.
+- Finding: The previously linked `server/.env` still had the local test terminal; the user had saved the genuine credentials in a different file. The assistant caught this by inspecting only field presence/format and the old file timestamp, before sending a payment request. The actual file was supplied by the user; no user-discovered code defect is claimed.
+- Changed: Copied the merchant code and secret into ignored local `server/.env`, prepared a separate local `marking.env`, and started the server with those values. No secret was printed or committed.
+- Checked: The user personally accepted VNPay's terms, entered the published test OTP and showed the successful GradStudio Return screens for 540.000đ deposit and 1.260.000đ balance. The assistant then checked both payment records as `success`, booking GS-1024 with deposit/balance paid, one reminder, assigned jobs, a selected preview, and completion after a demo HTTPS delivery link. Replaying each real signed query returned the existing success without another reminder; changing the signed amount returned 400; an IPN replay returned `RspCode=02`. After restarting Express without seeding, the completed booking and both payments persisted.
+- Limit: The intermediate shoot/preview/selection/delivery steps were advanced by assistant API calls, not a complete G1–G11 browser walk. The demo delivery URL is illustrative, not a real customer's photo archive. The user has not yet reported the two promised manual error checks; no such finding is invented.
+
+### 14. Clean install and dependency audit — 2026-12-19
+
+- Tool: Codex, separate PostgreSQL database, Node 22/npm, supplied checker, Vite and npm audit.
+- Request: Run the final reproducibility checks without deleting the live sandbox booking.
+- Finding: A clean install of the earlier lockfile reported 5 dependency advisories (Express tree and Nodemailer). The isolated database's first test run also failed authentication because its new URL lacked the local PostgreSQL password; the assistant corrected only that isolated test configuration, without exposing the password or touching the live database.
+- Changed: Updated the direct dependencies to Express 4.22.3 and Nodemailer 10.6.8 with a fresh lockfile; no application route change was required. The test database was owned by the local PostgreSQL role.
+- Checked: The clean install then passed 20/20 HTTP tests, 14/14 contract files from separate seeds and 36/36 checker examples in one run across 29 endpoint patterns. A clean Vite build matched committed `client/dist` byte-for-byte. `npm audit --audit-level=moderate` found 0 vulnerabilities. The live booking remained in the separate database.
+- Limit: Local PostgreSQL is 16 while the marker uses 17. The student's two promised manual browser checks remain pending.
