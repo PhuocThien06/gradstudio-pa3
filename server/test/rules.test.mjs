@@ -441,3 +441,36 @@ test('C1 optional ignoreBookingId rejects a wrong type with its field name', asy
   assert.equal(response.status, 400);
   assert.equal(typeof response.data.error.fields.ignoreBookingId, 'string');
 });
+
+test('C1 required fields across resource writes report 400 per field', async () => {
+  const token = {
+    linh: await login('linh'),
+    thao: await login('thao'),
+    tuan: await login('tuan'),
+    superadmin: await login('superadmin'),
+  };
+  const cases = [
+    ['POST', '/api/auth/login', null, { password: 'linh-demo' }, 'email'],
+    ['POST', '/api/conversations', 'linh', { shootType: 'Tốt nghiệp', preferredDate: '2026-10-24', preferredTime: '13:00', extras: [] }, 'message'],
+    ['POST', '/api/conversations/c-linh/messages', 'thao', {}, 'text'],
+    ['POST', '/api/availability/check', 'thao', { ...schedule, roomId: undefined }, 'roomId'],
+    ['POST', '/api/conversations/c-linh/proposals', 'thao', { ...schedule, date: undefined }, 'date'],
+    ['PATCH', '/api/conversations/c-booking/proposals/p-booking', 'linh', {}, 'decision'],
+    ['POST', '/api/bookings', 'thao', { conversationId: 'c-linh' }, 'packageId'],
+    ['POST', '/api/bookings/GS-1022/payments', 'linh', {}, 'kind'],
+    ['PATCH', '/api/jobs/job-GS-1023-u-tuan', 'tuan', {}, 'status'],
+    ['POST', '/api/bookings/GS-1023/previews', 'tuan', { name: 'photo.png' }, 'type'],
+    ['PUT', '/api/bookings/GS-1023/selection', 'linh', {}, 'photoIds'],
+    ['PATCH', '/api/bookings/GS-1023', 'thao', {}, 'action'],
+    ['PUT', '/api/bookings/GS-1021/delivery', 'thao', {}, 'url'],
+    ['POST', '/api/admins', 'superadmin', { name: 'Test Admin', password: 'password123' }, 'email'],
+    ['PUT', '/api/settings', 'superadmin', { openingTime: '08:00', closingTime: '20:00' }, 'reminderHours'],
+  ];
+  for (const [method, route, actor, body, field] of cases) {
+    const response = await send(method, route, token[actor], body);
+    assert.equal(response.status, 400, `${method} ${route}: ${JSON.stringify(response.data)}`);
+    assert.equal(response.data.error.code, 'VALIDATION_ERROR');
+    assert.equal(typeof response.data.error.fields[field], 'string', `${route}: ${field}`);
+    assert.equal(JSON.stringify(response.data).includes('stack'), false);
+  }
+});
