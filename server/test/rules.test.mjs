@@ -2,6 +2,8 @@ import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import net from 'node:net';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import { createApp } from '../src/app.mjs';
 import { seed } from '../src/seed.mjs';
 import { pool } from '../src/data.mjs';
@@ -362,4 +364,80 @@ test('C1 invalid path IDs and malformed JSON receive field errors', async () => 
   });
   assert.equal(response.status, 400);
   assert.equal(typeof (await response.json()).error.fields.body, 'string');
+});
+
+test('S2 rejects edited and foreign-secret JWTs and gives one sign-in error', async () => {
+  const jwt = await import('jsonwebtoken');
+  const valid = await login('linh');
+  const [header, payload, signature] = valid.split('.');
+  const changed = Buffer.from(JSON.stringify({ ...JSON.parse(Buffer.from(payload, 'base64url').toString()), role: 'admin' })).toString('base64url');
+  assert.equal((await send('GET', '/api/bookings', `${header}.${changed}.${signature}`)).status, 401);
+  const foreign = jwt.default.sign({ sub: 'u-linh', role: 'customer' }, 'test-only-other-signing-key', { expiresIn: '1h' });
+  assert.equal((await send('GET', '/api/bookings', foreign)).status, 401);
+  const wrongPassword = await send('POST', '/api/auth/login', null, { email: 'linh@gradstudio.test', password: 'wrong-demo' });
+  const unknownEmail = await send('POST', '/api/auth/login', null, { email: 'unknown@gradstudio.test', password: 'wrong-demo' });
+  assert.equal(wrongPassword.status, 401);
+  assert.deepEqual(unknownEmail.data, wrongPassword.data);
+  const claims = jwt.default.decode(valid);
+  assert.ok(claims.exp - claims.iat > 0 && claims.exp - claims.iat <= 86400);
+});
+
+test('S4 denies every cross-owner action and leaves lists scoped', async () => {
+  const { booking } = await createBooking();
+  const customer2 = await login('customer2');
+  const staff3 = await login('staff3');
+  const linh = await login('linh');
+  const admin = await login('thao');
+  const denied = [
+    await send('GET', `/api/bookings/${booking.id}`, customer2),
+    await send('POST', `/api/bookings/${booking.id}/payments`, customer2, { kind: 'deposit' }),
+    await send('PUT', '/api/bookings/GS-1023/selection', customer2, { photoIds: ['photo-GS-1023-1'] }),
+    await send('GET', '/api/conversations/c-linh', customer2),
+    await send('PATCH', '/api/jobs/job-GS-1023-u-tuan', staff3, { status: 'Hoàn thành' }),
+    await send('POST', '/api/bookings/GS-1023/previews', staff3, { name: 'x.png' }),
+    await send('POST', '/api/bookings', linh, { conversationId: 'c-linh', packageId: 'premium' }),
+    await send('PATCH', '/api/bookings/GS-1023', linh, { action: 'cancel' }),
+    await send('PUT', '/api/bookings/GS-1023/delivery', linh, { url: 'https://example.com/photos.zip' }),
+    await send('POST', '/api/admins', admin, { name: 'Other admin', email: 'other@gradstudio.test', password: 'password123' }),
+    await send('PUT', '/api/settings', admin, { openingTime: '08:00', closingTime: '20:00', reminderHours: 24 }),
+  ];
+  for (const response of denied) assert.ok([403, 404].includes(response.status), JSON.stringify(response.data));
+  const customerBookings = await send('GET', '/api/bookings', customer2);
+  assert.equal(customerBookings.status, 200);
+  assert.ok(customerBookings.data.bookings.every((b) => b.customerId === 'u-customer2'));
+  const staffJobs = await send('GET', '/api/jobs', staff3);
+  assert.equal(staffJobs.status, 200);
+  assert.ok(staffJobs.data.jobs.every((j) => j.staffId === 'u-staff3'));
+  const own = await send('GET', `/api/bookings/${booking.id}`, linh);
+  assert.equal(own.status, 200);
+  assert.equal(own.data.booking.depositPaid, false);
+});
+
+test('S5 rejected preview leaves no file and accepted file has safe path and image type', async () => {
+  const staff = await login('tuan');
+  const before = await fs.readdir(config.uploadDir);
+  const html = Buffer.from('<html>not an image</html>');
+  const invalid = await send('POST', '/api/bookings/GS-1023/previews', staff, { name: 'photo.jpg', type: 'image/jpeg', size: html.length, dataUrl: `data:image/jpeg;base64,${html.toString('base64')}` });
+  assert.equal(invalid.status, 400);
+  assert.deepEqual(await fs.readdir(config.uploadDir), before);
+  const bytes = Buffer.from('89504e470d0a1a0a0000000049454e44ae426082', 'hex');
+  const saved = await send('POST', '/api/bookings/GS-1023/previews', staff, { name: '../../index.js', type: 'image/png', size: bytes.length, dataUrl: `data:image/png;base64,${bytes.toString('base64')}` });
+  assert.equal(saved.status, 201);
+  const photo = saved.data.booking.photos.at(-1);
+  const stored = (await fs.readdir(config.uploadDir)).filter((name) => !before.includes(name));
+  assert.deepEqual(stored, [`${photo.id}.png`]);
+  assert.equal(path.dirname(path.join(config.uploadDir, stored[0])), config.uploadDir);
+  const owner = await login('linh');
+  const opened = await send('GET', photo.url, owner);
+  assert.equal(opened.status, 200);
+  assert.match(opened.headers.get('content-type'), /^image\/png/);
+  assert.equal(Buffer.compare(Buffer.from(opened.data), bytes), 0);
+  assert.ok([403, 404].includes((await send('GET', photo.url, await login('customer2'))).status));
+});
+
+test('C1 optional ignoreBookingId rejects a wrong type with its field name', async () => {
+  const admin = await login('thao');
+  const response = await send('POST', '/api/availability/check', admin, { ...schedule, ignoreBookingId: 42 });
+  assert.equal(response.status, 400);
+  assert.equal(typeof response.data.error.fields.ignoreBookingId, 'string');
 });
