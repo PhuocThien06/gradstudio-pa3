@@ -20,3 +20,5 @@ After seeing the provisional PA#4 score, the user said: “pa3 làm điểm kì 
 
 The user then said “87 vẫn chưa làm hài lòng t” and requested a fuller rubric audit. They personally sent a screenshot of the expected 09:00/Mai conflict and a later screenshot of VNPay error 72 after trying to pay from Linh's gallery. Finally, they asked to replace the website's generic-looking typography and decorative interface with a more natural style. These are later review requests and observed browser evidence, not original instructions retroactively attributed to them.
 
+After being told the first VNPay fix was ready, the user sent another screenshot showing that checkout still stopped at VNPay with a processing-or-timeout message. This is the user's own retest and evidence that the first fix was incomplete. The contract and retry changes that followed were made after that screenshot, not claimed as part of the initial PA#4 brief.
+
