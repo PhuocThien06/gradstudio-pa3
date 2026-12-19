@@ -26,7 +26,7 @@ Content-Type: application/json
 
 ## PATCH /api/jobs/job-GS-1023-u-tuan
 
-Cập nhật việc; photographer Hoàn thành đánh dấu shootDone. 409 booking hủy.
+Cập nhật việc; photographer Hoàn thành đánh dấu shootDone. 409 booking hủy hoặc photographer muốn hạ việc từ Hoàn thành sau khi khách đã thanh toán 70%.
 
 Caller in example: tuan. Canonical roles: see endpoint table. status: required enum Chưa bắt đầu|Đang thực hiện|Hoàn thành; path jobId tồn tại và thuộc staff.
 
@@ -91,7 +91,7 @@ Content-Type: image/png
 
 The HTTP status is written in the heading, not in the JSON body. Every response body contains only the shared `error` envelope. The entries below are representative field/message values; the precise applicability and field alternatives are listed here.
 
-400: upload fields above, or invalid job status (status: Chọn trạng thái công việc hợp lệ.). 401: missing/invalid token. 403: non-staff or unassigned booking/job. 404: booking/job missing. 409: booking is not active/paid for previews or job update. 413: request body >8 MiB; the 5 MiB file limit itself is a 400 fields.size error. 500: error mode/unexpected failure.
+400: upload fields above, or invalid job status (status: Chọn trạng thái công việc hợp lệ.). 401: missing/invalid token. 403: non-staff or unassigned booking/job. 404: booking/job missing. 409: booking is not active/paid for previews or job update, or a paid booking's completed shoot would be reopened. 413: request body >8 MiB; the 5 MiB file limit itself is a 400 fields.size error. 500: error mode/unexpected failure.
 
 ### HTTP 400
 
@@ -183,6 +183,8 @@ The HTTP status is written in the heading, not in the JSON body. Every response 
 ```
 
 ## Changes
+
+- 2026-12-19 PA#4 follow-up: After the 70% balance succeeds, a photographer cannot move the completed shoot back to an unfinished job status. `PATCH /api/jobs/:id` returns 409 without changing `shootDone` or the job. This preserves the R6 paid-to-delivery path; unpaid jobs remain editable.
 
 - 2026-12-18 PA#4: Use seeded GS-1023 for independently runnable staff examples, a real 67-byte PNG, and a protected binary download example.
 
