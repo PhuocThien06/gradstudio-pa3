@@ -116,7 +116,12 @@ function scheduleBody(body) {
       f.makeupStart = `Giờ làm việc ${state.settings.openingTime}–${state.settings.closingTime}.`;
   }
   invalid(f);
-  if (body.ignoreBookingId) find(state.bookings, body.ignoreBookingId);
+  if (body.ignoreBookingId !== undefined) {
+    invalid(textOK(body.ignoreBookingId, 1, 80) ? {} : {
+      ignoreBookingId: "Chọn ID booking hợp lệ.",
+    });
+    find(state.bookings, body.ignoreBookingId);
+  }
   return s;
 }
 const overlap = (a, b, c, d) => a < d && c < b;
