@@ -19,18 +19,18 @@ export function AdminHome() {
   const r = useResource("/api/bookings");
   return (
     <Page
-      eyebrow="KHÔNG GIAN QUẢN LÝ"
+      eyebrow="Quản lý studio"
       title="Mỗi lịch chụp, đều chỉn chu."
       description="Từ tư vấn đến bàn giao, theo dõi toàn bộ hành trình tại studio."
     >
       <div className="grid two nav-cards">
         <Link to="/admin/conversations">
-          <p className="eyebrow">HỘP THƯ TƯ VẤN</p>
+          <p className="eyebrow">Hội thoại khách hàng</p>
           <h2>Lắng nghe và thống nhất.</h2>
           <p>Trả lời khách, kiểm tra tài nguyên và tạo booking.</p>
         </Link>
         <Link to="/admin/bookings">
-          <p className="eyebrow">BOOKING & THANH TOÁN</p>
+          <p className="eyebrow">Lịch chụp và thanh toán</p>
           <h2>Mọi lịch hẹn trong tầm tay.</h2>
           <p>Đổi lịch, theo dõi thanh toán và bàn giao file ảnh.</p>
         </Link>
@@ -64,7 +64,7 @@ export function StaffHome() {
     { token, user } = useAuth();
   return (
     <Page
-      eyebrow="LỊCH LÀM VIỆC CỦA BẠN"
+      eyebrow="Công việc của bạn"
       title={"Xin chào, " + user.name + "."}
       description="Biết rõ khi nào, ở đâu và công việc cần hoàn thành."
     >
@@ -151,7 +151,7 @@ export function StaffBooking() {
     { token } = useAuth();
   return (
     <Page
-      eyebrow="CÔNG VIỆC & ẢNH XEM TRƯỚC"
+      eyebrow="Công việc và ảnh xem trước"
       title={"Buổi chụp " + id}
       actions={
         <Link className="button secondary" to="/staff">
@@ -270,18 +270,18 @@ export function StaffBooking() {
 export function SuperHome() {
   return (
     <Page
-      eyebrow="QUẢN TRỊ HỆ THỐNG"
+      eyebrow="Quản trị hệ thống"
       title="Nền tảng cho một studio chỉn chu."
       description="Quản lý tài khoản Admin, giờ hoạt động và thời gian nhắc lịch."
     >
       <div className="grid two nav-cards">
         <Link to="/superadmin/admins">
-          <p className="eyebrow">TÀI KHOẢN ADMIN</p>
+          <p className="eyebrow">Tài khoản quản trị</p>
           <h2>Đúng người, đúng vai trò.</h2>
           <p>Xem và tạo tài khoản quản lý studio.</p>
         </Link>
         <Link to="/superadmin/settings">
-          <p className="eyebrow">THIẾT LẬP CHUNG</p>
+          <p className="eyebrow">Thiết lập chung</p>
           <h2>Vận hành theo nhịp của bạn.</h2>
           <p>Giờ mở cửa, đóng cửa và thời gian gửi nhắc hẹn.</p>
         </Link>
@@ -293,7 +293,7 @@ export function AdminAccounts() {
   const r = useResource("/api/admins"),
     { token } = useAuth();
   return (
-    <Page eyebrow="QUẢN TRỊ HỆ THỐNG" title="Tài khoản Admin">
+    <Page eyebrow="Quản trị hệ thống" title="Tài khoản Admin">
       <Data resource={r}>
         {(d) => (
           <div className="workspace">
@@ -369,7 +369,7 @@ export function Settings() {
   const r = useResource("/api/settings"),
     { token } = useAuth();
   return (
-    <Page eyebrow="THIẾT LẬP TOÀN HỆ THỐNG" title="Vận hành studio">
+    <Page eyebrow="Thiết lập hệ thống" title="Vận hành studio">
       <Data resource={r}>
         {({ settings: s }) => (
           <section className="card">

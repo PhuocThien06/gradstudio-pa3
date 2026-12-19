@@ -215,11 +215,11 @@ export function Layout() {
         <div className="nav-wrap">
           <Link to="/" className="brand" aria-label="GradStudio trang chủ">
             <span className="brand-mark" aria-hidden="true">
-              g.
+              GS
             </span>
             <span>
               grad<span className="brand-light">studio</span>
-              <small>YOUR NEXT CHAPTER</small>
+              <small>Ảnh tốt nghiệp & chân dung</small>
             </span>
           </Link>
           <nav aria-label="Điều hướng chính">

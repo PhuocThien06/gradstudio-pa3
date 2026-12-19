@@ -125,7 +125,7 @@ export function ConversationList() {
   const r = useResource("/api/conversations");
   return (
     <Page
-      eyebrow={admin ? "KHÔNG GIAN QUẢN LÝ" : "ĐỒNG HÀNH CÙNG BẠN"}
+      eyebrow={admin ? "Quản lý studio" : "Tư vấn lịch chụp"}
       title={admin ? "Hộp thư tư vấn" : "Tư vấn cùng studio"}
       description="Mỗi cuộc trò chuyện là điểm bắt đầu của một lịch chụp."
     >
@@ -280,7 +280,7 @@ export function ConversationDetail() {
   const admin = user.role === "admin";
   return (
     <Page
-      eyebrow="TƯ VẤN & THỐNG NHẤT LỊCH"
+      eyebrow="Trao đổi lịch chụp"
       title="Câu chuyện của một buổi chụp"
       actions={
         <Link

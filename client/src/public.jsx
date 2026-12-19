@@ -30,7 +30,7 @@ export function Home() {
         <>
           <section className="hero">
             <div className="hero-copy">
-              <p className="eyebrow">GRADUATION & PORTRAIT STUDIO</p>
+              <p className="eyebrow">Studio ảnh tốt nghiệp</p>
               <h1>{d.studio.tagline}</h1>
               <p>{d.studio.description}</p>
               <div className="actions">
@@ -42,11 +42,9 @@ export function Home() {
                 </a>
               </div>
               <div className="hero-note">
-                <span aria-hidden="true">✳</span>
+                <span aria-hidden="true">—</span>
                 <p>
-                  Lịch chụp của bạn, từ lời hỏi đầu tiên
-                  <br />
-                  đến những bức ảnh cuối cùng.
+                  Từ buổi tư vấn đầu tiên đến ngày bạn nhận trọn bộ ảnh.
                 </p>
               </div>
             </div>
@@ -59,13 +57,13 @@ export function Home() {
               ) : (
                 <Empty>Chưa có ảnh giới thiệu.</Empty>
               )}
-              <span className="art-caption">A MOMENT TO REMEMBER</span>
+              <span className="art-caption">Lưu lại một ngày đáng nhớ</span>
             </div>
           </section>
           <section id="services" className="section">
             <div className="section-title">
               <div>
-                <p className="eyebrow">DÀNH CHO CỘT MỐC CỦA BẠN</p>
+                <p className="eyebrow">Dịch vụ chụp ảnh</p>
                 <h2>Chọn cách kể câu chuyện.</h2>
               </div>
               <p className="muted">
@@ -80,7 +78,7 @@ export function Home() {
                   <article className="service" key={s.id}>
                     <img src={s.image} alt={"Minh họa dịch vụ " + s.name} />
                     <div>
-                      <p className="eyebrow">GRADSTUDIO COLLECTION</p>
+                      <p className="eyebrow">Chọn buổi chụp phù hợp</p>
                       <h3>{s.name}</h3>
                       <p>{s.description}</p>
                       <strong>
@@ -100,7 +98,7 @@ export function Home() {
           </section>
           <section className="section split">
             <div>
-              <p className="eyebrow">GÓI CHỤP & DỊCH VỤ BỔ SUNG</p>
+              <p className="eyebrow">Gói chụp và dịch vụ</p>
               <h2>Sẵn sàng cho ngày của bạn.</h2>
               <p className="muted">
                 Thống nhất lịch trong tư vấn. Thanh toán cọc thành công để giữ
@@ -141,7 +139,7 @@ export function Home() {
             </div>
           </section>
           <section className="section">
-            <p className="eyebrow">NHỮNG LỜI NHẮN GỬI</p>
+            <p className="eyebrow">Khách hàng nói gì</p>
             <h2>Kỷ niệm đẹp bắt đầu từ sự an tâm.</h2>
             <div className="grid two">
               {d.reviews.length ? (
@@ -195,7 +193,7 @@ export function Login() {
   return (
     <div className="auth-layout">
       <div className="auth-story">
-        <p className="eyebrow">WELCOME TO YOUR NEXT CHAPTER</p>
+        <p className="eyebrow">Chào bạn trở lại</p>
         <h1>
           Những kỷ niệm đẹp,
           <br />ở cùng một nơi.
@@ -204,11 +202,11 @@ export function Login() {
           Tư vấn, xem lịch chụp, chọn ảnh và nhận file trong tài khoản của bạn.
         </p>
         <span className="auth-monogram" aria-hidden="true">
-          g.
+          GS
         </span>
       </div>
       <section className="auth-card" aria-labelledby="login-title">
-        <p className="eyebrow">CHÀO MỪNG TRỞ LẠI</p>
+        <p className="eyebrow">Đăng nhập tài khoản</p>
         <h2 id="login-title">Đăng nhập</h2>
         {new URLSearchParams(location.search).has('expired') && <p role="alert" className="notice">Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.</p>}
         <p className="muted">Tiếp tục hành trình của bạn tại GradStudio.</p>
@@ -265,7 +263,7 @@ export function Login() {
 export function NotFound() {
   return (
     <Page
-      eyebrow="404 · KHÔNG TÌM THẤY"
+      eyebrow="404 · Không tìm thấy"
       title="Trang này chưa có ở đây."
       description="Kiểm tra đường dẫn hoặc trở về trang chủ để tiếp tục."
     >
@@ -279,7 +277,7 @@ export function Forbidden() {
   const { user } = useAuth();
   return (
     <Page
-      eyebrow="403 · GIỚI HẠN TRUY CẬP"
+      eyebrow="403 · Giới hạn truy cập"
       title="Bạn không có quyền mở trang này."
       description="Mỗi tài khoản có không gian làm việc riêng."
     >

@@ -28,18 +28,18 @@ export function Account() {
     r = useResource("/api/reminders");
   return (
     <Page
-      eyebrow="KHÔNG GIAN CỦA BẠN"
+      eyebrow="Tài khoản của bạn"
       title={"Xin chào, " + user.name + "."}
       description="Lịch hẹn, lời nhắc và những khoảnh khắc sắp tới."
     >
       <div className="grid two nav-cards">
         <Link to="/conversations">
-          <p className="eyebrow">TƯ VẤN CÙNG STUDIO</p>
+          <p className="eyebrow">Hội thoại với studio</p>
           <h2>Bắt đầu từ một lời hỏi.</h2>
           <p>Gửi yêu cầu, trao đổi và thống nhất lịch.</p>
         </Link>
         <Link to="/bookings">
-          <p className="eyebrow">LỊCH CHỤP CỦA TÔI</p>
+          <p className="eyebrow">Lịch chụp của tôi</p>
           <h2>Mọi cột mốc, một nơi.</h2>
           <p>Xem lịch, thanh toán và nhận ảnh của bạn.</p>
         </Link>
@@ -94,7 +94,7 @@ export function BookingList() {
   const admin = user.role === "admin";
   return (
     <Page
-      eyebrow={admin ? "QUẢN LÝ LỊCH & THANH TOÁN" : "MỖI CỘT MỐC ĐỀU ĐÁNG NHỚ"}
+      eyebrow={admin ? "Lịch chụp và thanh toán" : "Lịch chụp của bạn"}
       title={admin ? "Booking của studio" : "Lịch chụp của tôi"}
       description={
         admin
@@ -198,7 +198,7 @@ export function BookingDetail() {
   const admin = user.role === "admin";
   return (
     <Page
-      eyebrow="LỊCH CHỤP & CÁC CỘT MỐC"
+      eyebrow="Chi tiết lịch chụp"
       title={"Booking " + id}
       actions={
         <Link
@@ -466,7 +466,7 @@ export function Gallery() {
   const admin = user.role === "admin";
   return (
     <Page
-      eyebrow="GALLERY · NHỮNG KHOẢNH KHẮC CỦA BẠN"
+      eyebrow="Bộ ảnh của bạn"
       title={"Thư viện ảnh · " + id}
       actions={
         <Link
@@ -587,6 +587,12 @@ export function Gallery() {
                         </label>
                       ))}
                     </div>
+                    <p className="selection-summary" role="status">
+                      Đang chọn <strong>{f.values.photoIds.length}/{b.photoLimit}</strong> ảnh.
+                      {f.values.photoIds.length >= b.photoLimit
+                        ? " Đã đủ số lượng; hãy bỏ chọn một ảnh trước khi chọn ảnh khác."
+                        : " Bạn có thể chọn bất kỳ ảnh nào trong bộ."}
+                    </p>
                   </fieldset>
                 )}
               </Form>
@@ -613,7 +619,7 @@ export function Gateway() {
     r = useResource("/api/payments/" + encodeURIComponent(id));
   return (
     <Page
-      eyebrow="VNPAY SANDBOX · KHÔNG GIAO DỊCH TIỀN THẬT"
+      eyebrow="Thanh toán thử qua VNPay"
       title="Thanh toán qua VNPay"
       description="Mở trang sandbox của VNPay để hoàn tất giao dịch thử nghiệm."
     >
@@ -664,7 +670,7 @@ export function PaymentResult() {
       .catch((error) => setConfirmation({ loading: false, error }));
   }, [id, query, token]);
   return (
-    <Page eyebrow="KẾT QUẢ TỪ CỔNG THANH TOÁN" title="Trạng thái thanh toán">
+    <Page eyebrow="Kết quả thanh toán" title="Trạng thái thanh toán">
       {confirmation.loading && <p role="status">Đang xác minh kết quả có chữ ký từ VNPay…</p>}
       {confirmation.error && <p role="alert" className="notice error">{confirmation.error.message}</p>}
       <Data resource={r}>
