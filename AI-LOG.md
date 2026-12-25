@@ -278,3 +278,21 @@ Tôi giao Codex chọn stack và thực hiện code, test tự động, chẩn �
 - Checked: The expanded HTTP suite passed 30/30 on an isolated PostgreSQL database. The supplied checker passed 14/14 contract files from separate fresh seeds and 36/36 examples in a fresh one-run check. Chrome G1–G11 and 19 direct routes at each of 360, 768 and 1280 px passed. `git diff -- server/test docs/api mock` was empty after both implementation commits.
 - Separate manual evidence: After the student sent a screenshot of the VNPay test payment-method page, a read-only database check found the newer random-reference `pay-5` in `success`, GS-1023 `balancePaid=true`, and 17 selected photos. This is persisted sandbox-result evidence, not a claim that the student sent a final Return URL screenshot or tested a 31-photo overflow. No merchant credentials, signed redirect URL or card details were logged.
 - Scoring limit: These are two genuine new contract/test/fix sequences. The earlier large route commit remains in the real history, so the commit-history claim improves to 4/5, not a retroactive 5/5.
+
+## PA#5
+
+### 24. Preserve the earlier record and set up the harness — 2026-12-25
+
+- Tool: Codex, the supplied PA#5 DOCX, Git history and GitHub Actions API.
+- Request: The student asked for a meticulous PA#5 continuation of PA#4, aiming at the full rubric and specifically avoiding PA#3-style verification mistakes. The prior request to write AI-LOG and self-assessment in a serious tone does not authorize inventing personal implementation or checks.
+- Changed: Read the PA#5 rubric; added a root Prettier check, ESLint, root test/build commands and `.github/workflows/ci.yml` at `333f45e`. The first fresh install and remote CI run failed because the assistant's root workspace lockfile was invalid. At `4973dee`, moved to three separately locked packages and documented the matching CI installs. The resulting CI run installed packages but failed formatting. At `648d803`, formatted existing sources in a dedicated commit; the next CI run then failed lint. At `f96492a`, corrected unused variables, React effect/state handling and strict zero-warning lint, rebuilt `client/dist`, and obtained the first green remote run. No assertion or lint rule was disabled.
+- Checked: Remote PA#5 CI runs `51771396860` (install red), `51771544051` (formatter red), `51771725834` (linter red), `51772317587` (green). A new clone with Node 22, locked installs and an isolated PostgreSQL database passed formatter, lint, all 30 HTTP tests, Vite build and `git diff --exit-code -- client/dist` after `f96492a`.
+- Rejected: The initial lockfile design and unformatted/lint-violating source were assistant work, not student errors. Their red runs remain visible. Earlier PA#2–PA#4 branches have no historic Actions runs; no screenshot or commit will pretend otherwise.
+
+### 25. Rules and dossier from verifiable history — 2026-12-25
+
+- Tool: Codex, `git log --follow -p`, the existing AI-LOG, PA#2–PA#4 commits and the PA#5 rubric.
+- Request: Produce a concise current rules file and a dossier that a marker can audit against the repository.
+- Changed: `d992996` condensed `AGENTS.md` to the actual stack and commands, and codified unique VNPay retries, paid-photo finality, a single clash result and human action boundaries in response to PA#4 incidents. Added `HARNESS.md` with exact red/green commits, a rules-file timeline and five attributed incidents spanning PA#2–PA#4. The PA#5 log is appended after the prior text; earlier entries were not rewritten.
+- Checked: The timeline cites `06d2586`, `32a552f`, `e3a4858`, `a3cac97`, `d992996`; the fix commits are present in `git show`. The remote run at `f96492a` succeeded. A fresh local clone passed all gates.
+- Rejected / correction: The preserved PA#2 log's final sentence says the mobile and W3C failures were “found by student in process”, but its detailed `3441f2e` row says Codex found them during its audit. The row and commit support Codex attribution. This new correction is appended instead of silently changing the text that was submitted earlier. The student's genuine PA#4 screenshots and sandbox test steps remain separately attributed to the student.
