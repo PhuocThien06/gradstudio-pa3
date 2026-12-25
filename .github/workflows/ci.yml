@@ -36,7 +36,10 @@ jobs:
         with:
           node-version: '22'
       - name: Install locked dependencies
-        run: npm ci --ignore-scripts
+        run: |
+          npm ci --ignore-scripts
+          npm ci --ignore-scripts --prefix client
+          npm ci --ignore-scripts --prefix server
       - name: Formatter
         run: npm run format:check
       - name: Linter

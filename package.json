@@ -1,14 +1,14 @@
 {
   "name": "gradstudio-harness",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "workspaces": ["client", "server"],
   "scripts": {
     "format:check": "prettier --check client/src server/src server/test client/vite.config.js eslint.config.mjs .github/workflows/ci.yml package.json client/package.json server/package.json",
     "format:write": "prettier --write client/src server/src server/test client/vite.config.js eslint.config.mjs .github/workflows/ci.yml package.json client/package.json server/package.json",
     "lint": "eslint client/src server/src server/test client/vite.config.js",
-    "test:server": "npm --workspace server test",
-    "build:client": "npm --workspace client run build"
+    "test:server": "npm --prefix server test",
+    "build:client": "npm --prefix client run build"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
