@@ -1,5 +1,5 @@
-import React from "react";
-import { Link, useParams } from "react-router-dom";
+import React from 'react';
+import { Link, useParams } from 'react-router-dom';
 import {
   Badge,
   Data,
@@ -14,9 +14,9 @@ import {
   required,
   useAuth,
   useResource,
-} from "./core";
+} from './core';
 export function AdminHome() {
-  const r = useResource("/api/bookings");
+  const r = useResource('/api/bookings');
   return (
     <Page
       eyebrow="Quản lý studio"
@@ -43,7 +43,7 @@ export function AdminHome() {
               <div className="card">
                 {d.bookings.map((b) => (
                   <div className="reminder spread" key={b.id}>
-                    <Link to={"/admin/bookings/" + b.id}>
+                    <Link to={'/admin/bookings/' + b.id}>
                       {b.id} · {b.customerName} · {b.schedule.date}
                     </Link>
                     <Badge>{b.status}</Badge>
@@ -60,12 +60,12 @@ export function AdminHome() {
   );
 }
 export function StaffHome() {
-  const r = useResource("/api/jobs"),
+  const r = useResource('/api/jobs'),
     { token, user } = useAuth();
   return (
     <Page
       eyebrow="Công việc của bạn"
-      title={"Xin chào, " + user.name + "."}
+      title={'Xin chào, ' + user.name + '.'}
       description="Biết rõ khi nào, ở đâu và công việc cần hoàn thành."
     >
       <Data resource={r}>
@@ -84,22 +84,18 @@ export function StaffHome() {
                   <Schedule schedule={j.schedule} />
                   <p>Địa điểm: {j.room}</p>
                   <Form
-                  key={j.id}
+                    key={j.id}
                     initial={{ status: j.status }}
                     validate={(v) => ({
-                      status: ![
-                        "Chưa bắt đầu",
-                        "Đang thực hiện",
-                        "Hoàn thành",
-                      ].includes(v.status)
-                        ? "Chọn trạng thái hợp lệ."
+                      status: !['Chưa bắt đầu', 'Đang thực hiện', 'Hoàn thành'].includes(v.status)
+                        ? 'Chọn trạng thái hợp lệ.'
                         : null,
                     })}
                     submitLabel="Cập nhật công việc"
                     onSubmit={async (v) => {
-                      const res = await request("/api/jobs/" + j.id, {
+                      const res = await request('/api/jobs/' + j.id, {
                         token,
-                        method: "PATCH",
+                        method: 'PATCH',
                         body: v,
                       });
                       r.setData({
@@ -111,20 +107,16 @@ export function StaffHome() {
                       <Field
                         form={f}
                         name="status"
-                        label={"Trạng thái công việc " + j.bookingId}
+                        label={'Trạng thái công việc ' + j.bookingId}
                         type="select"
-                        options={[
-                          "Chưa bắt đầu",
-                          "Đang thực hiện",
-                          "Hoàn thành",
-                        ].map((x) => ({ value: x, label: x }))}
+                        options={['Chưa bắt đầu', 'Đang thực hiện', 'Hoàn thành'].map((x) => ({
+                          value: x,
+                          label: x,
+                        }))}
                       />
                     )}
                   </Form>
-                  <Link
-                    className="button secondary"
-                    to={"/staff/bookings/" + j.bookingId}
-                  >
+                  <Link className="button secondary" to={'/staff/bookings/' + j.bookingId}>
                     Xem booking & thêm ảnh
                   </Link>
                 </article>
@@ -142,17 +134,17 @@ const readFile = (file) =>
   new Promise((resolve, reject) => {
     const r = new FileReader();
     r.onload = () => resolve(r.result);
-    r.onerror = () => reject(new Error("Không đọc được tệp ảnh."));
+    r.onerror = () => reject(new Error('Không đọc được tệp ảnh.'));
     r.readAsDataURL(file);
   });
 export function StaffBooking() {
   const { id } = useParams(),
-    r = useResource("/api/bookings/" + encodeURIComponent(id)),
+    r = useResource('/api/bookings/' + encodeURIComponent(id)),
     { token } = useAuth();
   return (
     <Page
       eyebrow="Công việc và ảnh xem trước"
-      title={"Buổi chụp " + id}
+      title={'Buổi chụp ' + id}
       actions={
         <Link className="button secondary" to="/staff">
           Về công việc
@@ -168,7 +160,7 @@ export function StaffBooking() {
               </h2>
               <Badge>{b.status}</Badge>
               <Schedule schedule={b.schedule} staff={b.staff} />
-              <p>Buổi chụp: {b.shootDone ? "Đã hoàn tất" : "Chưa hoàn tất"}</p>
+              <p>Buổi chụp: {b.shootDone ? 'Đã hoàn tất' : 'Chưa hoàn tất'}</p>
               <p>
                 Khách đã chọn: {b.selectedPhotoIds.length}/{b.photoLimit} ảnh.
               </p>
@@ -178,7 +170,7 @@ export function StaffBooking() {
                     .filter((x) => b.selectedPhotoIds.includes(x.id))
                     .map((p) => (
                       <figure key={p.id} style={{ margin: 0 }}>
-                        <PrivateImage src={p.url} alt={"Ảnh khách chọn " + p.name} />
+                        <PrivateImage src={p.url} alt={'Ảnh khách chọn ' + p.name} />
                         <figcaption>{p.name}</figcaption>
                       </figure>
                     ))}
@@ -189,29 +181,23 @@ export function StaffBooking() {
             </section>
             <section className="card" aria-labelledby="upload-title">
               <h2 id="upload-title">Thêm ảnh xem trước</h2>
-              <p className="muted">
-                Ảnh JPEG, PNG hoặc WebP. Tối đa 5 MiB mỗi tệp.
-              </p>
+              <p className="muted">Ảnh JPEG, PNG hoặc WebP. Tối đa 5 MiB mỗi tệp.</p>
               <Form
                 initial={{ file: null }}
                 validate={(v) => ({
                   file: !v.file
-                    ? "Chọn một tệp ảnh."
-                    : !["image/jpeg", "image/png", "image/webp"].includes(
-                          v.file.type,
-                        )
-                      ? "Chỉ nhận JPEG, PNG hoặc WebP."
+                    ? 'Chọn một tệp ảnh.'
+                    : !['image/jpeg', 'image/png', 'image/webp'].includes(v.file.type)
+                      ? 'Chỉ nhận JPEG, PNG hoặc WebP.'
                       : v.file.size < 1 || v.file.size > 5242880
-                        ? "Ảnh cần từ 1 byte đến 5 MiB."
+                        ? 'Ảnh cần từ 1 byte đến 5 MiB.'
                         : v.file.name.length > 120
-                          ? "Tên tệp tối đa 120 ký tự."
+                          ? 'Tên tệp tối đa 120 ký tự.'
                           : null,
                 })}
                 submitLabel="Tải ảnh xem trước"
                 disabledReason={
-                  b.status !== "Đã đặt lịch"
-                    ? "Chỉ thêm ảnh cho booking đã đặt lịch."
-                    : null
+                  b.status !== 'Đã đặt lịch' ? 'Chỉ thêm ảnh cho booking đã đặt lịch.' : null
                 }
                 onSubmit={async (v) => {
                   try {
@@ -224,13 +210,13 @@ export function StaffBooking() {
                     r.setData(
                       await request(`/api/bookings/${b.id}/previews`, {
                         token,
-                        method: "POST",
+                        method: 'POST',
                         body,
                       }),
                     );
                   } catch (e) {
                     if (e.fields && Object.keys(e.fields).length)
-                      e.fields = { file: Object.values(e.fields).join(" ") };
+                      e.fields = { file: Object.values(e.fields).join(' ') };
                     throw e;
                   }
                 }}
@@ -290,7 +276,7 @@ export function SuperHome() {
   );
 }
 export function AdminAccounts() {
-  const r = useResource("/api/admins"),
+  const r = useResource('/api/admins'),
     { token } = useAuth();
   return (
     <Page eyebrow="Quản trị hệ thống" title="Tài khoản Admin">
@@ -314,7 +300,7 @@ export function AdminAccounts() {
             <section className="card" aria-labelledby="new-admin-title">
               <h2 id="new-admin-title">Tạo tài khoản Admin</h2>
               <Form
-                initial={{ name: "", email: "", password: "" }}
+                initial={{ name: '', email: '', password: '' }}
                 validate={(v) => ({
                   name: required(v.name, 2, 80),
                   email: emailError(v.email),
@@ -322,9 +308,9 @@ export function AdminAccounts() {
                 })}
                 submitLabel="Tạo Admin"
                 onSubmit={async (v) => {
-                  const res = await request("/api/admins", {
+                  const res = await request('/api/admins', {
                     token,
-                    method: "POST",
+                    method: 'POST',
                     body: v,
                   });
                   r.setData({ admins: [...d.admins, res.admin] });
@@ -333,12 +319,7 @@ export function AdminAccounts() {
               >
                 {(f) => (
                   <>
-                    <Field
-                      form={f}
-                      name="name"
-                      label="Họ tên Admin"
-                      maxLength={80}
-                    />
+                    <Field form={f} name="name" label="Họ tên Admin" maxLength={80} />
                     <Field
                       form={f}
                       name="email"
@@ -366,7 +347,7 @@ export function AdminAccounts() {
   );
 }
 export function Settings() {
-  const r = useResource("/api/settings"),
+  const r = useResource('/api/settings'),
     { token } = useAuth();
   return (
     <Page eyebrow="Thiết lập hệ thống" title="Vận hành studio">
@@ -378,26 +359,23 @@ export function Settings() {
               initial={s}
               validate={(v) => ({
                 openingTime: !/^([01]\d|2[0-3]):[0-5]\d$/.test(v.openingTime)
-                  ? "Chọn giờ hợp lệ."
+                  ? 'Chọn giờ hợp lệ.'
                   : null,
                 closingTime:
-                  !/^([01]\d|2[0-3]):[0-5]\d$/.test(v.closingTime) ||
-                  v.closingTime <= v.openingTime
-                    ? "Giờ đóng cửa phải sau giờ mở cửa."
+                  !/^([01]\d|2[0-3]):[0-5]\d$/.test(v.closingTime) || v.closingTime <= v.openingTime
+                    ? 'Giờ đóng cửa phải sau giờ mở cửa.'
                     : null,
                 reminderHours:
-                  !Number.isInteger(v.reminderHours) ||
-                  v.reminderHours < 1 ||
-                  v.reminderHours > 168
-                    ? "Nhập số giờ nguyên từ 1 đến 168."
+                  !Number.isInteger(v.reminderHours) || v.reminderHours < 1 || v.reminderHours > 168
+                    ? 'Nhập số giờ nguyên từ 1 đến 168.'
                     : null,
               })}
               submitLabel="Lưu cài đặt"
               onSubmit={async (v) =>
                 r.setData(
-                  await request("/api/settings", {
+                  await request('/api/settings', {
                     token,
-                    method: "PUT",
+                    method: 'PUT',
                     body: v,
                   }),
                 )
@@ -406,18 +384,8 @@ export function Settings() {
               {(f) => (
                 <>
                   <div className="form-grid">
-                    <Field
-                      form={f}
-                      name="openingTime"
-                      label="Giờ mở cửa"
-                      type="time"
-                    />
-                    <Field
-                      form={f}
-                      name="closingTime"
-                      label="Giờ đóng cửa"
-                      type="time"
-                    />
+                    <Field form={f} name="openingTime" label="Giờ mở cửa" type="time" />
+                    <Field form={f} name="closingTime" label="Giờ đóng cửa" type="time" />
                   </div>
                   <Field
                     form={f}
@@ -430,8 +398,8 @@ export function Settings() {
                     hint="Tính từ mốc sớm nhất của booking. Từ 1 đến 168 giờ."
                   />
                   <p className="notice">
-                    Nhắc hẹn được hiển thị trong tài khoản khách cùng trạng thái
-                    email do API trả về. Mock chưa gửi email thật.
+                    Nhắc hẹn được hiển thị trong tài khoản khách cùng trạng thái email do API trả
+                    về. Mock chưa gửi email thật.
                   </p>
                 </>
               )}

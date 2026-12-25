@@ -10,7 +10,12 @@ export async function hashPassword(password) {
 export async function verifyPassword(password, stored) {
   if (typeof stored !== 'string') return false;
   const [algorithm, saltHex, keyHex] = stored.split(':');
-  if (algorithm !== 'scrypt' || !/^[a-f0-9]{32}$/.test(saltHex || '') || !/^[a-f0-9]{128}$/.test(keyHex || '')) return false;
+  if (
+    algorithm !== 'scrypt' ||
+    !/^[a-f0-9]{32}$/.test(saltHex || '') ||
+    !/^[a-f0-9]{128}$/.test(keyHex || '')
+  )
+    return false;
   const expected = Buffer.from(keyHex, 'hex');
   const actual = await scrypt(password, Buffer.from(saltHex, 'hex'), expected.length);
   return timingSafeEqual(actual, expected);

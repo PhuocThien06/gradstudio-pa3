@@ -6,40 +6,35 @@ import React, {
   useId,
   useRef,
   useState,
-} from "react";
-import { Link, Navigate, NavLink, Outlet, useLocation } from "react-router-dom";
+} from 'react';
+import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router-dom';
 
 const AuthContext = createContext(null);
 export const money = (n) =>
-  new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(
-    n,
-  );
+  new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(n);
 export const day = (s) =>
-  new Intl.DateTimeFormat("vi-VN", {
-    dateStyle: "long",
-    timeZone: "Asia/Ho_Chi_Minh",
-  }).format(new Date(s + "T12:00:00+07:00"));
+  new Intl.DateTimeFormat('vi-VN', {
+    dateStyle: 'long',
+    timeZone: 'Asia/Ho_Chi_Minh',
+  }).format(new Date(s + 'T12:00:00+07:00'));
 export const homes = {
-  customer: "/account",
-  admin: "/admin",
-  staff: "/staff",
-  superadmin: "/superadmin",
+  customer: '/account',
+  admin: '/admin',
+  staff: '/staff',
+  superadmin: '/superadmin',
 };
 function sessionExpired() {
   localStorage.removeItem('gradstudio.session');
   const here = window.location.pathname + window.location.search;
   window.location.assign('/login?expired=1&returnTo=' + encodeURIComponent(here));
 }
-export async function request(
-  path,
-  { token, method = "GET", body, signal } = {},
-) {
+export async function request(path, { token, method = 'GET', body, signal } = {}) {
   const res = await fetch(path, {
     method,
     signal,
     headers: {
-      ...(token ? { Authorization: "Bearer " + token } : {}),
-      ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+      ...(token ? { Authorization: 'Bearer ' + token } : {}),
+      ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
     },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
   });
@@ -47,15 +42,14 @@ export async function request(
   try {
     data = await res.json();
   } catch {
-    throw new Error("Máy chủ trả về dữ liệu không hợp lệ.");
+    throw new Error('Máy chủ trả về dữ liệu không hợp lệ.');
   }
+  if (!res.ok) if (res.status === 401 && path !== '/api/auth/login') sessionExpired();
   if (!res.ok)
-    if (res.status === 401 && path !== '/api/auth/login') sessionExpired();
-  if (!res.ok)
-    throw Object.assign(
-      new Error(data.error?.message || "Không thể kết nối máy chủ."),
-      { status: res.status, fields: data.error?.fields || {} },
-    );
+    throw Object.assign(new Error(data.error?.message || 'Không thể kết nối máy chủ.'), {
+      status: res.status,
+      fields: data.error?.fields || {},
+    });
   return data;
 }
 export function PrivateImage({ src, alt, ...props }) {
@@ -71,33 +65,45 @@ export function PrivateImage({ src, alt, ...props }) {
         if (!res.ok) throw new Error('Không mở được ảnh.');
         return res.blob();
       })
-      .then((blob) => { activeUrl = URL.createObjectURL(blob); setObjectUrl(activeUrl); })
-      .catch((error) => { if (error.name !== 'AbortError') setObjectUrl(null); });
-    return () => { ctrl.abort(); if (activeUrl) URL.revokeObjectURL(activeUrl); };
+      .then((blob) => {
+        activeUrl = URL.createObjectURL(blob);
+        setObjectUrl(activeUrl);
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError') setObjectUrl(null);
+      });
+    return () => {
+      ctrl.abort();
+      if (activeUrl) URL.revokeObjectURL(activeUrl);
+    };
   }, [src, token]);
-  return <img src={src?.startsWith('/api/previews/') ? objectUrl || undefined : src} alt={alt} {...props} />;
+  return (
+    <img
+      src={src?.startsWith('/api/previews/') ? objectUrl || undefined : src}
+      alt={alt}
+      {...props}
+    />
+  );
 }
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(() => {
     try {
-      const s = JSON.parse(localStorage.getItem("gradstudio.session"));
+      const s = JSON.parse(localStorage.getItem('gradstudio.session'));
       return s?.token && s?.user?.role ? s : null;
     } catch {
       return null;
     }
   });
   const login = (s) => {
-    localStorage.setItem("gradstudio.session", JSON.stringify(s));
+    localStorage.setItem('gradstudio.session', JSON.stringify(s));
     setSession(s);
   };
   const logout = () => {
-    localStorage.removeItem("gradstudio.session");
+    localStorage.removeItem('gradstudio.session');
     setSession(null);
   };
   return (
-    <AuthContext.Provider value={{ ...session, login, logout }}>
-      {children}
-    </AuthContext.Provider>
+    <AuthContext.Provider value={{ ...session, login, logout }}>{children}</AuthContext.Provider>
   );
 }
 export const useAuth = () => useContext(AuthContext);
@@ -115,16 +121,12 @@ export function useResource(path) {
     request(path, { token, signal: ctrl.signal })
       .then((data) => setState({ loading: false, data, error: null }))
       .catch((error) => {
-        if (error.name !== "AbortError")
-          setState({ loading: false, data: null, error });
+        if (error.name !== 'AbortError') setState({ loading: false, data: null, error });
       });
     return () => ctrl.abort();
   }, [path, token, version]);
   const refresh = useCallback(() => setVersion((v) => v + 1), []);
-  const setData = useCallback(
-    (data) => setState({ loading: false, data, error: null }),
-    [],
-  );
+  const setData = useCallback((data) => setState({ loading: false, data, error: null }), []);
   return { ...state, refresh, setData };
 }
 export function Data({ resource, children }) {
@@ -145,23 +147,17 @@ export function Data({ resource, children }) {
     );
   return children(resource.data);
 }
-export function Empty({ children = "Chưa có dữ liệu." }) {
+export function Empty({ children = 'Chưa có dữ liệu.' }) {
   return <p className="empty">{children}</p>;
 }
 export function Badge({ children }) {
   return (
     <span
       className={
-        "badge " +
-        ([
-          "Đã đặt lịch",
-          "Hoàn thành",
-          "Đã chốt lịch",
-          "Đã gửi",
-          "success",
-        ].includes(children)
-          ? "good"
-          : "")
+        'badge ' +
+        (['Đã đặt lịch', 'Hoàn thành', 'Đã chốt lịch', 'Đã gửi', 'success'].includes(children)
+          ? 'good'
+          : '')
       }
     >
       {children}
@@ -189,10 +185,7 @@ export function Guard({ roles }) {
   if (!user)
     return (
       <Navigate
-        to={
-          "/login?returnTo=" +
-          encodeURIComponent(location.pathname + location.search)
-        }
+        to={'/login?returnTo=' + encodeURIComponent(location.pathname + location.search)}
         replace
       />
     );
@@ -203,7 +196,7 @@ export function Layout() {
   const { user, logout } = useAuth();
   const location = useLocation();
   useEffect(() => {
-    document.getElementById("main")?.focus();
+    document.getElementById('main')?.focus();
     window.scrollTo(0, 0);
   }, [location.pathname]);
   return (
@@ -226,14 +219,14 @@ export function Layout() {
             <NavLink to="/" end>
               Dịch vụ
             </NavLink>
-            {user?.role === "customer" && (
+            {user?.role === 'customer' && (
               <>
                 <NavLink to="/conversations">Tư vấn</NavLink>
                 <NavLink to="/bookings">Lịch chụp</NavLink>
                 <NavLink to="/account">Tài khoản</NavLink>
               </>
             )}
-            {user?.role === "admin" && (
+            {user?.role === 'admin' && (
               <>
                 <NavLink to="/admin" end>
                   Tổng quan
@@ -242,8 +235,8 @@ export function Layout() {
                 <NavLink to="/admin/bookings">Booking</NavLink>
               </>
             )}
-            {user?.role === "staff" && <NavLink to="/staff">Công việc</NavLink>}
-            {user?.role === "superadmin" && (
+            {user?.role === 'staff' && <NavLink to="/staff">Công việc</NavLink>}
+            {user?.role === 'superadmin' && (
               <>
                 <NavLink to="/superadmin" end>
                   Tổng quan
@@ -257,7 +250,7 @@ export function Layout() {
                 className="button secondary"
                 onClick={() => {
                   logout();
-                  window.location.replace("/login");
+                  window.location.replace('/login');
                 }}
               >
                 Đăng xuất · {user.name}
@@ -283,44 +276,39 @@ export function Layout() {
           <br />
           Tư vấn và nhận ảnh trong cùng một tài khoản.
         </p>
-        <Link to={user ? homes[user.role] : "/login"}>
-          {user ? "Về không gian của tôi" : "Bắt đầu hành trình"}
+        <Link to={user ? homes[user.role] : '/login'}>
+          {user ? 'Về không gian của tôi' : 'Bắt đầu hành trình'}
         </Link>
       </footer>
     </>
   );
 }
 export const required = (value, min = 1, max = 2000) =>
-  typeof value !== "string" ||
-  value.trim().length < min ||
-  value.trim().length > max
+  typeof value !== 'string' || value.trim().length < min || value.trim().length > max
     ? `Nhập từ ${min} đến ${max} ký tự.`
     : null;
 export const emailError = (value) =>
-  typeof value !== "string" ||
-  value.length > 254 ||
-  !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-    ? "Nhập email hợp lệ."
+  typeof value !== 'string' || value.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+    ? 'Nhập email hợp lệ.'
     : null;
 export function Form({
   initial = {},
   validate = () => ({}),
   onSubmit,
   children,
-  submitLabel = "Lưu thay đổi",
+  submitLabel = 'Lưu thay đổi',
   disabledReason,
-  successMessage = "Đã lưu thành công.",
+  successMessage = 'Đã lưu thành công.',
 }) {
   const [values, setValues] = useState(initial),
     [errors, setErrors] = useState({}),
     [pending, setPending] = useState(false),
-    [message, setMessage] = useState(""),
+    [message, setMessage] = useState(''),
     [done, setDone] = useState(false),
     [tried, setTried] = useState(false);
   const busy = useRef(false);
   const id = useId();
-  const clean = (v) =>
-    Object.fromEntries(Object.entries(validate(v)).filter(([, x]) => !!x));
+  const clean = (v) => Object.fromEntries(Object.entries(validate(v)).filter(([, x]) => !!x));
   const set = (name, value) => {
     setValues((v) => {
       const next = { ...v, [name]: value };
@@ -336,9 +324,9 @@ export function Form({
     const f = clean(values);
     setErrors(f);
     setDone(false);
-    setMessage("");
+    setMessage('');
     if (Object.keys(f).length) {
-      setMessage("Vui lòng kiểm tra các trường được đánh dấu.");
+      setMessage('Vui lòng kiểm tra các trường được đánh dấu.');
       return;
     }
     busy.current = true;
@@ -349,7 +337,7 @@ export function Form({
       setMessage(successMessage);
     } catch (e) {
       setErrors(e.fields || {});
-      setMessage(e.message || "Không thể gửi. Vui lòng thử lại.");
+      setMessage(e.message || 'Không thể gửi. Vui lòng thử lại.');
     } finally {
       busy.current = false;
       setPending(false);
@@ -360,58 +348,45 @@ export function Form({
     <form onSubmit={submit} noValidate aria-busy={pending}>
       {children(f)}
       {message && (
-        <p
-          className={done ? "notice success" : "notice error"}
-          role={done ? "status" : "alert"}
-        >
+        <p className={done ? 'notice success' : 'notice error'} role={done ? 'status' : 'alert'}>
           {message}
         </p>
       )}
       {disabledReason && (
-        <p className="notice" id={id + "-disabled"}>
+        <p className="notice" id={id + '-disabled'}>
           {disabledReason}
         </p>
       )}
       <button
         type="submit"
         disabled={pending || !!disabledReason}
-        aria-describedby={disabledReason ? id + "-disabled" : undefined}
+        aria-describedby={disabledReason ? id + '-disabled' : undefined}
       >
-        {pending ? "Đang xử lý…" : submitLabel}
+        {pending ? 'Đang xử lý…' : submitLabel}
       </button>
     </form>
   );
 }
-export function Field({
-  form: f,
-  name,
-  label,
-  type = "text",
-  options = [],
-  hint,
-  ...props
-}) {
-  const id = f.id + "-" + name;
+export function Field({ form: f, name, label, type = 'text', options = [], hint, ...props }) {
+  const id = f.id + '-' + name;
   const err = f.errors[name];
   const described =
-    [hint ? id + "-hint" : null, err ? id + "-error" : null]
-      .filter(Boolean)
-      .join(" ") || undefined;
+    [hint ? id + '-hint' : null, err ? id + '-error' : null].filter(Boolean).join(' ') || undefined;
   const common = {
     id,
     name,
-    "aria-invalid": !!err,
-    "aria-describedby": described,
+    'aria-invalid': !!err,
+    'aria-describedby': described,
     disabled: f.pending,
     ...props,
   };
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      {type === "select" ? (
+      {type === 'select' ? (
         <select
           {...common}
-          value={f.values[name] ?? ""}
+          value={f.values[name] ?? ''}
           onChange={(e) => f.set(name, e.target.value)}
         >
           <option value="">Chọn…</option>
@@ -421,29 +396,25 @@ export function Field({
             </option>
           ))}
         </select>
-      ) : type === "textarea" ? (
+      ) : type === 'textarea' ? (
         <textarea
           {...common}
-          value={f.values[name] ?? ""}
+          value={f.values[name] ?? ''}
           onChange={(e) => f.set(name, e.target.value)}
         />
-      ) : type === "file" ? (
-        <input
-          {...common}
-          type="file"
-          onChange={(e) => f.set(name, e.target.files[0] || null)}
-        />
+      ) : type === 'file' ? (
+        <input {...common} type="file" onChange={(e) => f.set(name, e.target.files[0] || null)} />
       ) : (
         <input
           {...common}
           type={type}
-          value={f.values[name] ?? ""}
+          value={f.values[name] ?? ''}
           onChange={(e) =>
             f.set(
               name,
-              type === "number"
-                ? e.target.value === ""
-                  ? ""
+              type === 'number'
+                ? e.target.value === ''
+                  ? ''
                   : Number(e.target.value)
                 : e.target.value,
             )
@@ -451,12 +422,12 @@ export function Field({
         />
       )}
       {hint && (
-        <p className="hint" id={id + "-hint"}>
+        <p className="hint" id={id + '-hint'}>
           {hint}
         </p>
       )}
       {err && (
-        <p className="field-error" id={id + "-error"}>
+        <p className="field-error" id={id + '-error'}>
           {err}
         </p>
       )}
@@ -514,8 +485,8 @@ export function BookingCard({ booking: b, to }) {
         </Link>
       </div>
       <p className="hint">
-        Cọc: {b.depositPaid ? "Đã thanh toán" : "Chưa thanh toán"} · Còn lại:{" "}
-        {b.balancePaid ? "Đã thanh toán" : "Chưa thanh toán"}
+        Cọc: {b.depositPaid ? 'Đã thanh toán' : 'Chưa thanh toán'} · Còn lại:{' '}
+        {b.balancePaid ? 'Đã thanh toán' : 'Chưa thanh toán'}
       </p>
     </article>
   );

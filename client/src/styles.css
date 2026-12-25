@@ -1,33 +1,33 @@
 @font-face {
-  font-family: "Be Vietnam Pro";
-  src: url("/fonts/BeVietnamPro-Regular.ttf") format("truetype");
+  font-family: 'Be Vietnam Pro';
+  src: url('/fonts/BeVietnamPro-Regular.ttf') format('truetype');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "Be Vietnam Pro";
-  src: url("/fonts/BeVietnamPro-Medium.ttf") format("truetype");
+  font-family: 'Be Vietnam Pro';
+  src: url('/fonts/BeVietnamPro-Medium.ttf') format('truetype');
   font-style: normal;
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: "Be Vietnam Pro";
-  src: url("/fonts/BeVietnamPro-SemiBold.ttf") format("truetype");
+  font-family: 'Be Vietnam Pro';
+  src: url('/fonts/BeVietnamPro-SemiBold.ttf') format('truetype');
   font-style: normal;
   font-weight: 600;
   font-display: swap;
 }
 @font-face {
-  font-family: "Be Vietnam Pro";
-  src: url("/fonts/BeVietnamPro-Bold.ttf") format("truetype");
+  font-family: 'Be Vietnam Pro';
+  src: url('/fonts/BeVietnamPro-Bold.ttf') format('truetype');
   font-style: normal;
   font-weight: 700;
   font-display: swap;
 }
 :root {
-  font-family: "Be Vietnam Pro", sans-serif;
+  font-family: 'Be Vietnam Pro', sans-serif;
   color: #282924;
   background: #f6f4ee;
   font-synthesis: none;
@@ -165,14 +165,14 @@ select {
   background-position: right 12px center;
   padding-right: 35px;
 }
-input[type="checkbox"] {
+input[type='checkbox'] {
   width: 22px;
   height: 22px;
   min-height: 22px;
   accent-color: var(--green);
   flex-shrink: 0;
 }
-input[type="file"] {
+input[type='file'] {
   max-width: 100%;
   font-size: 0.9rem;
 }

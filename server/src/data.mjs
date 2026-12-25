@@ -11,8 +11,11 @@ const readTables = {
   reminders: 'SELECT data FROM reminders ORDER BY id',
 };
 const deleteTables = [
-  'DELETE FROM reminders', 'DELETE FROM jobs', 'DELETE FROM payments',
-  'DELETE FROM bookings', 'DELETE FROM conversations',
+  'DELETE FROM reminders',
+  'DELETE FROM jobs',
+  'DELETE FROM payments',
+  'DELETE FROM bookings',
+  'DELETE FROM conversations',
 ];
 
 export async function schema() {
@@ -24,7 +27,9 @@ async function load(client) {
   const state = {};
   const singletons = await client.query('SELECT key, data FROM singleton_data');
   for (const row of singletons.rows) state[row.key] = row.data;
-  const users = await client.query('SELECT id, name, role, email, password_hash AS "passwordHash" FROM users ORDER BY id');
+  const users = await client.query(
+    'SELECT id, name, role, email, password_hash AS "passwordHash" FROM users ORDER BY id',
+  );
   state.users = users.rows;
   for (const [name, sql] of Object.entries(readTables)) {
     const result = await client.query(sql);
@@ -41,19 +46,41 @@ async function save(client, state) {
     );
   }
   for (const key of ['catalogue', 'resources', 'settings', 'busy']) {
-    await client.query('INSERT INTO singleton_data (key, data) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET data=EXCLUDED.data', [key, JSON.stringify(state[key])]);
+    await client.query(
+      'INSERT INTO singleton_data (key, data) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET data=EXCLUDED.data',
+      [key, JSON.stringify(state[key])],
+    );
   }
   for (const sql of deleteTables) await client.query(sql);
   for (const row of state.conversations)
-    await client.query('INSERT INTO conversations (id,customer_id,data) VALUES ($1,$2,$3)', [row.id, row.customerId, row]);
+    await client.query('INSERT INTO conversations (id,customer_id,data) VALUES ($1,$2,$3)', [
+      row.id,
+      row.customerId,
+      row,
+    ]);
   for (const row of state.bookings)
-    await client.query('INSERT INTO bookings (id,customer_id,conversation_id,data) VALUES ($1,$2,$3,$4)', [row.id, row.customerId, row.conversationId, row]);
+    await client.query(
+      'INSERT INTO bookings (id,customer_id,conversation_id,data) VALUES ($1,$2,$3,$4)',
+      [row.id, row.customerId, row.conversationId, row],
+    );
   for (const row of state.payments)
-    await client.query('INSERT INTO payments (id,booking_id,data) VALUES ($1,$2,$3)', [row.id, row.bookingId, row]);
+    await client.query('INSERT INTO payments (id,booking_id,data) VALUES ($1,$2,$3)', [
+      row.id,
+      row.bookingId,
+      row,
+    ]);
   for (const row of state.jobs)
-    await client.query('INSERT INTO jobs (id,booking_id,staff_id,data) VALUES ($1,$2,$3,$4)', [row.id, row.bookingId, row.staffId, row]);
+    await client.query('INSERT INTO jobs (id,booking_id,staff_id,data) VALUES ($1,$2,$3,$4)', [
+      row.id,
+      row.bookingId,
+      row.staffId,
+      row,
+    ]);
   for (const row of state.reminders)
-    await client.query('INSERT INTO reminders (id,booking_id,send_at,emailed_at,data) VALUES ($1,$2,$3,$4,$5)', [row.id, row.bookingId, row.sendAt, row.emailedAt || null, row]);
+    await client.query(
+      'INSERT INTO reminders (id,booking_id,send_at,emailed_at,data) VALUES ($1,$2,$3,$4,$5)',
+      [row.id, row.bookingId, row.sendAt, row.emailedAt || null, row],
+    );
 }
 
 export async function withState(fn, write = false) {

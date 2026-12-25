@@ -1,5 +1,5 @@
-import React from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import React from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Badge,
   Data,
@@ -14,9 +14,9 @@ import {
   required,
   useAuth,
   useResource,
-} from "./core";
+} from './core';
 export function Home() {
-  const r = useResource("/api/catalogue");
+  const r = useResource('/api/catalogue');
   if (r.loading || r.error) {
     return (
       <Page title="GradStudio">
@@ -43,17 +43,12 @@ export function Home() {
               </div>
               <div className="hero-note">
                 <span aria-hidden="true">—</span>
-                <p>
-                  Từ buổi tư vấn đầu tiên đến ngày bạn nhận trọn bộ ảnh.
-                </p>
+                <p>Từ buổi tư vấn đầu tiên đến ngày bạn nhận trọn bộ ảnh.</p>
               </div>
             </div>
             <div className="hero-art">
               {d.photos[0] ? (
-                <img
-                  src={d.photos[0].url}
-                  alt="Minh họa mũ tốt nghiệp và tấm bằng"
-                />
+                <img src={d.photos[0].url} alt="Minh họa mũ tốt nghiệp và tấm bằng" />
               ) : (
                 <Empty>Chưa có ảnh giới thiệu.</Empty>
               )}
@@ -76,14 +71,13 @@ export function Home() {
               {d.services.length ? (
                 d.services.map((s) => (
                   <article className="service" key={s.id}>
-                    <img src={s.image} alt={"Minh họa dịch vụ " + s.name} />
+                    <img src={s.image} alt={'Minh họa dịch vụ ' + s.name} />
                     <div>
                       <p className="eyebrow">Chọn buổi chụp phù hợp</p>
                       <h3>{s.name}</h3>
                       <p>{s.description}</p>
                       <strong>
-                        Từ {money(s.fromPrice)}{" "}
-                        <span className="muted">{s.unit}</span>
+                        Từ {money(s.fromPrice)} <span className="muted">{s.unit}</span>
                       </strong>
                       <Link className="button secondary" to="/conversations">
                         Tư vấn {s.name.toLowerCase()}
@@ -101,8 +95,8 @@ export function Home() {
               <p className="eyebrow">Gói chụp và dịch vụ</p>
               <h2>Sẵn sàng cho ngày của bạn.</h2>
               <p className="muted">
-                Thống nhất lịch trong tư vấn. Thanh toán cọc thành công để giữ
-                lịch. Chọn ảnh và nhận file ngay trong tài khoản.
+                Thống nhất lịch trong tư vấn. Thanh toán cọc thành công để giữ lịch. Chọn ảnh và
+                nhận file ngay trong tài khoản.
               </p>
             </div>
             <div>
@@ -145,8 +139,8 @@ export function Home() {
               {d.reviews.length ? (
                 d.reviews.map((v) => (
                   <figure className="review" key={v.id}>
-                    <p role="img" aria-label={v.rating + " trên 5 sao"}>
-                      {"★".repeat(v.rating)}
+                    <p role="img" aria-label={v.rating + ' trên 5 sao'}>
+                      {'★'.repeat(v.rating)}
                     </p>
                     <blockquote>{v.text}</blockquote>
                     <figcaption>
@@ -198,9 +192,7 @@ export function Login() {
           Những kỷ niệm đẹp,
           <br />ở cùng một nơi.
         </h1>
-        <p>
-          Tư vấn, xem lịch chụp, chọn ảnh và nhận file trong tài khoản của bạn.
-        </p>
+        <p>Tư vấn, xem lịch chụp, chọn ảnh và nhận file trong tài khoản của bạn.</p>
         <span className="auth-monogram" aria-hidden="true">
           GS
         </span>
@@ -208,28 +200,29 @@ export function Login() {
       <section className="auth-card" aria-labelledby="login-title">
         <p className="eyebrow">Đăng nhập tài khoản</p>
         <h2 id="login-title">Đăng nhập</h2>
-        {new URLSearchParams(location.search).has('expired') && <p role="alert" className="notice">Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.</p>}
+        {new URLSearchParams(location.search).has('expired') && (
+          <p role="alert" className="notice">
+            Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.
+          </p>
+        )}
         <p className="muted">Tiếp tục hành trình của bạn tại GradStudio.</p>
         <Form
-          initial={{ email: "", password: "" }}
+          initial={{ email: '', password: '' }}
           validate={(v) => ({
             email: emailError(v.email),
             password: required(v.password, 6, 100),
           })}
           submitLabel="Đăng nhập"
           onSubmit={async (v) => {
-            const s = await request("/api/auth/login", {
-              method: "POST",
+            const s = await request('/api/auth/login', {
+              method: 'POST',
               body: v,
             });
             auth.login(s);
-            const from = new URLSearchParams(location.search).get("returnTo");
-            navigate(
-              from?.startsWith("/") && !from.startsWith("//")
-                ? from
-                : homes[s.user.role],
-              { replace: true },
-            );
+            const from = new URLSearchParams(location.search).get('returnTo');
+            navigate(from?.startsWith('/') && !from.startsWith('//') ? from : homes[s.user.role], {
+              replace: true,
+            });
           }}
         >
           {(f) => (
@@ -281,7 +274,7 @@ export function Forbidden() {
       title="Bạn không có quyền mở trang này."
       description="Mỗi tài khoản có không gian làm việc riêng."
     >
-      <Link className="button" to={user ? homes[user.role] : "/login"}>
+      <Link className="button" to={user ? homes[user.role] : '/login'}>
         Về không gian của tôi
       </Link>
     </Page>
