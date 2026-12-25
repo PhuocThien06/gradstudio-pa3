@@ -1,19 +1,17 @@
 # GradStudio project rules
 
-## PA#4 server rules
+## Stack and authority
 
-Server stack: Express, PostgreSQL 17 through `DATABASE_URL`, `pg` parameterized queries, Node `crypto.scrypt` password hashes, signed JWT, local preview storage under `UPLOAD_DIR`, VNPay sandbox and SMTP reminders. `server/.env.example` lists all variables. The PA#4 rubric and `docs/api/` govern the server. Keep payment amounts and roles on the server.
+React 19, Vite 7, React Router, bundled CSS; Express 4, PostgreSQL through `DATABASE_URL`, parameterized `pg` queries, signed JWT, local previews under `UPLOAD_DIR`, VNPay **sandbox**. Read `brief.md` and `docs/api/README.md` before changing behavior. Keep the API contract in a separate, dated commit before implementing an authorized change. All client data goes through relative `/api` requests; roles, amounts, payment state and booking conflicts are decided on the server.
 
-Never commit `.env`, sandbox credentials or upload files; use open `cors()`; put request data in SQL string interpolation; trust a payment result without verifying its signature and amount; accept a file by extension or declared MIME alone; edit a test or contract to make code pass; claim a check or human decision that did not happen. Commit tests red before implementation and inspect `git diff -- server/test docs/api mock` after code changes.
+## Gates (Node 22, from repository root)
 
-Stack: React, Vite, React Router in declarative BrowserRouter mode; plain bundled CSS; native form validation helpers. No extra dependency without the user's agreement.
+Install with `npm ci --ignore-scripts`, then the same command with `--prefix client` and `--prefix server`. Supply the test variables from `server/.env.example` and an isolated PostgreSQL database. Run `npm run format:check`, `npm run lint`, `npm run test:server`, `npm run build:client`, and `git diff --exit-code -- client/dist`. These same commands run in `.github/workflows/ci.yml` on each push and pull request. Read failures before fixing code; never weaken, skip or edit a check merely to turn it green.
 
-Read brief.md and docs/api/README.md before implementation. Contract is authoritative. Only call documented endpoints. If an endpoint is missing, stop that feature and report it. Do not silently modify docs/api/ or mock/ to fit client code. An explicitly authorized API correction needs a dated Changes entry and a separate commit before the client uses it.
+## Product conventions
 
-Never: embed catalogue, messages, bookings, staff or photo records in components; use absolute API URLs; create role-switch controls; promise a held slot before a successful deposit and clash recheck; use unlicensed identifiable people; leave dead links; fake logs, product-owner decisions, test results or commit history.
+Every data screen has loading, retryable error and empty states. Forms retain values and map field errors to labeled inputs. Auth returns to the requested route after sign-in and clears the return target on logout. Confirm conflicts with separate staff, makeup and room availability. A booking holds no resources until deposit success and a fresh clash check. A paid photo selection is final; a completed, fully paid shoot cannot be downgraded. On payment retry, create a new attempt with a unique `vnp_TxnRef`; never link to an old signed checkout. Verify the gateway signature, reference and server amount before changing payment state. Show the clash result alone, without a generic green success notice. At 360/768/1280 px, verify direct routes, 44px targets and no horizontal scroll.
 
-All app data comes through relative /api requests. Each data screen needs loading, retryable error and empty-list UI. One request per resource; no polling. Auth token/user live in one context and persist together; clear both on logout. Route guards check roles and return to the requested path after login.
+## Never
 
-Every input has a visible label. Validate before sending, retain values on errors, attach field errors using aria-describedby, map API 400 fields, block duplicate submissions. JPEG/PNG/WebP previews: at most 5 MiB each. One h1, semantic landmarks, proper heading hierarchy, links for navigation and buttons for actions. At 360/768/1280 px: no horizontal scroll; standalone interactive targets at least 44px.
-
-Verify G1-G11, direct routes, all roles, normal/slow/error/empty modes, contract-check on a fresh mock, final Vite build, rendered HTML validity, and offline locality. Keep client/dist and hidden .git in submission, exclude every node_modules. Commit actual completed stages as work progresses. Do not rewrite history to invent PA#2.
+Never commit `.env`, gateway or mail credentials, or uploaded files. Never use a live payment gateway, call real customers, reset the live database, or push to `main` without the student's explicit decision. Never accept a file solely by extension or declared MIME; trust a payment return without its signature; interpolate request data into SQL; change `docs/api/` or tests to hide a failure; invent user checks, AI-LOG entries or commit history. Keep source and `client/dist` in sync, and exclude all `node_modules` from submissions.
