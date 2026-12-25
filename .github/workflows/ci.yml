@@ -1,0 +1,49 @@
+name: GradStudio gates
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: gradstudio
+          POSTGRES_PASSWORD: test_only_password
+          POSTGRES_DB: gradstudio_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U gradstudio -d gradstudio_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://gradstudio:test_only_password@localhost:5432/gradstudio_ci
+      JWT_SECRET: ci_only_long_secret_for_gradstudio_server_tests_2026
+      VNP_TMN_CODE: CI_TEST_MERCHANT
+      VNP_HASH_SECRET: ci_only_fake_sandbox_hash_key_for_tests
+      VNP_RETURN_URL: http://localhost:4173/payments/result
+      APP_NOW: 2026-10-23T14:00:00+07:00
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+      - name: Formatter
+        run: npm run format:check
+      - name: Linter
+        run: npm run lint
+      - name: HTTP tests
+        run: npm run test:server
+      - name: Front-end build
+        run: npm run build:client
+      - name: Build matches committed dist
+        run: git diff --exit-code -- client/dist
