@@ -28,7 +28,11 @@ export function createDomain(state, config) {
     1023,
     ...state.bookings.map((x) => Number(x.id.match(/^GS-(\d+)$/)?.[1] || 0)),
   );
-  const safeUser = ({ passwordHash, ...u }) => u;
+  const safeUser = (u) => {
+    const result = { ...u };
+    delete result.passwordHash;
+    return result;
+  };
   const error = (status, code, message, fields = {}) =>
     Object.assign(new Error(message), { status, code, fields });
   const invalid = (fields) => {
@@ -63,12 +67,6 @@ export function createDomain(state, config) {
     typeof s === 'string' && s.trim().length >= min && s.trim().length <= max;
   const emailOK = (s) =>
     typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
-  const listEmpty = (x) =>
-    Array.isArray(x)
-      ? []
-      : x && typeof x === 'object'
-        ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, listEmpty(v)]))
-        : x;
   function getConversation(u, id) {
     allow(u, 'customer', 'admin');
     const c = find(state.conversations, id);
@@ -325,7 +323,9 @@ export function createDomain(state, config) {
     try {
       const claims = jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'] });
       u = state.users.find((x) => x.id === claims.sub && x.role === claims.role);
-    } catch {}
+    } catch {
+      u = undefined;
+    }
     if (!u) throw error(401, 'UNAUTHORIZED', 'Vui lòng đăng nhập.');
     if (parts.some((part) => part.length > 80)) invalid({ id: 'ID tối đa 80 ký tự.' });
     if (parts[1] === 'previews' && parts.length === 3 && method === 'GET') {
@@ -621,7 +621,9 @@ export function createDomain(state, config) {
         let url;
         try {
           url = new URL(body.url);
-        } catch {}
+        } catch {
+          url = undefined;
+        }
         invalid(
           typeof body.url === 'string' && body.url.length <= 2048 && url?.protocol === 'https:'
             ? {}

@@ -10,10 +10,8 @@ import {
   Page,
   PrivateImage,
   Schedule,
-  day,
   money,
   request,
-  required,
   useAuth,
   useResource,
 } from './core';
@@ -614,25 +612,40 @@ export function PaymentResult() {
   const [params] = useSearchParams();
   const id = params.get('id') || 'missing';
   const r = useResource('/api/payments/' + encodeURIComponent(id));
+  const refreshPayment = r.refresh;
   const { token } = useAuth();
-  const [confirmation, setConfirmation] = React.useState({ loading: false, error: null });
   const query = params.toString();
+  const shouldConfirm = params.has('vnp_SecureHash') && id !== 'missing';
+  const confirmationKey = JSON.stringify([id, query, token]);
+  const [completedConfirmation, setCompletedConfirmation] = React.useState(null);
+  const confirmation = shouldConfirm
+    ? completedConfirmation?.key === confirmationKey
+      ? completedConfirmation
+      : { loading: true, error: null }
+    : { loading: false, error: null };
   React.useEffect(() => {
-    if (!params.has('vnp_SecureHash') || id === 'missing') return;
+    if (!shouldConfirm) return;
+    let active = true;
     const signed = new URLSearchParams(query);
     signed.delete('id');
-    setConfirmation({ loading: true, error: null });
     request(`/api/payments/${encodeURIComponent(id)}/result`, {
       token,
       method: 'POST',
       body: { returnQuery: signed.toString() },
     })
       .then(() => {
-        setConfirmation({ loading: false, error: null });
-        r.refresh();
+        if (active) {
+          setCompletedConfirmation({ key: confirmationKey, loading: false, error: null });
+          refreshPayment();
+        }
       })
-      .catch((error) => setConfirmation({ loading: false, error }));
-  }, [id, query, token]);
+      .catch((error) => {
+        if (active) setCompletedConfirmation({ key: confirmationKey, loading: false, error });
+      });
+    return () => {
+      active = false;
+    };
+  }, [shouldConfirm, id, query, token, confirmationKey, refreshPayment]);
   return (
     <Page eyebrow="Kết quả thanh toán" title="Trạng thái thanh toán">
       {confirmation.loading && <p role="status">Đang xác minh kết quả có chữ ký từ VNPay…</p>}

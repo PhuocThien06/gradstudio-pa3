@@ -1,12 +1,4 @@
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react';
+import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router-dom';
 
 const AuthContext = createContext(null);
@@ -110,24 +102,30 @@ export const useAuth = () => useContext(AuthContext);
 export function useResource(path) {
   const { token } = useAuth();
   const [version, setVersion] = useState(0);
+  const resourceKey = JSON.stringify([path, token, version]);
   const [state, setState] = useState({
+    key: resourceKey,
     loading: true,
     data: null,
     error: null,
   });
   useEffect(() => {
     const ctrl = new AbortController();
-    setState({ loading: true, data: null, error: null });
     request(path, { token, signal: ctrl.signal })
-      .then((data) => setState({ loading: false, data, error: null }))
+      .then((data) => setState({ key: resourceKey, loading: false, data, error: null }))
       .catch((error) => {
-        if (error.name !== 'AbortError') setState({ loading: false, data: null, error });
+        if (error.name !== 'AbortError')
+          setState({ key: resourceKey, loading: false, data: null, error });
       });
     return () => ctrl.abort();
-  }, [path, token, version]);
+  }, [path, token, resourceKey]);
   const refresh = useCallback(() => setVersion((v) => v + 1), []);
-  const setData = useCallback((data) => setState({ loading: false, data, error: null }), []);
-  return { ...state, refresh, setData };
+  const setData = useCallback(
+    (data) => setState({ key: resourceKey, loading: false, data, error: null }),
+    [resourceKey],
+  );
+  const current = state.key === resourceKey ? state : { loading: true, data: null, error: null };
+  return { ...current, refresh, setData };
 }
 export function Data({ resource, children }) {
   if (resource.loading)

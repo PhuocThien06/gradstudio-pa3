@@ -16,7 +16,7 @@ export function createApp() {
     res.set('X-Content-Type-Options', 'nosniff');
     next();
   });
-  app.get('/vnpay/ipn', async (req, res, next) => {
+  app.get('/vnpay/ipn', async (req, res) => {
     try {
       const returnQuery = new URL(req.originalUrl, 'http://localhost').search.slice(1);
       const [status, payload] = await withState(
@@ -58,6 +58,7 @@ export function createApp() {
   });
   app.use((req, res, next) => next(apiError(404, 'NOT_FOUND', 'Không tìm thấy dữ liệu.')));
   app.use((error, req, res, next) => {
+    void next;
     const tooLarge = error.type === 'entity.too.large';
     const badJson = error instanceof SyntaxError && error.status === 400;
     const status = tooLarge ? 413 : badJson ? 400 : error.status || 500;

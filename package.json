@@ -6,7 +6,7 @@
   "scripts": {
     "format:check": "prettier --check client/src server/src server/test client/vite.config.js eslint.config.mjs .github/workflows/ci.yml package.json client/package.json server/package.json",
     "format:write": "prettier --write client/src server/src server/test client/vite.config.js eslint.config.mjs .github/workflows/ci.yml package.json client/package.json server/package.json",
-    "lint": "eslint client/src server/src server/test client/vite.config.js",
+    "lint": "eslint --max-warnings=0 client/src server/src server/test client/vite.config.js",
     "test:server": "npm --prefix server test",
     "build:client": "npm --prefix client run build"
   },
