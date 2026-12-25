@@ -1,0 +1,243 @@
+Fresh clone; Node 22; isolated PostgreSQL database; fake sandbox keys. Secrets are not printed.
+
+$ npm run format:check
+
+> gradstudio-harness@1.0.0 format:check
+> prettier --check client/src server/src server/test client/vite.config.js eslint.config.mjs .github/workflows/ci.yml package.json client/package.json server/package.json
+
+Checking formatting...
+All matched files use Prettier code style!
+[exit 0]
+
+$ npm run lint
+
+> gradstudio-harness@1.0.0 lint
+> eslint --max-warnings=0 client/src server/src server/test client/vite.config.js
+[exit 0]
+
+$ npm run test:server
+
+> gradstudio-harness@1.0.0 test:server
+> npm --prefix server test
+
+
+> gradstudio-server@0.1.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: R1 clash checks staff and room, names Mai, and offers a free time
+ok 1 - R1 clash checks staff and room, names Mai, and offers a free time
+  ---
+  duration_ms: 406.505761
+  type: 'test'
+  ...
+# Subtest: R2 booking requires the customer to accept the proposed time
+ok 2 - R2 booking requires the customer to accept the proposed time
+  ---
+  duration_ms: 473.573707
+  type: 'test'
+  ...
+# Subtest: R3 price, deposit and remainder come from the package
+ok 3 - R3 price, deposit and remainder come from the package
+  ---
+  duration_ms: 1195.119049
+  type: 'test'
+  ...
+# Subtest: R4 successful signed deposit rechecks resources and creates jobs and a reminder once
+ok 4 - R4 successful signed deposit rechecks resources and creates jobs and a reminder once
+  ---
+  duration_ms: 2084.415683
+  type: 'test'
+  ...
+# Subtest: R4 second pending booking stays unpaid and names the resource taken at deposit
+ok 5 - R4 second pending booking stays unpaid and names the resource taken at deposit
+  ---
+  duration_ms: 1490.645639
+  type: 'test'
+  ...
+# Subtest: R5 only owner chooses from booking previews within the package limit
+ok 6 - R5 only owner chooses from booking previews within the package limit
+  ---
+  duration_ms: 1058.874658
+  type: 'test'
+  ...
+# Subtest: R5 paid photo selection cannot be changed after the balance succeeds
+ok 7 - R5 paid photo selection cannot be changed after the balance succeeds
+  ---
+  duration_ms: 290.229267
+  type: 'test'
+  ...
+# Subtest: R6 remaining payment and receipt require earlier steps
+ok 8 - R6 remaining payment and receipt require earlier steps
+  ---
+  duration_ms: 281.367945
+  type: 'test'
+  ...
+# Subtest: R6 full server flow advances only after shoot, preview, selection, balance and delivery
+ok 9 - R6 full server flow advances only after shoot, preview, selection, balance and delivery
+  ---
+  duration_ms: 467.419114
+  type: 'test'
+  ...
+# Subtest: R6 paid shoot cannot regress when photographer updates the job
+ok 10 - R6 paid shoot cannot regress when photographer updates the job
+  ---
+  duration_ms: 558.590546
+  type: 'test'
+  ...
+# Subtest: R7 reschedule rechecks clash and cancellation frees resources
+ok 11 - R7 reschedule rechecks clash and cancellation frees resources
+  ---
+  duration_ms: 414.93402
+  type: 'test'
+  ...
+# Subtest: R8 signed result rejects forged amount and failed payment changes nothing
+ok 12 - R8 signed result rejects forged amount and failed payment changes nothing
+  ---
+  duration_ms: 387.73333
+  type: 'test'
+  ...
+# Subtest: R8 VNPay URL uses an alphanumeric reference and the server amount
+ok 13 - R8 VNPay URL uses an alphanumeric reference and the server amount
+  ---
+  duration_ms: 370.689292
+  type: 'test'
+  ...
+# Subtest: R8 public IPN verifies the signature, updates once, and rejects a forged callback
+ok 14 - R8 public IPN verifies the signature, updates once, and rejects a forged callback
+  ---
+  duration_ms: 408.759603
+  type: 'test'
+  ...
+# Subtest: R9 reminder is listed for the customer and absent after cancellation
+ok 15 - R9 reminder is listed for the customer and absent after cancellation
+  ---
+  duration_ms: 395.538093
+  type: 'test'
+  ...
+# Subtest: R9 due reminder reaches SMTP once with booking, time and place
+ok 16 - R9 due reminder reaches SMTP once with booking, time and place
+  ---
+  duration_ms: 436.600068
+  type: 'test'
+  ...
+# Subtest: S1 injection strings cannot sign in or expand lists
+ok 17 - S1 injection strings cannot sign in or expand lists
+  ---
+  duration_ms: 323.545488
+  type: 'test'
+  ...
+# Subtest: S2 missing or forged JWT is refused
+ok 18 - S2 missing or forged JWT is refused
+  ---
+  duration_ms: 268.806084
+  type: 'test'
+  ...
+# Subtest: S3 attacker Origin receives no CORS permission
+ok 19 - S3 attacker Origin receives no CORS permission
+  ---
+  duration_ms: 258.069191
+  type: 'test'
+  ...
+# Subtest: S4 other customer and unassigned staff cannot act on a booking
+ok 20 - S4 other customer and unassigned staff cannot act on a booking
+  ---
+  duration_ms: 450.276057
+  type: 'test'
+  ...
+# Subtest: S5 preview upload rejects oversized and disguised files and sanitizes names
+ok 21 - S5 preview upload rejects oversized and disguised files and sanitizes names
+  ---
+  duration_ms: 303.053857
+  type: 'test'
+  ...
+# Subtest: C1 invalid path IDs and malformed JSON receive field errors
+ok 22 - C1 invalid path IDs and malformed JSON receive field errors
+  ---
+  duration_ms: 300.998544
+  type: 'test'
+  ...
+# Subtest: S2 rejects edited and foreign-secret JWTs and gives one sign-in error
+ok 23 - S2 rejects edited and foreign-secret JWTs and gives one sign-in error
+  ---
+  duration_ms: 304.488231
+  type: 'test'
+  ...
+# Subtest: S4 denies every cross-owner action and leaves lists scoped
+ok 24 - S4 denies every cross-owner action and leaves lists scoped
+  ---
+  duration_ms: 487.079115
+  type: 'test'
+  ...
+# Subtest: S5 rejected preview leaves no file and accepted file has safe path and image type
+ok 25 - S5 rejected preview leaves no file and accepted file has safe path and image type
+  ---
+  duration_ms: 341.576462
+  type: 'test'
+  ...
+# Subtest: C1 optional ignoreBookingId rejects a wrong type with its field name
+ok 26 - C1 optional ignoreBookingId rejects a wrong type with its field name
+  ---
+  duration_ms: 264.8883
+  type: 'test'
+  ...
+# Subtest: C1 required fields across resource writes report 400 per field
+ok 27 - C1 required fields across resource writes report 400 per field
+  ---
+  duration_ms: 419.985188
+  type: 'test'
+  ...
+# Subtest: R8 explicit retry uses current merchant configuration with a new attempt
+ok 28 - R8 explicit retry uses current merchant configuration with a new attempt
+  ---
+  duration_ms: 334.395058
+  type: 'test'
+  ...
+# Subtest: R8 retry creates a new reference and cannot apply an abandoned attempt
+ok 29 - R8 retry creates a new reference and cannot apply an abandoned attempt
+  ---
+  duration_ms: 376.975482
+  type: 'test'
+  ...
+# Subtest: R8 gateway reference stays unique after reseeding the same merchant database
+ok 30 - R8 gateway reference stays unique after reseeding the same merchant database
+  ---
+  duration_ms: 1478.913623
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16828.199813
+[exit 0]
+
+$ npm run build:client
+
+> gradstudio-harness@1.0.0 build:client
+> npm --prefix client run build
+
+
+> gradstudio-client@1.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+node_modules/react-router/dist/development/index.mjs (11:0): Module level directives cause errors when bundled, "use client" in "node_modules/react-router/dist/development/index.mjs" was ignored.
+node_modules/react-router/dist/development/dom-export.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/react-router/dist/development/dom-export.mjs" was ignored.
+✓ 45 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.61 kB │ gzip:  0.40 kB
+dist/assets/index-DzBvJf30.css   14.14 kB │ gzip:  4.01 kB
+dist/assets/index-Dyz1G1Af.js   318.87 kB │ gzip: 98.22 kB
+✓ built in 2.83s
+[exit 0]
+
+$ git diff --exit-code -- client/dist
+
+[exit 0]

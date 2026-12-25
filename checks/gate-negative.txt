@@ -1,0 +1,14 @@
+Disposable fresh clone at d992996; altered only client/dist/index.html after install/build.
+$ git diff --exit-code -- client/dist
+diff --git a/client/dist/index.html b/client/dist/index.html
+index f9cc5e4..26c8fb0 100644
+--- a/client/dist/index.html
++++ b/client/dist/index.html
+@@ -11,3 +11,5 @@
+   </head>
+   <body><div id="root"></div></body>
+ </html>
++
++<!-- controlled gate probe -->
+exit status: 1
+Restored disposable clone; git diff --exit-code -- client/dist: 0
