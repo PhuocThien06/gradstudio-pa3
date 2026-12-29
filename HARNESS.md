@@ -53,7 +53,7 @@ The student requested these after the missing cross-milestone Actions history wa
 | PA#3 submitted `main` (`0f9535b`) | `audit/pa3-retrospective`: locked client install/build, committed-dist diff and 35 contract examples against a freshly started mock with strict values. | [Run 52545863592](https://github.com/PhuocThien06/gradstudio-pa3/actions/runs/52545863592), green at `9153bf5`. The first green run was `52545123948`; the new commit only gave the workflow a distinct filename so the Actions list displays its PA#3 name. |
 | PA#4 submitted `pa4` (`159631c`) | `audit/pa4-retrospective`: locked client/server install, 30 HTTP tests on isolated PostgreSQL 17, client build and committed-dist diff. | [Run 52545883853](https://github.com/PhuocThien06/gradstudio-pa3/actions/runs/52545883853), green at `f6f857a`. The first green run was `52545143132`; the new commit only gave the workflow a distinct filename so the Actions list displays its PA#4 name. |
 
-The workflow files are on their audit branches and can be inspected there. The PA#5 final-commit commands above remain the ones the marker should run; the retrospective commands are additional evidence for the older source, not replacements for those gates.
+The workflow files are on their audit branches and can be inspected there; `checks/retrospective-runs.txt` gives the compact run/ref record. The PA#5 final-commit commands above remain the ones the marker should run; the retrospective commands are additional evidence for the older source, not replacements for those gates.
 
 ## 4. Rules-file timeline
 
