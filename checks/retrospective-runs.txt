@@ -1,0 +1,26 @@
+GradStudio old-code CI audit — 2026-12-29 (during PA#5)
+
+These are genuine new GitHub Actions runs of preserved old code. They do not
+claim that Actions existed during PA#2, PA#3 or PA#4. Original milestone refs
+remain unchanged; only separately named audit branches gained workflow files.
+
+PA#2 source: tag pa2-submitted-24120139, 9a86fe5
+Audit branch: audit/pa2-retrospective, 8aab660
+Action: https://github.com/PhuocThien06/gradstudio-pa3/actions/runs/52545415611
+Result: success; nine static page/width browser cases with JavaScript disabled.
+Earlier audit setup failures: 52545107909 and 52545318791, Chromium install
+step on runner. Browser assertions were retained; runner Chrome then passed.
+
+PA#3 source: submitted main, 0f9535b
+Audit branch: audit/pa3-retrospective, 9153bf5
+Action: https://github.com/PhuocThien06/gradstudio-pa3/actions/runs/52545863592
+Result: success; locked client build, dist comparison, 35/35 contract examples.
+
+PA#4 source: submitted pa4, 159631c
+Audit branch: audit/pa4-retrospective, f6f857a
+Action: https://github.com/PhuocThien06/gradstudio-pa3/actions/runs/52545883853
+Result: success; locked installs, 30/30 HTTP tests on isolated PostgreSQL 17,
+client build and dist comparison.
+
+The PA#5 red/green gate history remains separate; see HARNESS.md and
+checks/ci-runs.png. Dates and conclusions can be checked at the links above.
