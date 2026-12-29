@@ -1,0 +1,16 @@
+Controlled browser-gate probe on 2026-12-29.
+Previewed preserved PA#5 commit f96492a at local port 4183; ran current tests/browser-smoke.mjs against it.
+This was a disposable checkout, not a claim that CI existed at f96492a.
+The same script passed against the corrected built client at port 4182.
+
+$ BROWSER_BASE=http://127.0.0.1:4183 node tests/browser-smoke.mjs
+file:///C:/Users/tdo60/.codex/worktrees/pa4/gradstudio-pa3/tests/browser-smoke.mjs:76
+        if (exceptions.length) throw new Error(`Page exception: ${exceptions.join('; ')}`);
+                                     ^
+
+Error: Page exception: React is not defined
+    at file:///C:/Users/tdo60/.codex/worktrees/pa4/gradstudio-pa3/tests/browser-smoke.mjs:76:38
+    at async file:///C:/Users/tdo60/.codex/worktrees/pa4/gradstudio-pa3/tests/browser-smoke.mjs:71:5
+
+Node.js v24.22.3
+exit status: 1
