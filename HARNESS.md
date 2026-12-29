@@ -8,7 +8,7 @@
 
 ## 2. Gates
 
-All commands run from the repository root. A red result is retained as evidence, not rewritten out of history. `npm ci` in CI is an installation step; it first failed at `333f45e` because the assistant's root workspace lockfile was invalid, and passed after `4973dee` separated the three locked packages. The red CI runs below are all **PA#5**; there were no Actions runs on the earlier milestone branches when PA#5 began.
+All commands run from the repository root. A red result is retained as evidence, not rewritten out of history. `npm ci` in CI is an installation step; it first failed at `333f45e` because the assistant's root workspace lockfile was invalid, and passed after `4973dee` separated the three locked packages. The red runs in this table were made in **PA#5**; there were no Actions runs on the earlier milestone branches when PA#5 began. Separate retrospective audits of old code were run on 2026-12-29 and are labelled below.
 
 | Check | Tool | Command | Where | Added | Red evidence |
 | --- | --- | --- | --- | --- | --- |
@@ -41,7 +41,19 @@ npm run build:client
 git diff --exit-code -- client/dist
 ```
 
-Commands and output from a fresh copy are in `checks/gates-final.txt`. Actions: [GradStudio workflow runs](https://github.com/PhuocThien06/gradstudio-pa3/actions). `checks/ci-runs.png` is an actual screenshot of the PA#5 red/green runs. **Limitation:** it cannot show runs from more than one milestone because Actions was introduced in PA#5. Earlier PA#2–PA#4 verification exists as local checks and commits, not retrospective CI runs.
+Commands and output from a fresh copy are in `checks/gates-final.txt`. Actions: [GradStudio workflow runs](https://github.com/PhuocThien06/gradstudio-pa3/actions). `checks/ci-runs.png` is an actual screenshot of the PA#5 red/green runs and the **retrospective** PA#2–PA#4 audits below. These old-code runs were created on 2026-12-29; they are not evidence that Actions ran during PA#2–PA#4.
+
+### Retrospective audits of submitted code — 2026-12-29
+
+The student requested these after the missing cross-milestone Actions history was explained. Each `audit/...` branch starts from the preserved milestone ref and adds only an audit workflow (and, for static PA#2, the audit script/locked Playwright dependency). The original PA#2 tag, PA#3 `main` and PA#4 `pa4` branch were not rewritten. The branch/workflow names explicitly say **retrospective**. They verify old code now; they do not create earlier CI history.
+
+| Original code | Audit branch and command | Genuine Actions run |
+| --- | --- | --- |
+| PA#2 tag `pa2-submitted-24120139` (`9a86fe5`) | `audit/pa2-retrospective`: `npm ci --ignore-scripts`, `npm run audit` in Chrome with JavaScript disabled, 3 pages × 360/768/1280 px, overflow, one h1, images, links and 44 px navigation controls. | [Run 52545415611](https://github.com/PhuocThien06/gradstudio-pa3/actions/runs/52545415611), green at `8aab660`. Two earlier red attempts `a50723e` and `f336c7c` failed at downloading Chromium on the runner; the workflow then used its installed Chrome without dropping browser assertions. |
+| PA#3 submitted `main` (`0f9535b`) | `audit/pa3-retrospective`: locked client install/build, committed-dist diff and 35 contract examples against a freshly started mock with strict values. | [Run 52545863592](https://github.com/PhuocThien06/gradstudio-pa3/actions/runs/52545863592), green at `9153bf5`. The first green run was `52545123948`; the new commit only gave the workflow a distinct filename so the Actions list displays its PA#3 name. |
+| PA#4 submitted `pa4` (`159631c`) | `audit/pa4-retrospective`: locked client/server install, 30 HTTP tests on isolated PostgreSQL 17, client build and committed-dist diff. | [Run 52545883853](https://github.com/PhuocThien06/gradstudio-pa3/actions/runs/52545883853), green at `f6f857a`. The first green run was `52545143132`; the new commit only gave the workflow a distinct filename so the Actions list displays its PA#4 name. |
+
+The workflow files are on their audit branches and can be inspected there. The PA#5 final-commit commands above remain the ones the marker should run; the retrospective commands are additional evidence for the older source, not replacements for those gates.
 
 ## 4. Rules-file timeline
 
@@ -55,6 +67,7 @@ Commands and output from a fresh copy are in `checks/gates-final.txt`. Actions: 
 | 2026-12-18, PA#4 | `a3cac97` | Replaced the proposed `bcryptjs` text with actual Node `crypto.scrypt`. | Server implementation used built-in scrypt; the rules had to describe the real stack. This was in a server scaffold commit, not a separate rules-only commit. |
 | 2026-12-25, PA#5 | `d992996` | Condensed current stack and exact gate commands; added unique VNPay retry, paid photo finality and clash-notice lines; added human-action limits. | PA#4 student-reported gateway failures (AI-LOG 19, 21), paid-selection red test (AI-LOG 23), conflicting green clash notice (AI-LOG 18), and the PA#5 harness rubric. These are later codifications, not rules claimed to have existed before those incidents. |
 | 2026-12-25, PA#5 | `c6631ec` | After React imports/JSX changes, open the built client at public, login and protected direct routes. | PA#5 browser found `React is not defined` even though formatter, lint, tests and Vite build were green; fixed at `aac9494`. |
+| 2026-12-29, PA#5 | `e705c8e` | Keep submitted old refs intact; date and label retrospective audits truthfully. | The student's request for a current recheck of PA#2–PA#4 after learning no historic Actions runs existed. The red PA#2 audit setup attempts and final green run are recorded above. |
 
 ## 5. Self-review: specific failures
 
