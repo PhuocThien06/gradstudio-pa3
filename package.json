@@ -1,0 +1,11 @@
+{
+  "name": "gradstudio-pa2-retrospective-check",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audit": "node tools/retro-browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}
