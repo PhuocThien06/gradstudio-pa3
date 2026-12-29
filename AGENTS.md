@@ -17,3 +17,5 @@ After changing React imports or Vite JSX settings, open the **built** client in 
 ## Never
 
 Never commit `.env`, gateway or mail credentials, or uploaded files. Never use a live payment gateway, call real customers, reset the live database, or push to `main` without the student's explicit decision. Never accept a file solely by extension or declared MIME; trust a payment return without its signature; interpolate request data into SQL; change `docs/api/` or tests to hide a failure; invent user checks, AI-LOG entries or commit history. Keep source and `client/dist` in sync, and exclude all `node_modules` from submissions.
+
+When rerunning an old milestone, keep its original submitted ref intact. Name the audit branch and workflow retrospective, record the actual run date and link, and never describe the new run as CI performed during that old milestone.
