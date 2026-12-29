@@ -5,7 +5,12 @@ import globals from 'globals';
 
 export default [
   {
-    files: ['client/src/**/*.{js,jsx}', 'client/vite.config.js', 'server/{src,test}/**/*.mjs'],
+    files: [
+      'client/src/**/*.{js,jsx}',
+      'client/vite.config.js',
+      'server/{src,test}/**/*.mjs',
+      'tests/**/*.mjs',
+    ],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

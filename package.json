@@ -4,11 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "format:check": "prettier --check client/src server/src server/test client/vite.config.js eslint.config.mjs .github/workflows/ci.yml package.json client/package.json server/package.json",
-    "format:write": "prettier --write client/src server/src server/test client/vite.config.js eslint.config.mjs .github/workflows/ci.yml package.json client/package.json server/package.json",
-    "lint": "eslint --max-warnings=0 client/src server/src server/test client/vite.config.js",
+    "format:check": "prettier --check client/src server/src server/test tests client/vite.config.js eslint.config.mjs .github/workflows/ci.yml package.json client/package.json server/package.json",
+    "format:write": "prettier --write client/src server/src server/test tests client/vite.config.js eslint.config.mjs .github/workflows/ci.yml package.json client/package.json server/package.json",
+    "lint": "eslint --max-warnings=0 client/src server/src server/test tests client/vite.config.js",
     "test:server": "npm --prefix server test",
-    "build:client": "npm --prefix client run build"
+    "build:client": "npm --prefix client run build",
+    "test:browser": "node tests/browser-smoke.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
@@ -16,6 +17,7 @@
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.15.1",
+    "playwright-core": "1.57.0",
     "prettier": "3.10.3"
   }
 }

@@ -50,3 +50,9 @@ jobs:
         run: npm run build:client
       - name: Build matches committed dist
         run: git diff --exit-code -- client/dist
+      - name: Browser smoke on built client
+        shell: bash
+        run: |
+          chrome_path="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$chrome_path"
+          CHROME_PATH="$chrome_path" npm run test:browser
