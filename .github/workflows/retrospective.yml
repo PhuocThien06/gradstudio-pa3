@@ -1,0 +1,28 @@
+name: PA3 retrospective audit (run in PA5)
+on:
+  push:
+    branches: [audit/pa3-retrospective]
+jobs:
+  client-and-contract:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --prefix client
+      - run: npm --prefix client run build
+      - run: git diff --exit-code -- client/dist
+      - name: Contract examples against a fresh mock
+        shell: bash
+        run: |
+          node mock/server.mjs > /tmp/gradstudio-pa3-mock.log 2>&1 &
+          mock_pid=$!
+          trap 'kill "$mock_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://localhost:3001/api/catalogue > /dev/null; then break; fi
+            sleep 1
+          done
+          node tools/contract-check.mjs --base http://localhost:3001 --strict-values
