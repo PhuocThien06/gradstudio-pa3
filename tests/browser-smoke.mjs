@@ -8,10 +8,12 @@ let api;
 let preview;
 let browser;
 let pool;
+let previewLog = '';
 
 async function waitForPreview() {
   for (let attempt = 0; attempt < 60; attempt += 1) {
-    if (preview.exitCode !== null) throw new Error('Vite preview exited before it was ready');
+    if (preview.exitCode !== null)
+      throw new Error(`Vite preview exited before it was ready: ${previewLog.trim()}`);
     try {
       const response = await fetch(base);
       if (response.ok) return;
@@ -35,7 +37,7 @@ try {
     preview = spawn(
       process.execPath,
       [
-        'client/node_modules/vite/bin/vite.js',
+        'node_modules/vite/bin/vite.js',
         'preview',
         '--host',
         '127.0.0.1',
@@ -43,8 +45,10 @@ try {
         '4173',
         '--strictPort',
       ],
-      { stdio: 'ignore' },
+      { cwd: 'client', stdio: ['ignore', 'pipe', 'pipe'] },
     );
+    preview.stdout.on('data', (chunk) => (previewLog += chunk.toString().slice(0, 2000)));
+    preview.stderr.on('data', (chunk) => (previewLog += chunk.toString().slice(0, 2000)));
     await waitForPreview();
   }
   browser = await chromium.launch({
@@ -64,7 +68,14 @@ try {
     page.on('pageerror', (error) => exceptions.push(error.message));
 
     await page.goto(base);
-    await page.locator('h1').first().waitFor();
+    await page
+      .locator('h1')
+      .first()
+      .waitFor({ timeout: 10000 })
+      .catch((error) => {
+        if (exceptions.length) throw new Error(`Page exception: ${exceptions.join('; ')}`);
+        throw error;
+      });
     await page.goto(base + '/login');
     await page.locator('h1').first().waitFor();
     await page.goto(base + '/bookings/GS-1023/gallery');
