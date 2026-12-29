@@ -6,13 +6,13 @@ React 19, Vite 7, React Router, bundled CSS; Express 4, PostgreSQL through `DATA
 
 ## Gates (Node 22, from repository root)
 
-Install with `npm ci --ignore-scripts`, then the same command with `--prefix client` and `--prefix server`. Supply the test variables from `server/.env.example` and an isolated PostgreSQL database. Run `npm run format:check`, `npm run lint`, `npm run test:server`, `npm run build:client`, and `git diff --exit-code -- client/dist`. These same commands run in `.github/workflows/ci.yml` on each push and pull request. Read failures before fixing code; never weaken, skip or edit a check merely to turn it green.
+Install with `npm ci --ignore-scripts`, then the same command with `--prefix client` and `--prefix server`. Supply the test variables from `server/.env.example` and an isolated PostgreSQL database. Run `npm run format:check`, `npm run lint`, `npm run test:server`, `npm run build:client`, `git diff --exit-code -- client/dist`, and `npm run test:browser` with Chrome available via `CHROME_PATH`. These same commands run in `.github/workflows/ci.yml` on each push and pull request. Read failures before fixing code; never weaken, skip or edit a check merely to turn it green.
 
 ## Product conventions
 
 Every data screen has loading, retryable error and empty states. Forms retain values and map field errors to labeled inputs. Auth returns to the requested route after sign-in and clears the return target on logout. Confirm conflicts with separate staff, makeup and room availability. A booking holds no resources until deposit success and a fresh clash check. A paid photo selection is final; a completed, fully paid shoot cannot be downgraded. On payment retry, create a new attempt with a unique `vnp_TxnRef`; never link to an old signed checkout. Verify the gateway signature, reference and server amount before changing payment state. Show the clash result alone, without a generic green success notice. At 360/768/1280 px, verify direct routes, 44px targets and no horizontal scroll.
 
-After changing React imports or Vite JSX settings, open the **built** client in a browser and check that `/`, `/login` and a protected direct route render without a page exception; a successful build alone does not prove this.
+After changing React imports or Vite JSX settings, run the built-client browser gate and review the direct routes; a successful build alone does not prove that React renders. The browser gate checks `/`, `/login` and a protected gallery at 360/768/1280 px; the full G1–G11 flow still needs a separate browser walk.
 
 ## Never
 
