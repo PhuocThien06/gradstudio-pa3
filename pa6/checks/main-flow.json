@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "steps": [
+    "F1/F3 customer chat",
+    "F4/F5 clash/proposal",
+    "F6 booking created",
+    "Thanh to\u00e1n c\u1ecdc 30% sandbox success",
+    "F8 staff upload",
+    "Thanh to\u00e1n c\u00f2n l\u1ea1i 70% sandbox success",
+    "F9/F10 receipt and reload",
+    "F11 settings"
+  ],
+  "exceptions": [],
+  "payment": "real VNPay sandbox using published test card; no synthetic callbacks",
+  "database": "isolated",
+  "notes": "final URL downloads original illustration ZIP; preview is original project illustration",
+  "duration_seconds": 109.42,
+  "recording": "Real browser viewport recording, four isolated role sessions, slowed for readability"
+}

@@ -1,0 +1,3 @@
+PA6 assertion/contract preservation check against PA5 final code 78aae18.
+$ git diff 78aae18 HEAD -- server/test tests docs/api mock
+Result follows (empty means no differences):
