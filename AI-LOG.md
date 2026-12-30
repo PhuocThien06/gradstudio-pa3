@@ -331,7 +331,7 @@ Tôi giao Codex chọn stack và thực hiện code, test tự động, chẩn �
 
 ## PA#6
 
-### 30. Final-demo preparation and real sandbox recording — 2026-12-29
+### 30. Final-demo preparation and real sandbox recording — 2026-12-30
 
 - Tool: Codex, supplied PA6 rubric and report template, ReportLab/PyMuPDF, Chrome/Playwright, FFmpeg, real Express/PostgreSQL and VNPay sandbox.
 - Request: Complete PA6 carefully and check errors before delivery. Work began at 78aae18 on a separate pa6 branch. pa6/BRIEF.md was committed before the PA6 artifacts; the detailed preparation constraints there are explicitly assistant-proposed, not invented student wording.
